@@ -59,13 +59,13 @@ void cCOM5003dServer::init()
     m_pInitializationMachine->addState(stateFINISH);
     m_pInitializationMachine->setInitialState(stateCONF);
 
-    QObject::connect(stateprogAtmel, &QAbstractState::entered, this, &cCOM5003dServer::programAtmelFlash);
-    QObject::connect(statewait4AtmelAfterWrite, &QAbstractState::entered, this, &cCOM5003dServer::doWait4Atmel);
-    QObject::connect(statesetupServer, &QAbstractState::entered, this, &cCOM5003dServer::doSetupServerWithAtmelRunning);
-    QObject::connect(m_stateconnect2RM, &QAbstractState::entered, this, &cCOM5003dServer::doConnect2RM);
-    QObject::connect(m_stateconnect2RMError, &QAbstractState::entered, this, &cCOM5003dServer::connect2RMError);
-    QObject::connect(m_stateSendRMIdentAndRegister, &QAbstractState::entered, this, &cCOM5003dServer::doIdentAndRegister);
-    QObject::connect(stateFINISH, &QAbstractState::entered, this, &cCOM5003dServer::doCloseServer);
+    connect(stateprogAtmel, &QAbstractState::entered, this, &cCOM5003dServer::programAtmelFlash);
+    connect(statewait4AtmelAfterWrite, &QAbstractState::entered, this, &cCOM5003dServer::doWait4Atmel);
+    connect(statesetupServer, &QAbstractState::entered, this, &cCOM5003dServer::doSetupServerWithAtmelRunning);
+    connect(m_stateconnect2RM, &QAbstractState::entered, this, &cCOM5003dServer::doConnect2RM);
+    connect(m_stateconnect2RMError, &QAbstractState::entered, this, &cCOM5003dServer::connect2RMError);
+    connect(m_stateSendRMIdentAndRegister, &QAbstractState::entered, this, &cCOM5003dServer::doIdentAndRegister);
+    connect(stateFINISH, &QAbstractState::entered, this, &cCOM5003dServer::doCloseServer);
 
     m_pInitializationMachine->start();
 }

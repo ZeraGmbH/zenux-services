@@ -64,11 +64,11 @@ void cMT310S2dServer::init()
     m_pInitializationMachine->addState(stateFINISH);
     m_pInitializationMachine->setInitialState(stateCONF);
 
-    QObject::connect(statesetupServer, &QAbstractState::entered, this, &cMT310S2dServer::doSetupServerWithAtmelRunning);
-    QObject::connect(m_stateconnect2RM, &QAbstractState::entered, this, &cMT310S2dServer::doConnect2RM);
-    QObject::connect(m_stateconnect2RMError, &QAbstractState::entered, this, &cMT310S2dServer::connect2RMError);
-    QObject::connect(m_stateSendRMIdentAndRegister, &QAbstractState::entered, this, &cMT310S2dServer::doIdentAndRegister);
-    QObject::connect(stateFINISH, &QAbstractState::entered, this, &cMT310S2dServer::doCloseServer);
+    connect(statesetupServer, &QAbstractState::entered, this, &cMT310S2dServer::doSetupServerWithAtmelRunning);
+    connect(m_stateconnect2RM, &QAbstractState::entered, this, &cMT310S2dServer::doConnect2RM);
+    connect(m_stateconnect2RMError, &QAbstractState::entered, this, &cMT310S2dServer::connect2RMError);
+    connect(m_stateSendRMIdentAndRegister, &QAbstractState::entered, this, &cMT310S2dServer::doIdentAndRegister);
+    connect(stateFINISH, &QAbstractState::entered, this, &cMT310S2dServer::doCloseServer);
 
     m_pInitializationMachine->start();
 }
