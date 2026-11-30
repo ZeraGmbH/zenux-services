@@ -9,6 +9,7 @@ class ConsoleServer : public QObject
     Q_OBJECT
 public:
     void open(int portNo);
+    bool isOpen() const;
     void close();
     QTcpSocket* getSocket();
 

@@ -2,13 +2,18 @@
 
 void ConsoleServer::open(int portNo)
 {
-    if (m_server == nullptr) {
+    if (!isOpen()) {
         m_server = new QTcpServer(this);
         m_server->setMaxPendingConnections(1); // we only accept 1 client to connect
         connect(m_server, &QTcpServer::newConnection, this, &ConsoleServer::onClientConnected);
-    }
-    if (!m_server->isListening())
+
         m_server->listen(QHostAddress::AnyIPv4, portNo);
+    }
+}
+
+bool ConsoleServer::isOpen() const
+{
+    return m_server != nullptr && m_server->isListening();
 }
 
 void ConsoleServer::close()
