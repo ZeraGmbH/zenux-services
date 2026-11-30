@@ -79,12 +79,16 @@ void PCBServer::executeProtoScpi(int cmdCode, const ProtonetCommandPtr &protoCmd
 
 void PCBServer::openTelnetScpi()
 {
+    connect(&m_telnetServer, &ConsoleServer::sigLinesReceived,
+            this, &PCBServer::onTelnetReceived);
     EthSettingsPtr ethSettings = m_settings->getEthSettings();
     m_telnetServer.open(ethSettings->getPort(EthSettings::scpiserver));
 }
 
 void PCBServer::closeTelnetScpi()
 {
+    disconnect(&m_telnetServer, &ConsoleServer::sigLinesReceived,
+               this, &PCBServer::onTelnetReceived);
     m_telnetServer.close();
 }
 

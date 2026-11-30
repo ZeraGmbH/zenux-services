@@ -7,7 +7,8 @@ void ConsoleServer::open(int portNo)
         m_server->setMaxPendingConnections(1); // we only accept 1 client to connect
         connect(m_server, &QTcpServer::newConnection, this, &ConsoleServer::onClientConnected);
     }
-    m_server->listen(QHostAddress::AnyIPv4, portNo);
+    if (!m_server->isListening())
+        m_server->listen(QHostAddress::AnyIPv4, portNo);
 }
 
 void ConsoleServer::close()

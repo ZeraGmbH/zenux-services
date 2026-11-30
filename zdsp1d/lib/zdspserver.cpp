@@ -186,12 +186,16 @@ void ZDspServer::warnOnDspNotRunning()
 
 void ZDspServer::openTelnetScpi()
 {
+    connect(&m_telnetServer, &ConsoleServer::sigLinesReceived,
+            this, &ZDspServer::onTelnetReceived);
     EthSettingsPtr ethSettings = m_settings->getEthSettings();
     m_telnetServer.open(ethSettings->getPort(EthSettings::scpiserver));
 }
 
 void ZDspServer::closeTelnetScpi()
 {
+    disconnect(&m_telnetServer, &ConsoleServer::sigLinesReceived,
+               this, &ZDspServer::onTelnetReceived);
     m_telnetServer.close();
 }
 
@@ -369,8 +373,6 @@ void ZDspServer::doFinalSetupSteps()
 {
     EthSettingsPtr ethSettings = m_settings->getEthSettings();
     m_protoBufServer.startServer(ethSettings->getPort(EthSettings::protobufserver));
-    connect(&m_telnetServer, &ConsoleServer::sigLinesReceived,
-            this, &ZDspServer::onTelnetReceived);
     if (ethSettings->isSCPIactive())
         openTelnetScpi();
     startDspRunWatchdog();
