@@ -3,11 +3,6 @@
 #include "testfactoryzdspsupport.h"
 #include <tcpnetworkfactory.h>
 
-TestAllServicesCom5003::TestAllServicesCom5003(const TestFactoryI2cCtrlPtr &testCtrlFactory)
-{
-    init(VeinTcp::TcpNetworkFactory::create(), testCtrlFactory);
-}
-
 TestAllServicesCom5003::TestAllServicesCom5003(const VeinTcp::AbstractTcpNetworkFactoryPtr &tcpNetworkFactory,
                                                const TestFactoryI2cCtrlPtr &testCtrlFactory)
 {

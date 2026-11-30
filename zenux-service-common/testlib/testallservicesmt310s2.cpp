@@ -4,11 +4,6 @@
 #include <tcpnetworkfactory.h>
 #include "mt310s2systeminfomock.h"
 
-TestAllServicesMt310s2::TestAllServicesMt310s2(const QString &serviceNameForAlternateDevice, const TestFactoryI2cCtrlPtr &testCtrlFactory)
-{
-    init(serviceNameForAlternateDevice, VeinTcp::TcpNetworkFactory::create(), testCtrlFactory);
-}
-
 TestAllServicesMt310s2::TestAllServicesMt310s2(const QString &serviceNameForAlternateDevice,
                                                const VeinTcp::AbstractTcpNetworkFactoryPtr &tcpNetworkFactory,
                                                const TestFactoryI2cCtrlPtr &testCtrlFactory)

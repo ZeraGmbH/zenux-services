@@ -11,7 +11,6 @@
 class TestAllServicesCom5003 : public AbstractTestAllServices
 {
 public:
-    TestAllServicesCom5003(const TestFactoryI2cCtrlPtr &testCtrlFactory = std::make_shared<TestFactoryI2cCtrl>(true));
     TestAllServicesCom5003(const VeinTcp::AbstractTcpNetworkFactoryPtr &tcpNetworkFactory,
                            const TestFactoryI2cCtrlPtr &testCtrlFactory = std::make_shared<TestFactoryI2cCtrl>(true));
     virtual ~TestAllServicesCom5003();

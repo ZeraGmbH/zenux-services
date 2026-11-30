@@ -12,8 +12,6 @@ class TestAllServicesMt310s2 : public AbstractTestAllServices
 {
 public:
     TestAllServicesMt310s2(const QString &serviceNameForAlternateDevice,
-                           const TestFactoryI2cCtrlPtr &testCtrlFactory = std::make_shared<TestFactoryI2cCtrl>(true));
-    TestAllServicesMt310s2(const QString &serviceNameForAlternateDevice,
                            const VeinTcp::AbstractTcpNetworkFactoryPtr &tcpNetworkFactory,
                            const TestFactoryI2cCtrlPtr &testCtrlFactory = std::make_shared<TestFactoryI2cCtrl>(true));
     virtual ~TestAllServicesMt310s2();
