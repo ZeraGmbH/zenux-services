@@ -1,6 +1,7 @@
 #ifndef TEST_AUTHORIZATIONNOTIFIER_H
 #define TEST_AUTHORIZATIONNOTIFIER_H
 
+#include "servicestatusinterface.h"
 #include "testpcbservernotifications.h"
 #include "abstractadjstatus.h"
 #include <memory.h>
@@ -25,12 +26,16 @@ private slots:
 
     void unregisteredNotifierAuthoStatusEnabled();
     void noNotificationAuthoStatusEnabled();
+
+    void interfaceInitialNoSchnubbel();
+    void interfaceNotifyAuthoStatusEnabled();
 private:
     QString getAuthoStatus();
 
     std::unique_ptr<TestPcbServerNotifications> m_pcbServerTest;
     I2cCtrlEepromPermissionPtr m_PermissionCtrl;
-    AbstractAdjStatus *m_adjustmentStatusNull;
+    AbstractAdjStatus *m_adjustmentStatusNull = nullptr;
+    ServiceStatusInterface *m_serviceStatusInterface = nullptr;
 };
 
 #endif // TEST_AUTHORIZATIONNOTIFIER_H

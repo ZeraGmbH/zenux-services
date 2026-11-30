@@ -10,7 +10,7 @@ NotificationString::NotificationString(const QString &str) :
 {
 }
 
-const QString &NotificationString::getString()
+const QString &NotificationString::getString() const
 {
     return m_sValue;
 }

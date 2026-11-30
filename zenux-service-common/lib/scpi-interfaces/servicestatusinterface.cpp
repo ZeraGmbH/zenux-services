@@ -4,8 +4,6 @@
 #include "zscpi_response_definitions.h"
 #include <scpi.h>
 
-constexpr int AUTH_POLLING_PERIOD_MS = 1000;
-
 enum StatusCommands
 {
     cmdDevice,
@@ -23,7 +21,8 @@ ServiceStatusInterface::ServiceStatusInterface(const std::shared_ptr<cSCPI> &scp
     m_periodicTimer(TimerFactoryQt::createPeriodic(AUTH_POLLING_PERIOD_MS)),
     m_hasSourceGenerator(hasSourceGenerator)
 {
-    connect(m_periodicTimer.get(), &TimerTemplateQt::sigExpired, this, &ServiceStatusInterface::getAuthorizationStatus);
+    connect(m_periodicTimer.get(), &TimerTemplateQt::sigExpired,
+            this, &ServiceStatusInterface::getAuthorizationStatus);
 }
 
 void ServiceStatusInterface::initSCPIConnection()
@@ -32,6 +31,11 @@ void ServiceStatusInterface::initSCPIConnection()
     addDelegate("STATUS", "ADJUSTMENT", SCPI::isQuery, m_scpiInterface, cmdAdjustment);
     addDelegate("STATUS", "AUTHORIZATION", SCPI::isQuery, m_scpiInterface, cmdAuthorization, &m_notifierAutorization);
     m_periodicTimer->start();
+}
+
+bool ServiceStatusInterface::isAuthorisationGranted() const
+{
+    return m_notifierAutorization.getString() == "1";
 }
 
 void ServiceStatusInterface::executeProtoScpi(int cmdCode, const ProtonetCommandPtr &protoCmd)
@@ -73,6 +77,10 @@ QString ServiceStatusInterface::getAuthorizationStatus()
     bool enable;
     if (m_ctrlFactory->getPermissionCheckController()->hasPermission(enable) && enable)
         status = "1";
-    m_notifierAutorization = status;
+
+    if (m_notifierAutorization.getString() != status) {
+        m_notifierAutorization = status;
+        emit sigAuthorisationStatusChanged(status == "1");
+    }
     return status;
 }

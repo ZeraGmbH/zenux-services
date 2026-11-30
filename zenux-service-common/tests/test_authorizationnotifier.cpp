@@ -1,6 +1,5 @@
 #include "test_authorizationnotifier.h"
 #include "testadjustmentstatusinterfacenull.h"
-#include "servicestatusinterface.h"
 #include "testfactoryi2cctrl.h"
 #include "testi2cctrleeprompermission.h"
 #include <timerfactoryqtfortest.h>
@@ -42,15 +41,17 @@ void test_authorizationnotifier::init()
         std::make_unique<SettingsContainer>(params),
         ctrlFactory, VeinTcp::MockTcpNetworkFactory::create());
     m_adjustmentStatusNull = new TestAdjustmentStatusInterfaceNull();
-    m_pcbServerTest->insertScpiConnection(new ServiceStatusInterface(m_pcbServerTest->getSCPIInterface(),
-                                                                     m_adjustmentStatusNull,
-                                                                     ctrlFactory,
-                                                                     false));
+    m_serviceStatusInterface = new ServiceStatusInterface(m_pcbServerTest->getSCPIInterface(),
+                                                          m_adjustmentStatusNull,
+                                                          ctrlFactory,
+                                                          false);
+    m_pcbServerTest->insertScpiConnection(m_serviceStatusInterface);
     m_pcbServerTest->initTestSCPIConnections();
 }
 
 void test_authorizationnotifier::cleanup()
 {
+    m_serviceStatusInterface = nullptr; // pcb server has ownership responsibilities
     m_pcbServerTest = nullptr;
     delete m_adjustmentStatusNull;
 }
@@ -141,4 +142,48 @@ void test_authorizationnotifier::noNotificationAuthoStatusEnabled()
     TimeMachineForTest::getInstance()->processTimers(1000);
     QCOMPARE(spy.count(), 0);
     QCOMPARE(getAuthoStatus(), "1");
+}
+
+void test_authorizationnotifier::interfaceInitialNoSchnubbel()
+{
+    QCOMPARE(m_serviceStatusInterface->isAuthorisationGranted(), false);
+}
+
+void test_authorizationnotifier::interfaceNotifyAuthoStatusEnabled()
+{
+    QSignalSpy spy(m_serviceStatusInterface, &ServiceStatusInterface::sigAuthorisationStatusChanged);
+
+    // -> granted
+    static_cast<TestI2cCtrlEepromPermission*>(m_PermissionCtrl.get())->accessEnableAfter(0);
+    TimeMachineForTest::getInstance()->processTimers(AUTH_POLLING_PERIOD_MS/2);
+    QCOMPARE(spy.count(), 0);
+    QCOMPARE(m_serviceStatusInterface->isAuthorisationGranted(), false);
+
+    TimeMachineForTest::getInstance()->processTimers(AUTH_POLLING_PERIOD_MS/2);
+    QCOMPARE(spy.count(), 1);
+    QCOMPARE(spy[0][0], true);
+    QCOMPARE(m_serviceStatusInterface->isAuthorisationGranted(), true);
+
+    TimeMachineForTest::getInstance()->processTimers(AUTH_POLLING_PERIOD_MS);
+    QCOMPARE(spy.count(), 1);
+    QCOMPARE(spy[0][0], true);
+    QCOMPARE(m_serviceStatusInterface->isAuthorisationGranted(), true);
+
+    spy.clear();
+
+    // -> denied
+    static_cast<TestI2cCtrlEepromPermission*>(m_PermissionCtrl.get())->accessDisableAfter(0);
+    TimeMachineForTest::getInstance()->processTimers(AUTH_POLLING_PERIOD_MS/2);
+    QCOMPARE(spy.count(), 0);
+    QCOMPARE(m_serviceStatusInterface->isAuthorisationGranted(), true);
+
+    TimeMachineForTest::getInstance()->processTimers(AUTH_POLLING_PERIOD_MS/2);
+    QCOMPARE(spy.count(), 1);
+    QCOMPARE(spy[0][0], false);
+    QCOMPARE(m_serviceStatusInterface->isAuthorisationGranted(), false);
+
+    TimeMachineForTest::getInstance()->processTimers(AUTH_POLLING_PERIOD_MS);
+    QCOMPARE(spy.count(), 1);
+    QCOMPARE(spy[0][0], false);
+    QCOMPARE(m_serviceStatusInterface->isAuthorisationGranted(), false);
 }

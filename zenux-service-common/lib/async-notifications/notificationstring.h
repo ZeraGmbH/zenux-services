@@ -10,7 +10,7 @@ class NotificationString: public QObject
 public:
     NotificationString();
     explicit NotificationString(const QString &str);
-    const QString &getString();
+    const QString &getString() const;
     void operator = (const QString &str);
     void forceTrigger();
 signals:
