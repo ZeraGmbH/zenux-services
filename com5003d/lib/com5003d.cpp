@@ -5,9 +5,6 @@
 #include "firmwareupdatenotificationfile.h"
 #include "samplinginterface.h"
 #include "foutgroupresourceandinterface.h"
-#include "servicestatusinterface.h"
-#include <QStateMachine>
-#include <QState>
 #include <QFile>
 #include <QFinalState>
 #include <QCoreApplication>

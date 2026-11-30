@@ -2,6 +2,7 @@
 #define MT310S2D_H
 
 #include "abstracteepromi2cfactory.h"
+#include "servicestatusinterface.h"
 #include "generatorinterface.h"
 #include "hotplugcontrollerinterface.h"
 #include "mt310s2systeminfo.h"
@@ -14,16 +15,16 @@
 #include "accumulatorsettings.h"
 #include "accumulatorinterface.h"
 #include "sourcecontrolsettings.h"
-#include <QStateMachine>
-#include <QTimer>
 #include <timertemplateqt.h>
 #include <cputemp.h>
+#include <QStateMachine>
+#include <QState>
+#include <QSocketNotifier>
+#include <QTimer>
 
-class ServiceStatusInterface;
 class Mt310s2SystemInterface;
 class cSamplingInterface;
 class FOutGroupResourceAndInterface;
-class QSocketNotifier;
 class cClampInterface;
 
 class cMT310S2dServer: public PCBServer

@@ -2,6 +2,7 @@
 #define COM5003D_H
 
 #include "abstracteepromi2cfactory.h"
+#include "servicestatusinterface.h"
 #include "pcbserver.h"
 #include "abstractfactorydevicenodepcb.h"
 #include "abstractfactoryi2cctrl.h"
@@ -10,11 +11,10 @@
 #include "foutsettings.h"
 #include "abstractctrlheartbeatwait.h"
 #include "settingscontainer.h"
+#include <QStateMachine>
+#include <QState>
 #include <QTimer>
 
-class QStateMachine;
-class QState;
-class ServiceStatusInterface;
 class Com5003SystemInterface;
 class cSamplingInterface;
 class FOutGroupResourceAndInterface;

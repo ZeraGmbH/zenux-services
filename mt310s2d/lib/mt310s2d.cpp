@@ -6,11 +6,7 @@
 #include "clampinterface.h"
 #include "samplinginterface.h"
 #include "foutgroupresourceandinterface.h"
-#include "servicestatusinterface.h"
-#include <QSocketNotifier>
 #include <QCoreApplication>
-#include <QStateMachine>
-#include <QState>
 #include <QFinalState>
 #include <unistd.h>
 #include <fcntl.h>
