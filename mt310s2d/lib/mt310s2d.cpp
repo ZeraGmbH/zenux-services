@@ -142,6 +142,15 @@ bool cMT310S2dServer::hasSourceGenerator() const
     return !m_sourceControlSettings->getSourceCapFile().isEmpty();
 }
 
+void cMT310S2dServer::onNewSchnubbelState(bool permissionGranted)
+{
+    EthSettingsPtr ethSettings = m_settings->getEthSettings();
+    if (permissionGranted)
+        openTelnetScpi();
+    else if(!ethSettings->isSCPIactive())
+        closeTelnetScpi();
+}
+
 void cMT310S2dServer::earlySetup(AbstractChannelRangeFactoryPtr channelRangeFactory)
 {
     if (m_pSystemInfo == nullptr)
@@ -164,6 +173,8 @@ void cMT310S2dServer::earlySetup(AbstractChannelRangeFactoryPtr channelRangeFact
                                                                                 m_pSenseInterface,
                                                                                 m_ctrlFactory,
                                                                                 hasSourceGenerator()));
+    connect(m_pStatusInterface, &ServiceStatusInterface::sigAuthorisationStatusChanged,
+            this, &cMT310S2dServer::onNewSchnubbelState);
     m_hotPluggableControllerContainer = std::make_shared<HotPluggableControllerContainer>(i2cSettings, m_ctrlFactory);
     m_scpiConnectionList.append(m_pSystemInterface = new Mt310s2SystemInterface(this,
                                                                                 m_pSystemInfo,

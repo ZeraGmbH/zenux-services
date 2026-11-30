@@ -74,6 +74,7 @@ private:
     void setupMicroControllerIo();
     void setInitialPllChannel();
     bool hasSourceGenerator() const;
+    void onNewSchnubbelState(bool permissionGranted);
 
     AbstractFactoryI2cCtrlPtr m_ctrlFactory;
     AbstractFactoryDeviceNodePcbPtr m_zdspSupportFactory;

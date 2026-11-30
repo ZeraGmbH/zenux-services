@@ -57,6 +57,7 @@ private slots:
     void connect2RMError();
     void doIdentAndRegister();
     void onResourceReady();
+    void onNewSchnubbelState(bool permissionGranted);
 private:
     void setupInterfacesRequiresAtmelRunning(AbstractChannelRangeFactoryPtr channelRangeFactory);
     void setupMicroControllerIo();
