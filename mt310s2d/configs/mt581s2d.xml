@@ -13,7 +13,7 @@
             <scpiserver>6308</scpiserver>
             <resourcemanager>6312</resourcemanager>
         </port>
-        <scpiactive>1</scpiactive>
+        <scpiactive>0</scpiactive>
     </ethernet>
     <i2c>
         <debuglevel>1</debuglevel>
