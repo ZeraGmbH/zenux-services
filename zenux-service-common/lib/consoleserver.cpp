@@ -19,6 +19,8 @@ bool ConsoleServer::isOpen() const
 
 void ConsoleServer::close()
 {
+    // Current behaviour: an open client connection is not closed and continues to
+    // work after next open - maybe not the worst for wibbly wobbly schnubbels
     if(m_server)
         m_server->close();
 }
