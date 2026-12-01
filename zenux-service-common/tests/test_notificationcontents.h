@@ -18,6 +18,8 @@ private slots:
 
     void rangeChangeWithoutValue();
     void rangeChangeWithValue();
+    void rangeSameWithoutValue();
+    void rangeSameWithValue();
     void rangesChangeWithoutValue();
     void rangesChangeWithValue();
 

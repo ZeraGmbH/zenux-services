@@ -2,6 +2,7 @@
 #include "testfactoryi2cctrl.h"
 #include "networkconnectioninfo.h"
 #include "proxy.h"
+#include "zscpi_response_definitions.h"
 #include <mocktcpnetworkfactory.h>
 #include <timemachineobject.h>
 #include <timemachinefortest.h>
@@ -49,9 +50,9 @@ void test_notificationcontents::rangeChangeWithoutValue()
     m_pcbInterface->setRange("m0", "8V");
     TimeMachineObject::feedEventLoop();
 
-    QCOMPARE(spy.count(), 2 /* notification first + change range response */);
-    QString notificationStr = spy[0][2].toString();
-    QCOMPARE(notificationStr, "Notify:42");
+    QCOMPARE(spy.count(), 2);
+    QCOMPARE(spy[0][2].toString(), "Notify:42");
+    QCOMPARE(spy[1][2], ZSCPI::scpiAnswer[ZSCPI::ack]);
 }
 
 void test_notificationcontents::rangeChangeWithValue()
@@ -68,6 +69,32 @@ void test_notificationcontents::rangeChangeWithValue()
     QCOMPARE(notificationStr, "Notify:42:8V");
 }
 
+void test_notificationcontents::rangeSameWithoutValue()
+{
+    m_pcbInterface->registerNotifier("SENSE:m0:RANGE?", notifierId, false);
+    TimeMachineObject::feedEventLoop();
+    QSignalSpy spy(m_pcbInterface.get(), &AbstractServerInterface::serverAnswer);
+
+    m_pcbInterface->setRange("m0", "250V");
+    TimeMachineObject::feedEventLoop();
+
+    QCOMPARE(spy.count(), 1);
+    QCOMPARE(spy[0][2], ZSCPI::scpiAnswer[ZSCPI::ack]);
+}
+
+void test_notificationcontents::rangeSameWithValue()
+{
+    m_pcbInterface->registerNotifier("SENSE:m0:RANGE?", notifierId, true);
+    TimeMachineObject::feedEventLoop();
+    QSignalSpy spy(m_pcbInterface.get(), &AbstractServerInterface::serverAnswer);
+
+    m_pcbInterface->setRange("m0", "250V");
+    TimeMachineObject::feedEventLoop();
+
+    QCOMPARE(spy.count(), 1);
+    QCOMPARE(spy[0][2], ZSCPI::scpiAnswer[ZSCPI::ack]);
+}
+
 void test_notificationcontents::rangesChangeWithoutValue()
 {
     m_pcbInterface->registerNotifier("SENSE:m0:RANGE:CATALOG?", notifierId, false);
@@ -78,9 +105,9 @@ void test_notificationcontents::rangesChangeWithoutValue()
     TimeMachineObject::feedEventLoop();
 
     QCOMPARE(spy.count(), 2);
-    QString notificationStr = spy[0][2].toString();
     // We should make this fail: Why is this send out - there is no change!!!
-    QCOMPARE(notificationStr, "Notify:42");
+    QCOMPARE(spy[0][2].toString(), "Notify:42");
+    QCOMPARE(spy[1][2], ZSCPI::scpiAnswer[ZSCPI::ack]);
 }
 
 void test_notificationcontents::rangesChangeWithValue()
@@ -108,9 +135,9 @@ void test_notificationcontents::rangeChangeWithoutValueDelayedRangeIo()
     m_pcbInterface->setRange("m0", "8V");
     TimeMachineForTest::getInstance()->processTimers(1);
 
-    QCOMPARE(spy.count(), 2 /* notification first + change range response */);
-    QString notificationStr = spy[0][2].toString();
-    QCOMPARE(notificationStr, "Notify:42");
+    QCOMPARE(spy.count(), 2);
+    QCOMPARE(spy[0][2].toString(), "Notify:42");
+    QCOMPARE(spy[1][2], ZSCPI::scpiAnswer[ZSCPI::ack]);
 }
 
 void test_notificationcontents::rangeChangeWithValueDelayedRangeIo()
@@ -126,6 +153,7 @@ void test_notificationcontents::rangeChangeWithValueDelayedRangeIo()
     QCOMPARE(spy.count(), 2);
     QString notificationStr = spy[0][2].toString();
     QCOMPARE(notificationStr, "Notify:42:8V");
+    QCOMPARE(spy[1][2], ZSCPI::scpiAnswer[ZSCPI::ack]);
 }
 
 void test_notificationcontents::setupServers()
