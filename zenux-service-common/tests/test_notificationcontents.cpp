@@ -78,8 +78,9 @@ void test_notificationcontents::rangeSameWithoutValue()
     m_pcbInterface->setRange("m0", "250V");
     TimeMachineObject::feedEventLoop();
 
-    QCOMPARE(spy.count(), 1);
-    QCOMPARE(spy[0][2], ZSCPI::scpiAnswer[ZSCPI::ack]);
+    QCOMPARE(spy.count(), 2);
+    QCOMPARE(spy[0][2].toString(), "Notify:42");
+    QCOMPARE(spy[1][2], ZSCPI::scpiAnswer[ZSCPI::ack]);
 }
 
 void test_notificationcontents::rangeSameWithValue()
@@ -91,8 +92,9 @@ void test_notificationcontents::rangeSameWithValue()
     m_pcbInterface->setRange("m0", "250V");
     TimeMachineObject::feedEventLoop();
 
-    QCOMPARE(spy.count(), 1);
-    QCOMPARE(spy[0][2], ZSCPI::scpiAnswer[ZSCPI::ack]);
+    QCOMPARE(spy.count(), 2);
+    QCOMPARE(spy[0][2].toString(), "Notify:42:250V");
+    QCOMPARE(spy[1][2], ZSCPI::scpiAnswer[ZSCPI::ack]);
 }
 
 void test_notificationcontents::rangesChangeWithoutValue()

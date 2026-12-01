@@ -68,7 +68,7 @@ protected:
     quint8 m_nMMode;
 
     NotificationString notifierSenseChannelRangeCat;
-    NotificationString notifierSenseChannelRange;
+    NotificationString m_notifierRangeTouched;
 };
 
 #endif // SENSECHANNELCOMMON_H

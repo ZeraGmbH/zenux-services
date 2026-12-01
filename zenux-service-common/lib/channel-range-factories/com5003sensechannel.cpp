@@ -33,7 +33,7 @@ void Com5003SenseChannel::refreshNotifierForActualRange()
             if (m_ctrlFactory->getRangesController()->readRange(m_settings.m_nCtrlChannel, rSelCode) == ZeraMControllerIo::cmddone ) {
                 for(auto range : qAsConst(m_RangeList)) {
                     if ( (range->getSelCode() == rSelCode) && (range->getAvail())) {
-                        notifierSenseChannelRange = range->getRangeName();
+                        m_notifierRangeTouched = range->getRangeName();
                         break;
                     }
                 }
@@ -41,20 +41,20 @@ void Com5003SenseChannel::refreshNotifierForActualRange()
         }
         else {
             if (mode == 1)
-                notifierSenseChannelRange = "R0V";
+                m_notifierRangeTouched = "R0V";
             else
-                notifierSenseChannelRange = "R10V";
+                m_notifierRangeTouched = "R10V";
         }
     }
     else
-        notifierSenseChannelRange = m_RangeList.at(0)->getRangeName();
+        m_notifierRangeTouched = m_RangeList.at(0)->getRangeName();
 }
 
 SenseChannelCommon::NotificationStatus Com5003SenseChannel::scpiReadWriteRange(const ProtonetCommandPtr &protoCmd)
 {
     cSCPICommand cmd = protoCmd->m_sInput;
     if (cmd.isQuery()) {
-        protoCmd->m_sOutput = notifierSenseChannelRange.getString();
+        protoCmd->m_sOutput = m_notifierRangeTouched.getString();
         return SenseChannelCommon::NotificationNow;
     }
 
@@ -66,11 +66,11 @@ SenseChannelCommon::NotificationStatus Com5003SenseChannel::scpiReadWriteRange(c
                 return setRangeCommon(range, protoCmd);
             else {
                 if (range->getRangeName() == "R0V") {
-                    notifierSenseChannelRange = "R0V";
+                    m_notifierRangeTouched = "R0V";
                     m_ctrlFactory->getMModeController()->setMeasMode(1);
                 }
                 else {
-                    notifierSenseChannelRange = "R10V";
+                    m_notifierRangeTouched = "R10V";
                     m_ctrlFactory->getMModeController()->setMeasMode(2);
                 }
                 protoCmd->m_sOutput = ZSCPI::scpiAnswer[ZSCPI::ack];

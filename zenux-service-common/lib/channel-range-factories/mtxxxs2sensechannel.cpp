@@ -24,7 +24,7 @@ void MtXXXs2SenseChannel::refreshNotifierForActualRange()
     if (m_ctrlFactory->getRangesController()->readRange(m_settings.m_nCtrlChannel, rSelCode) == ZeraMControllerIo::cmddone ) {
         for(auto range : qAsConst(m_RangeList)) {
             if ( (range->getSelCode() == rSelCode) && (range->getAvail())) {
-                notifierSenseChannelRange = range->getRangeName();
+                m_notifierRangeTouched = range->getRangeName();
                 return;
             }
         }
@@ -38,7 +38,7 @@ SenseChannelCommon::NotificationStatus MtXXXs2SenseChannel::scpiReadWriteRange(c
 {
     cSCPICommand cmd = protoCmd->m_sInput;
     if (cmd.isQuery()) {
-        protoCmd->m_sOutput = notifierSenseChannelRange.getString();
+        protoCmd->m_sOutput = m_notifierRangeTouched.getString();
         return SenseChannelCommon::NotificationNow;
     }
 

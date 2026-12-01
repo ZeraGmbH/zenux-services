@@ -28,7 +28,7 @@ SenseChannelCommon::SenseChannelCommon(const std::shared_ptr<cSCPI> &scpiInterfa
 {
     connect(&m_delayedCtrlIos, &AsyncQueuedMControllerIo::sigCmdDone, this,
             [this](const ProtonetCommandPtr &protoCmd, const QString &rangeName) {
-        notifierSenseChannelRange = rangeName;
+        m_notifierRangeTouched = rangeName;
         emit cmdExecutionDone(protoCmd);
     });
 }
@@ -103,7 +103,7 @@ void SenseChannelCommon::initSCPIConnection(const QString &leadingNodes)
     addDelegate(QString("%1%2").arg(adjLeadNodes, m_settings.m_nameMx),"TYPE", SCPI::isQuery, m_scpiInterface, cmdType);
     addDelegate(QString("%1%2").arg(adjLeadNodes, m_settings.m_nameMx),"UNIT", SCPI::isQuery, m_scpiInterface, cmdUnit);
     addDelegate(QString("%1%2").arg(adjLeadNodes, m_settings.m_nameMx),"DSPCHANNEL", SCPI::isQuery, m_scpiInterface, cmdDspChannel);
-    addDelegate(QString("%1%2").arg(adjLeadNodes, m_settings.m_nameMx),"RANGE", SCPI::isQuery | SCPI::isCmdwP, m_scpiInterface, cmdRange, &notifierSenseChannelRange);
+    addDelegate(QString("%1%2").arg(adjLeadNodes, m_settings.m_nameMx),"RANGE", SCPI::isQuery | SCPI::isCmdwP, m_scpiInterface, cmdRange, &m_notifierRangeTouched);
     addDelegate(QString("%1%2").arg(adjLeadNodes, m_settings.m_nameMx),"URVALUE", SCPI::isQuery, m_scpiInterface, cmdUrvalue);
     addDelegate(QString("%1%2:RANGE").arg(adjLeadNodes, m_settings.m_nameMx),"CATALOG", SCPI::isQuery, m_scpiInterface, cmdRangeCat, &notifierSenseChannelRangeCat);
     for(auto range : qAsConst(m_RangeList)) {
@@ -135,7 +135,13 @@ SenseChannelCommon::NotificationStatus SenseChannelCommon::setRangeCommon(SenseR
         ZeraMControllerIo::atmelRM atmelCmdState = rangeCtrl->setRange(m_settings.m_nCtrlChannel, range->getSelCode());
         const QString rangeName = range->getRangeName();
         if (atmelCmdState == ZeraMControllerIo::cmddone) {
-            notifierSenseChannelRange = rangeName;
+            // Rangemodule / CRO take this as feedback
+            // * Range was changed from wherever
+            // * Ranging is done
+            if (m_notifierRangeTouched.getString() != rangeName)
+                m_notifierRangeTouched = rangeName;
+            else
+                m_notifierRangeTouched.forceTrigger();
             protoCmd->m_sOutput = ZSCPI::scpiAnswer[ZSCPI::ack];
             return SenseChannelCommon::NotificationNow;
         }
@@ -302,7 +308,7 @@ QString SenseChannelCommon::scpiReadUrvalue(const QString &scpi)
     cSCPICommand cmd = scpi;
     if (cmd.isQuery()) {
         for(auto range : qAsConst(m_RangeList))
-            if (range->getRangeName() == notifierSenseChannelRange.getString())
+            if (range->getRangeName() == m_notifierRangeTouched.getString())
                 return QString("%1").arg(range->getUpperRangevalue());
     }
     return ZSCPI::scpiAnswer[ZSCPI::nak];
