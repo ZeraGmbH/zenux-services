@@ -19,7 +19,7 @@ public:
 
     quint32 getMaxSize();
     quint16 getChecksum();
-    QByteArray getData();
+    const QByteArray &getData() const;
     void setData(const QByteArray& ba);
 
 private:

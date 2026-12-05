@@ -77,7 +77,7 @@ quint32 AdjustmentEepromReadWrite::getMaxSize()
     return m_adjMemory->getByteSize();
 }
 
-QByteArray AdjustmentEepromReadWrite::getData()
+const QByteArray &AdjustmentEepromReadWrite::getData() const
 {
     return m_adjData;
 }
