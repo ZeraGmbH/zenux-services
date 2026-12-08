@@ -30,6 +30,10 @@ private slots:
     void addI1ControllerBootloaderActiveAndRemoveBeforeStartApplicationFinish();
     void addI1ControllerBootloaderActiveAndAddI2ControllerBeforeI1StartApplicationFinish();
     void clampControllerSequence();
+    void addI1ControllerNotRespondingThenApplicationRunning();
+    void addI1ControllerNotRespondingThenBootloaderRunning();
+    void addI1ControllerNeverRespondingAssumesClampOnly();
+    void addI1ControllerNotRespondingAndRemoveDuringRetry();
 private:
     quint16 getChannelPlugMask(const QString &channelAlias);
     QString getChannelMName(const QString &channelAlias);
