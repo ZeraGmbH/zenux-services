@@ -20,5 +20,6 @@ I2cCtrlCommonInfoPtrUnique TestHotPlugCtrlFactoryI2cCtrl::getCommonInfoControlle
 {
     Q_UNUSED(ctrlType)
     Q_UNUSED(muxChannel)
-    return std::make_unique<TestHotplugI2cCtrlCommonInfo>(m_i2cSettings.get(), muxChannel);
+    return std::make_unique<TestHotplugI2cCtrlCommonInfo>(m_i2cSettings.get(), muxChannel,
+                                                          m_controllerRunState != CONTROLLER_NOT_RESPONDING);
 }

@@ -13,6 +13,12 @@
 
 constexpr int MaxHotControllerCount = 4;
 
+// After power-on, EMOB controllers do not answer for some seconds: Their
+// bootloader leaves on its own and the application is not yet up. Probes
+// failing in that gap are retried before we assume a clamp without controller.
+constexpr int EmobProbeRetryIntervalMs = 500;
+constexpr int EmobProbeRetryTimeoutMs = 10000;
+
 struct HotControllers
 {
     I2cCtrlCommonInfoPtrShared m_commonController;
@@ -36,7 +42,17 @@ signals:
 private slots:
     void onBootloaderStopAssumed(int ctrlChannel);
 private:
-    void startAddingController(int ctrlChannel, SenseSystem::cChannelSettings* channelSettings, int msWaitForApplicationStart);
+    void startAddingController(int ctrlChannel,
+                               const QString &channelMName,
+                               qint8 muxChannelNo,
+                               int msWaitForApplicationStart,
+                               int probeAttempt);
+    void startProbeRetry(int ctrlChannel,
+                         const QString &channelMName,
+                         qint8 muxChannelNo,
+                         int msWaitForApplicationStart,
+                         int probeAttempt);
+    void onProbeRetryTimer(int ctrlChannel);
     bool isChannelKnown(int ctrlChannel);
 
     const I2cSettingsPtr m_i2cSettings;
@@ -51,8 +67,19 @@ private:
         I2cCtlBootloaderStopperPtr m_BootloaderStopper;
         QString channelMName;
         qint8 m_nMuxChannelNo;
+        int m_msWaitForApplicationStart;
+        int m_probeAttempt;
     };
     QMap<int /* ctrlChannel */, PendingChannelInfo> m_pendingBootloaderStoppers;
+    struct PendingProbeRetry
+    {
+        std::shared_ptr<TimerTemplateQt> m_retryTimer;
+        QString channelMName;
+        qint8 m_nMuxChannelNo;
+        int m_msWaitForApplicationStart;
+        int m_probeAttempt;
+    };
+    QMap<int /* ctrlChannel */, PendingProbeRetry> m_pendingProbeRetries;
     QSet<int /* ctrlChannel */> m_ChannelsWithoutController; /* e.g clamps */
 };
 

@@ -36,6 +36,11 @@ void TestFactoryI2cCtrl::simulateBootloaderRunning()
     m_controllerRunState = BOOTLOADER_RUNNING;
 }
 
+void TestFactoryI2cCtrl::simulateControllerNotResponding()
+{
+    m_controllerRunState = CONTROLLER_NOT_RESPONDING;
+}
+
 AbstractCtrlHeartbeatWaitPtr TestFactoryI2cCtrl::createCtrlHeartbeatWait(QString devnode)
 {
     Q_UNUSED(devnode)

@@ -1,4 +1,5 @@
 #include "hotpluggablecontrollercontainer.h"
+#include <timerfactoryqt.h>
 
 HotPluggableControllerContainer::HotPluggableControllerContainer(const I2cSettingsPtr &i2cSettings,
                                                                  const AbstractFactoryI2cCtrlPtr &ctrlFactory) :
@@ -20,7 +21,11 @@ void HotPluggableControllerContainer::startActualizeEmobControllers(quint16 bitm
         quint16 bmask = (1 << plugBitNo);
         if (bitmaskAvailable & bmask) {
             if(!isChannelKnown(ctrlChannel))
-                startAddingController(ctrlChannel, channelSettings, msWaitForApplicationStart);
+                startAddingController(ctrlChannel,
+                                      channelSettings->m_nameMx,
+                                      channelSettings->m_nMuxChannelNo,
+                                      msWaitForApplicationStart,
+                                      0);
         }
         else {
             if(m_ChannelsWithoutController.contains(ctrlChannel)) {
@@ -30,6 +35,10 @@ void HotPluggableControllerContainer::startActualizeEmobControllers(quint16 bitm
             if(m_pendingBootloaderStoppers.contains(ctrlChannel)) {
                 qInfo("Remove pending/not yet booted controller on channel %i", ctrlChannel);
                 m_pendingBootloaderStoppers.remove(ctrlChannel);
+            }
+            if(m_pendingProbeRetries.contains(ctrlChannel)) {
+                qInfo("Remove pending controller probe on channel %i", ctrlChannel);
+                m_pendingProbeRetries.remove(ctrlChannel);
             }
             if(m_controllers.contains(ctrlChannel)) {
                 qInfo("Remove controller on channel %i", ctrlChannel);
@@ -49,23 +58,59 @@ HotControllerMap HotPluggableControllerContainer::getCurrentControllers()
 }
 
 void HotPluggableControllerContainer::startAddingController(int ctrlChannel,
-                                                            SenseSystem::cChannelSettings* channelSettings,
-                                                            int msWaitForApplicationStart)
+                                                            const QString &channelMName,
+                                                            qint8 muxChannelNo,
+                                                            int msWaitForApplicationStart,
+                                                            int probeAttempt)
 {
     I2cCtlBootloaderStopperPtr bootStopper = std::make_shared<I2cCtlBootloaderStopper>(m_ctrlFactory,
                                                                                        ctrlChannel,
-                                                                                       channelSettings->m_nMuxChannelNo);
+                                                                                       muxChannelNo);
     connect(bootStopper.get(), &I2cCtlBootloaderStopper::sigAssumeBootloaderStopped,
             this, &HotPluggableControllerContainer::onBootloaderStopAssumed);
     m_pendingBootloaderStoppers[ctrlChannel] =
-        PendingChannelInfo{ bootStopper, channelSettings->m_nameMx, channelSettings->m_nMuxChannelNo };
+        PendingChannelInfo{ bootStopper, channelMName, muxChannelNo, msWaitForApplicationStart, probeAttempt };
     bootStopper->stopBootloader(msWaitForApplicationStart);
+}
+
+void HotPluggableControllerContainer::startProbeRetry(int ctrlChannel,
+                                                      const QString &channelMName,
+                                                      qint8 muxChannelNo,
+                                                      int msWaitForApplicationStart,
+                                                      int probeAttempt)
+{
+    // Timers are stopped and released by deleteLater: A retry entry is taken
+    // out of the map while its timer is emitting sigExpired.
+    std::shared_ptr<TimerTemplateQt> retryTimer(TimerFactoryQt::createSingleShot(EmobProbeRetryIntervalMs).release(),
+                                                [](TimerTemplateQt *timer) {
+        timer->stop();
+        timer->deleteLater();
+    });
+    connect(retryTimer.get(), &TimerTemplateQt::sigExpired, this, [=]() {
+        onProbeRetryTimer(ctrlChannel);
+    });
+    m_pendingProbeRetries[ctrlChannel] =
+        PendingProbeRetry{ retryTimer, channelMName, muxChannelNo, msWaitForApplicationStart, probeAttempt };
+    retryTimer->start();
+}
+
+void HotPluggableControllerContainer::onProbeRetryTimer(int ctrlChannel)
+{
+    if(!m_pendingProbeRetries.contains(ctrlChannel))
+        return;
+    PendingProbeRetry retry = m_pendingProbeRetries.take(ctrlChannel);
+    startAddingController(ctrlChannel,
+                          retry.channelMName,
+                          retry.m_nMuxChannelNo,
+                          retry.m_msWaitForApplicationStart,
+                          retry.m_probeAttempt);
 }
 
 bool HotPluggableControllerContainer::isChannelKnown(int ctrlChannel)
 {
     return
             m_pendingBootloaderStoppers.contains(ctrlChannel) ||
+            m_pendingProbeRetries.contains(ctrlChannel) ||
             m_controllers.contains(ctrlChannel) ||
             m_ChannelsWithoutController.contains(ctrlChannel);
 }
@@ -83,6 +128,9 @@ void HotPluggableControllerContainer::onBootloaderStopAssumed(int ctrlChannel)
         QString version;
         ZeraMControllerIo::atmelRM result = commonCtrl->readCTRLVersion(version);
         if(result == ZeraMControllerIo::cmddone && !version.isEmpty()) {
+            if(channelInfo.m_probeAttempt > 0)
+                qInfo("Controller on channel %i answered after %i retries",
+                      ctrlChannel, channelInfo.m_probeAttempt);
             qInfo("Version %s read for controller channel %i / mux channel %i",
                   qPrintable(version), ctrlChannel, muxChannelNo);
             I2cCtrlEMOBPtr emobCtrl = m_ctrlFactory->getEmobController(muxChannelNo);
@@ -97,6 +145,17 @@ void HotPluggableControllerContainer::onBootloaderStopAssumed(int ctrlChannel)
                     emit sigControllersChanged();
                 }
             }
+        }
+        else if(channelInfo.m_probeAttempt * EmobProbeRetryIntervalMs < EmobProbeRetryTimeoutMs) {
+            // EMOB controllers might still be starting (e.g on power-on at boot)
+            if(channelInfo.m_probeAttempt == 0)
+                qInfo("No version for channel %i - retry for up to %ims before assuming clamp only",
+                      ctrlChannel, EmobProbeRetryTimeoutMs);
+            startProbeRetry(ctrlChannel,
+                            channelInfo.channelMName,
+                            channelInfo.m_nMuxChannelNo,
+                            channelInfo.m_msWaitForApplicationStart,
+                            channelInfo.m_probeAttempt + 1);
         }
         else {
             qInfo("No version for channel %i - assume clamp only", ctrlChannel);

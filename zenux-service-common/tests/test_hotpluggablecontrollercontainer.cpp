@@ -385,6 +385,102 @@ void test_hotpluggablecontrollercontainer::clampControllerSequence()
     controllers.clear();
 }
 
+void test_hotpluggablecontrollercontainer::addI1ControllerNotRespondingThenApplicationRunning()
+{
+    // Cold boot: EMOB bootloader has left on its own, application not yet up
+    createServers();
+    m_ctrlFactory->simulateControllerNotResponding();
+    HotPluggableControllerContainerPtr container = m_mt310s2d->getHotPluggableControllerContainer();
+    QSignalSpy spy(container.get(), &HotPluggableControllerContainer::sigControllersChanged);
+
+    AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap deviceMap;
+    deviceMap.insert("IL1", {"EMOB", cClamp::undefined});
+    m_mt310s2d->fireHotplugInterrupt(deviceMap);
+    TimeMachineObject::feedEventLoop();
+    QCOMPARE(spy.count(), 0);
+    QCOMPARE(container->getCurrentControllers().size(), 0);
+
+    TimeMachineForTest::getInstance()->processTimers(EmobProbeRetryTimeoutMs/2);
+    QCOMPARE(spy.count(), 0);
+    QCOMPARE(container->getCurrentControllers().size(), 0);
+
+    m_ctrlFactory->simulateApplicationRunnung();
+    TimeMachineForTest::getInstance()->processTimers(EmobProbeRetryIntervalMs);
+    QCOMPARE(spy.count(), 1);
+    HotControllerMap controllers = container->getCurrentControllers();
+    QCOMPARE(controllers.size(), 1);
+    QVERIFY(controllers.contains(getChannelMName("IL1")));
+}
+
+void test_hotpluggablecontrollercontainer::addI1ControllerNotRespondingThenBootloaderRunning()
+{
+    createServers();
+    m_ctrlFactory->simulateControllerNotResponding();
+    HotPluggableControllerContainerPtr container = m_mt310s2d->getHotPluggableControllerContainer();
+    QSignalSpy spy(container.get(), &HotPluggableControllerContainer::sigControllersChanged);
+
+    AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap deviceMap;
+    deviceMap.insert("IL1", {"EMOB", cClamp::undefined});
+    m_mt310s2d->fireHotplugInterrupt(deviceMap);
+    TimeMachineObject::feedEventLoop();
+    TimeMachineForTest::getInstance()->processTimers(EmobProbeRetryIntervalMs*2);
+    QCOMPARE(spy.count(), 0);
+
+    m_ctrlFactory->simulateBootloaderRunning();
+    TimeMachineForTest::getInstance()->processTimers(EmobProbeRetryIntervalMs);
+    QCOMPARE(spy.count(), 0); // bootloader stopped - wait for application
+
+    TimeMachineForTest::getInstance()->processTimers(WaitControllerApplicationStartIssuedByBootloader);
+    QCOMPARE(spy.count(), 1);
+    HotControllerMap controllers = container->getCurrentControllers();
+    QCOMPARE(controllers.size(), 1);
+    QVERIFY(controllers.contains(getChannelMName("IL1")));
+}
+
+void test_hotpluggablecontrollercontainer::addI1ControllerNeverRespondingAssumesClampOnly()
+{
+    createServers();
+    m_ctrlFactory->simulateControllerNotResponding();
+    HotPluggableControllerContainerPtr container = m_mt310s2d->getHotPluggableControllerContainer();
+    QSignalSpy spy(container.get(), &HotPluggableControllerContainer::sigControllersChanged);
+
+    AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap deviceMap;
+    deviceMap.insert("IL1", {"EMOB", cClamp::undefined});
+    m_mt310s2d->fireHotplugInterrupt(deviceMap);
+    TimeMachineObject::feedEventLoop();
+    TimeMachineForTest::getInstance()->processTimers(EmobProbeRetryTimeoutMs + EmobProbeRetryIntervalMs);
+    QCOMPARE(spy.count(), 0);
+
+    // retries are over: clamp only - no more probes
+    m_ctrlFactory->simulateApplicationRunnung();
+    TimeMachineForTest::getInstance()->processTimers(EmobProbeRetryTimeoutMs);
+    QCOMPARE(spy.count(), 0);
+    QCOMPARE(container->getCurrentControllers().size(), 0);
+}
+
+void test_hotpluggablecontrollercontainer::addI1ControllerNotRespondingAndRemoveDuringRetry()
+{
+    createServers();
+    m_ctrlFactory->simulateControllerNotResponding();
+    HotPluggableControllerContainerPtr container = m_mt310s2d->getHotPluggableControllerContainer();
+    QSignalSpy spy(container.get(), &HotPluggableControllerContainer::sigControllersChanged);
+
+    AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap deviceMap;
+    deviceMap.insert("IL1", {"EMOB", cClamp::undefined});
+    m_mt310s2d->fireHotplugInterrupt(deviceMap);
+    TimeMachineObject::feedEventLoop();
+    TimeMachineForTest::getInstance()->processTimers(EmobProbeRetryIntervalMs*2);
+
+    deviceMap.clear();
+    m_mt310s2d->fireHotplugInterrupt(deviceMap);
+    TimeMachineObject::feedEventLoop();
+
+    m_ctrlFactory->simulateApplicationRunnung();
+    TimeMachineForTest::getInstance()->processTimers(EmobProbeRetryTimeoutMs);
+    QCOMPARE(spy.count(), 0);
+    QCOMPARE(container->getCurrentControllers().size(), 0);
+}
+
 quint16 test_hotpluggablecontrollercontainer::getChannelPlugMask(const QString &channelAlias)
 {
     const SenseSystem::cChannelSettings* channelSettings = m_senseSettings->findChannelSettingByAlias1(channelAlias);

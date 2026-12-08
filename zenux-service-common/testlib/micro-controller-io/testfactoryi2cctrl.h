@@ -10,6 +10,7 @@ public:
     void setRangeGetSetDelay(int rangeGetSetDelay);
     void simulateApplicationRunnung();
     void simulateBootloaderRunning();
+    void simulateControllerNotResponding(); // e.g EMOB in gap between bootloader exit and application up
 
     AbstractCtrlHeartbeatWaitPtr createCtrlHeartbeatWait(QString devnode) override;
     I2cCtrlBootloaderPtr getBootloaderController(ControllerTypes ctrlType, qint8 muxChannel = -1) override;
@@ -30,7 +31,8 @@ public:
 protected:
     enum ControllerRunState {
         BOOTLOADER_RUNNING,
-        APPLICATION_RUNNING
+        APPLICATION_RUNNING,
+        CONTROLLER_NOT_RESPONDING
     };
     ControllerRunState m_controllerRunState = APPLICATION_RUNNING;
 private:
