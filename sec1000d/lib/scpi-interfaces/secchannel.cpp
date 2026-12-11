@@ -152,21 +152,35 @@ void SecChannel::setIntReg(quint8 reg)
     notifierECalcChannelIntReg.setValue(reg);
 }
 
+void SecChannel::writeRegister(quint32 reg, quint8 regInd)
+{
+    AbstractDeviceNodeSecPtr deviceNode = m_zdspSupportFactory->getSecDeviceNode();
+    deviceNode->lseek(m_nMyAdress + (regInd << 2));
+    deviceNode->write(reinterpret_cast<char*>(&reg), 4);
+}
+
+quint32 SecChannel::readRegister(quint8 regInd)
+{
+    quint32 regVal;
+    AbstractDeviceNodeSecPtr deviceNode = m_zdspSupportFactory->getSecDeviceNode();
+    deviceNode->lseek(m_nMyAdress + (regInd << 2));
+    deviceNode->read(reinterpret_cast<char*>(&regVal), 4);
+    return regVal;
+}
+
 void SecChannel::readWriteRegister(const ProtonetCommandPtr &protoCmd)
 {
     bool ok;
-    quint32 reg;
 
     cSCPICommand cmd = protoCmd->m_sInput;
     QString cmdStr = cmd.getCommandStr();
     QString par = cmdStr.section(':',2,2);
     par.remove(QChar('r'), Qt::CaseInsensitive);
     par.remove(QChar('?'));
-    quint8 regInd = par.toInt(&ok);
+    quint8 regIdx = par.toInt(&ok);
 
-    AbstractDeviceNodeSecPtr deviceNode = m_zdspSupportFactory->getSecDeviceNode();
     if ( ((protoCmd->m_nSCPIType & SCPI::isQuery) != 0) && cmd.isQuery() ) {
-        switch (regInd)
+        switch (regIdx)
         {
             case ECALCREG::INTREG:
                 emit valNotifier(&notifierECalcChannelIntReg);
@@ -186,19 +200,17 @@ void SecChannel::readWriteRegister(const ProtonetCommandPtr &protoCmd)
             //case ECALCREG::MTPAUSE:
 
             default:
-                deviceNode->lseek(m_nMyAdress + (regInd << 2));
-                deviceNode->read(reinterpret_cast<char*>(&reg), 4);
-                protoCmd->m_sOutput =  QString("%1").arg(reg);
+                quint32 regVal = readRegister(regIdx);
+                protoCmd->m_sOutput =  QString("%1").arg(regVal);
                 break;
         }
     }
     else if ( ((protoCmd->m_nSCPIType & SCPI::isCmdwP) !=0) && cmd.isCommand(1) ) {
         if (protoCmd->m_clientId == m_ClientId) { // authorized ?
             par = cmd.getParam(0);
-            reg = par.toULong(&ok);
+            quint32 regVal = par.toULong(&ok);
             if (ok) {
-                deviceNode->lseek(m_nMyAdress + (regInd << 2));
-                deviceNode->write(reinterpret_cast<char*>(&reg), 4);
+                writeRegister(regVal, regIdx);
                 protoCmd->m_sOutput = ZSCPI::scpiAnswer[ZSCPI::ack];
             }
             else

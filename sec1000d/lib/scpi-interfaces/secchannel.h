@@ -30,6 +30,9 @@ public:
     void stopErrorCalculator();
     void resetInterrupt(quint8 interrupt);
 
+    void writeRegister(quint32 reg, quint8 regInd);
+    quint32 readRegister(quint8 regInd);
+
 private:
     void executeProtoScpi(int cmdCode, const ProtonetCommandPtr &protoCmd) override;
     void readWriteRegister(const ProtonetCommandPtr &protoCmd);
