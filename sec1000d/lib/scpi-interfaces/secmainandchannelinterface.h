@@ -26,7 +26,7 @@ public:
                                const AbstractFactoryDeviceNodeSecPtr &zdspSupportFactory);
     ~SecMainAndChannelInterface();
     void initSCPIConnection() override;
-    QList<SecChannel*> getECalcChannelList();
+    const QList<SecChannel*> &getECalcChannelList() const;
     bool freeChannelsForThisPeer(VeinTcp::TcpPeer *peer);
 protected:
     void executeProtoScpi(int cmdCode, const ProtonetCommandPtr &protoCmd) override;

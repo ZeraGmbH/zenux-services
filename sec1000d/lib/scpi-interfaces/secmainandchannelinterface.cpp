@@ -83,7 +83,7 @@ void SecMainAndChannelInterface::executeProtoScpi(int cmdCode, const ProtonetCom
     }
 }
 
-QList<SecChannel *> SecMainAndChannelInterface::getECalcChannelList()
+const QList<SecChannel *> &SecMainAndChannelInterface::getECalcChannelList() const
 {
     return m_ECalculatorChannelList;
 }
