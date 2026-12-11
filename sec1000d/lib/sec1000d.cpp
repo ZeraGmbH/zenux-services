@@ -152,8 +152,6 @@ void cSEC1000dServer::earlySetup()
                                                                                            m_pECalcSettings,
                                                                                            m_pInputSettings,
                                                                                            m_zdspSupportFactory));
-
-    m_ECalculatorChannelList = m_pECalculatorInterface->getECalcChannelList();
 }
 
 void cSEC1000dServer::doSetupServer()
@@ -219,7 +217,7 @@ void cSEC1000dServer::SECIntHandler(int)
     char dummy[2];
     read(pipeFileDescriptorSec1000[0], dummy, 1); // first we read the pipe
 
-    int ecChannelCount = m_ECalculatorChannelList.count();
+    int ecChannelCount = m_pECalculatorInterface->getECalcChannelList().count();
     int bytesToReadForChannelRequiringHalfByte = calcByteCountFromEcChannels(ecChannelCount);
     int bytesToRead32BitStuffed = calc32BitStuffedCountFromByteCount(bytesToReadForChannelRequiringHalfByte);
 
@@ -235,6 +233,6 @@ void cSEC1000dServer::SECIntHandler(int)
             irqRegVal = irqMaskByteVal & 0x0F;
         else
             irqRegVal = (irqMaskByteVal & 0xF0) >> 4;
-        m_ECalculatorChannelList[channel]->setIntReg(irqRegVal);
+        m_pECalculatorInterface->getECalcChannelList()[channel]->setIntReg(irqRegVal);
     }
 }

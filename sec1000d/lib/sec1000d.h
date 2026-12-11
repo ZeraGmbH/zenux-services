@@ -60,7 +60,6 @@ private:
     Sec1000SystemInfo* m_pSystemInfo = nullptr;
 
     QStateMachine* m_pInitializationMachine = nullptr;
-    QList<SecChannel*> m_ECalculatorChannelList;
     QSocketNotifier* m_pNotifier = nullptr;
 };
 
