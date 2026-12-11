@@ -25,8 +25,6 @@
 const int cSEC1000dServer::Com5003EcUnitCount = 8;
 const int cSEC1000dServer::Mtxxxs2EcUnitCount = 15;
 
-cSEC1000dServer* SECServer;
-
 int pipeFileDescriptorSec1000[2];
 static void SigHandler(int)
 {
@@ -166,8 +164,6 @@ void cSEC1000dServer::doSetupServer()
     else
     {
         earlySetup();
-
-        SECServer = this;
 
         initSCPIConnections();
 
