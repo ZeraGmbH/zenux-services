@@ -328,5 +328,8 @@
         <SERVER ScpiPath="SYSTEM:VERSION:SERVER" Type="Query"/>
       </VERSION>
     </SYSTEM>
+    <TEST Type="Model,Node">
+      <FPGAREGIO ScpiPath="TEST:FPGAREGIO" Type="Command+Par"/>
+    </TEST>
   </MODELS>
 </MODELLIST>

@@ -2,6 +2,7 @@
 #define SEC1000D_H
 
 #include "pcbserver.h"
+#include "sectestinterface.h"
 #include "settingscontainer.h"
 #include "abstractfactorydevicenodesec.h"
 #include <QTimer>
@@ -58,6 +59,7 @@ private:
     Sec1000SystemInterface* m_pSystemInterface = nullptr;
     SecMainAndChannelInterface* m_pECalculatorInterface = nullptr;
     Sec1000SystemInfo* m_pSystemInfo = nullptr;
+    SecTestInterface* m_testInterface = nullptr;
 
     QStateMachine* m_pInitializationMachine = nullptr;
     QSocketNotifier* m_pNotifier = nullptr;

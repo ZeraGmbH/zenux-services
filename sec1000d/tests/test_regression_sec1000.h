@@ -21,6 +21,8 @@ private slots:
     void interruptDeviceNodeIo();
     void interruptNotifications();
 
+    void runFpgaIoTest();
+
 private:
     void fireInterrupt();
     QStringList claimAllEcChannels(int ecUnitCount);

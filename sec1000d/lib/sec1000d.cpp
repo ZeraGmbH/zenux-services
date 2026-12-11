@@ -150,6 +150,7 @@ void cSEC1000dServer::earlySetup()
                                                                                            m_pECalcSettings,
                                                                                            m_pInputSettings,
                                                                                            m_zdspSupportFactory));
+    m_scpiConnectionList.append(m_testInterface = new SecTestInterface(m_scpiInterface, m_pECalculatorInterface->getECalcChannelList()));
 }
 
 void cSEC1000dServer::doSetupServer()
