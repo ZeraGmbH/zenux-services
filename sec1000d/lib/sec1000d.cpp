@@ -160,7 +160,7 @@ void cSEC1000dServer::doSetupServer()
     QString deviceNodeName = getSecDeviceNode(); // we try to open the sec device
     AbstractDeviceNodeSecPtr deviceNode = m_zdspSupportFactory->getSecDeviceNode();
     if (deviceNode->open(deviceNodeName) < 0) {
-        qCritical("Abort, could not poen device node %s", qPrintable(deviceNodeName));
+        qCritical("Abort, could not open device node %s", qPrintable(deviceNodeName));
         emit abortInit();
     }
     else
