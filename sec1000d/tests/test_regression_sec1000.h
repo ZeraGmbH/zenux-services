@@ -22,6 +22,7 @@ private slots:
     void interruptNotifications();
 
     void runFpgaIoTest();
+    void runFpgaIoExceedParam();
 
 private:
     void fireInterrupt();

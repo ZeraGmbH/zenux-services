@@ -40,7 +40,7 @@ QString SecTestInterface::scpiRunTest(const cSCPICommand &cmd)
 
     const QString scpiParam = cmd.getParam().replace(";", "");
     int iterationCount = scpiParam.toUInt();
-    if (iterationCount == 0)
+    if (iterationCount == 0 || iterationCount > 1000)
         return ZSCPI::scpiAnswer[ZSCPI::errval];
 
     return runTest(iterationCount);
