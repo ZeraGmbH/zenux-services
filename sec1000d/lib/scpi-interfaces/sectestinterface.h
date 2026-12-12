@@ -11,6 +11,7 @@ public:
     explicit SecTestInterface(const std::shared_ptr<cSCPI> &scpiInterface, const QList<SecChannel*> &channels);
     void initSCPIConnection() override;
 
+    static constexpr int MaxIterations = 1000;
 private:
     void executeProtoScpi(int cmdCode, const ProtonetCommandPtr &protoCmd) override;
     QString scpiRunTest(const cSCPICommand &cmd);

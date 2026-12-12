@@ -108,10 +108,10 @@ void test_regression_sec1000::runFpgaIoTest()
 
 void test_regression_sec1000::runFpgaIoExceedParam()
 {
-    QString result = ScpiSingleTransactionBlocked::cmd("TEST:FPGAREGIO", "1001", 6305);
+    QString iterations = QString::number(SecTestInterface::MaxIterations + 1);
+    QString result = ScpiSingleTransactionBlocked::cmd("TEST:FPGAREGIO", iterations, 6305);
     QCOMPARE(result, ZSCPI::scpiAnswer[ZSCPI::errval]);
 }
-
 
 void test_regression_sec1000::fireInterrupt()
 {
