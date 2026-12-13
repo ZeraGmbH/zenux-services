@@ -125,7 +125,7 @@ QString SecTestInterface::runTest(int iterationCount)
                 const quint32 &patternValue = getTestPattern()[idx];
                 const quint32 readValue = m_secChannels[channel]->readRegister(ECALCREG::MTCNTin);
                 if (readValue != patternValue) {
-                    //qWarning("Error read on iteration: %i / channel %i / idx: %i, pattern: 0x%08X", iteration, channel, idx, patternValue);
+                    qWarning("Error read on iteration: %i / channel %i / idx: %i / pattern: 0x%08X / read: 0x%08X", iteration, channel, idx, patternValue, readValue);
                     errorCount++;
                 }
             }
