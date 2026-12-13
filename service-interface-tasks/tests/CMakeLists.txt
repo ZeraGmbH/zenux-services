@@ -15,3 +15,5 @@ endfunction()
 
 add_subdirectory(dsp-server)
 add_subdirectory(pcb-server)
+add_subdirectory(sec-server)
+

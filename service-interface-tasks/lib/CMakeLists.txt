@@ -6,7 +6,7 @@ file(GLOB HEADER
     pcb-server/emob/*.h
     pcb-server/generator/*.h
     pcb-server/ranges/*.h
-    pcb-server/sec/*.h
+    sec-server/*.h
     )
 file(GLOB SOURCES
     *.cpp
@@ -16,7 +16,7 @@ file(GLOB SOURCES
     pcb-server/emob/*.cpp
     pcb-server/generator/*.cpp
     pcb-server/ranges/*.cpp
-    pcb-server/sec/*.cpp
+    sec-server/*.cpp
     )
 
 add_library(service-interface-tasks SHARED
@@ -40,7 +40,7 @@ target_include_directories(service-interface-tasks
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/pcb-server/emob>
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/pcb-server/generator>
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/pcb-server/ranges>
-    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/pcb-server/sec>
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/sec-server>
     $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/zenux-service-interface-tasks/service-interface-tasks>
     )
 
