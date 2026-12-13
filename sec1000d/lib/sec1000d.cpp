@@ -19,9 +19,6 @@
 #include <fcntl.h>
 #include <signal.h>
 
-#define ServerName "sec1000d"
-#define ServerVersion "V1.00"
-
 const int cSEC1000dServer::Com5003EcUnitCount = 8;
 const int cSEC1000dServer::Mtxxxs2EcUnitCount = 15;
 

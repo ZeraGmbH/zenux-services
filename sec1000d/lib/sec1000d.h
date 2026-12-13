@@ -18,6 +18,8 @@ class SecMainAndChannelInterface;
 class SecChannel;
 class Sec1000SystemInfo;
 
+#define ServerName "sec1000d"
+#define ServerVersion "V1.00"
 
 class cSEC1000dServer : public PCBServer
 {
