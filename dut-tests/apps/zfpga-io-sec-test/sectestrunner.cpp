@@ -6,7 +6,7 @@
 
 // The server runs the complete register IO test inside one SCPI transaction -
 // give it plenty of time, especially for a high iteration count
-static constexpr int FPGA_REGIO_TRANSACTION_TIMEOUT = 120000;
+static constexpr int FPGA_REGIO_TRANSACTION_TIMEOUT = 120*1000;
 
 SecTestRunner::SecTestRunner(const QString &serverAddress, quint16 serverPort) :
     m_serverAddress(serverAddress),
