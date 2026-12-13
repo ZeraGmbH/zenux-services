@@ -92,6 +92,7 @@ endfunction()
 add_subdirectory(boot-services)
 add_subdirectory(com5003d)
 add_subdirectory(core-log-services)
+add_subdirectory(doc)
 add_subdirectory(dut-tests)
 add_subdirectory(i2ceeprom)
 add_subdirectory(mt310s2d)
@@ -122,5 +123,10 @@ install(EXPORT ZenuxServicesExport
     NAMESPACE Zera::
     DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/ZenuxServices
     )
+
+add_custom_target(readme SOURCES
+    README.md
+)
+
 
 feature_summary(WHAT ALL FATAL_ON_MISSING_REQUIRED_PACKAGES)
