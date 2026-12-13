@@ -55,7 +55,7 @@ quint32 cDSPInterfacePrivate::scpiCommand(const QString &scpi)
     if (sl.count() <= 1)
         msgnr = sendCommand(scpi);
     else
-        msgnr = sendCommand(sl.at(0), sl.at(1));
+        msgnr = sendCommand(sl.at(0), sl.mid(1).join(" "));
 
     m_MsgNrCmdList[msgnr] = dspscpi;
     return msgnr;
