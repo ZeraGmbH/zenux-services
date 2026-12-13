@@ -118,7 +118,7 @@ QString SecTestInterface::runTest(int iterationCount)
             for (int channel=0; channel<channelCount; ++channel) {
                 const int idx = (pattern + channel) % testPatternCount;
                 const quint32 &patternValue = getTestPattern()[idx];
-                m_secChannels[channel]->writeRegister(ECALCREG::MTCNTin, patternValue);
+                m_secChannels[channel]->writeRegister(patternValue, ECALCREG::MTCNTin);
             }
             for (int channel=0; channel<channelCount; ++channel) {
                 const int idx = (pattern + channel) % testPatternCount;
@@ -134,7 +134,7 @@ QString SecTestInterface::runTest(int iterationCount)
 
     // restore initial
     for (int channel=0; channel<channelCount; ++channel)
-        m_secChannels[channel]->writeRegister(ECALCREG::MTCNTin, foundValues[channel]);
+        m_secChannels[channel]->writeRegister(foundValues[channel], ECALCREG::MTCNTin);
 
     QString testResult;
     int transationCount = iterationCount * testPatternCount * channelCount;
