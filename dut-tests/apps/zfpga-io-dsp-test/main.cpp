@@ -2,8 +2,8 @@
 #include <QCoreApplication>
 #include <QCommandLineParser>
 
-// server side constraint from ZDspServer::runDspTest - the test count must be below 1000
-static constexpr int MaxIterations = 999;
+// server side constraint from ZDspServer::runDspTest - the test count must be at most 1000
+static constexpr int MaxIterations = 1000;
 
 int main(int argc, char *argv[])
 {

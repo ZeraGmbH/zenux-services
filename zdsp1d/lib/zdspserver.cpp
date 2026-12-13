@@ -495,7 +495,7 @@ QString ZDspServer::runDspTest(const QString &scpiParam)
     bool tstart = false;
     if ((ok) && ( (tmode>=0) && (tmode<2) )) {
         nr = params[1].toInt(&ok);
-        if ((ok) && ( (nr>=0) && (nr<1000) ))
+        if ((ok) && ( (nr>=0) && (nr<=1000) ))
             tstart = true;
     }
     QString ret;
