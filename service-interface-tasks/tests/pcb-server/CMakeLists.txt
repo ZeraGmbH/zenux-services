@@ -1,0 +1,28 @@
+SETUP_TESTS_MODULE_TASKS(
+    test_taskchannelgetalias
+    test_taskchannelgetavail
+    test_taskrangegetovrejection
+    test_taskchannelgetrangelist
+    test_taskrangegeturvalue
+    test_taskrangegetadcrejection
+    test_taskrangegetisavailable
+    test_taskregisternotifier
+    test_taskunregisternotifier
+    test_taskchannelgetdspchannel
+    test_taskchannelgetunit
+    test_taskrangegettype
+    test_taskrangegetrejection
+    test_taskchannelgetcurrentrange
+    test_taskgetsamplerate
+    test_taskgeneratorinternalcapabilitiesget
+    test_taskemobreadconnectionstate
+    test_taskemobreadexchangedata
+    test_taskemobwriteexchangedata
+    test_taskgeneratorrangebyamplitudeset
+    test_taskgeneratorrangebyenumsetget
+    test_taskgeneratordspamplitudesetget
+    test_taskgeneratordspfrequencysetget
+    test_taskgeneratordspanglesetget
+    test_taskgeneratormultiplephasessourcemodeonsetget
+    test_taskgeneratormultiplephasesswitchonsetget
+)

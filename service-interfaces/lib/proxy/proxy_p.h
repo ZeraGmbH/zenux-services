@@ -1,0 +1,52 @@
+#ifndef PROXY_P_H
+#define PROXY_P_H
+
+#include "proxy.h"
+#include <vtcp_peer.h>
+#include <QHash>
+#include <QString>
+
+namespace Zera {
+
+class Proxy;
+class ProxyClient;
+class ProxyClientPrivate;
+class ProxyConnection;
+class ProxyNetPeer;
+
+class ProxyPrivate: public QObject
+{
+    Q_OBJECT
+public:
+    quint32 transmitCommand(ProxyClientPrivate *client, ProtobufMessage::NetMessage *message);
+
+private slots:
+    void receiveTcpError(VeinTcp::TcpPeer *peer, QAbstractSocket::SocketError errorCode);
+    void registerConnection(VeinTcp::TcpPeer *peer);
+    void registerDisConnection(VeinTcp::TcpPeer *peer);
+    void onMessageReceived(VeinTcp::TcpPeer *peer, const QByteArray &message);
+private:
+    ProxyPrivate(Proxy *parent);
+    ProxyClientPtr getConnectionSmart(const QString &ipadress, quint16 port,
+                                      const VeinTcp::AbstractTcpNetworkFactoryPtr &tcpNetworkFactory);
+    void startConnectionSmart(ProxyClientPtr client);
+    bool releaseConnection(ProxyClientPrivate *client); // TODO replace by smart variant
+    void deletePeerOnAllClientsGone(const ProxyConnection *connection);
+    void handleReceiveMessage(const std::shared_ptr<google::protobuf::Message> &message);
+    ProxyNetPeer *getProxyNetPeer(const QString &ipadress, quint16 port,
+                                  const VeinTcp::AbstractTcpNetworkFactoryPtr &tcpNetworkFactory);
+    ProxyNetPeer *searchConnection(const QString &ip, quint16 port);
+    QList<ProxyClientPrivate*> getClientsConnectedToPeer(const VeinTcp::TcpPeer *peer);
+
+    static Proxy* m_singletonInstance;
+    Proxy *q_ptr;
+    QHash<ProxyClientPrivate*, ProxyConnection*> m_ConnectionHash; // TODO replace by smart variant
+    QHash<QByteArray, ProxyClientPrivate*> m_ClientHash;
+
+    Q_DISABLE_COPY(ProxyPrivate)
+    Q_DECLARE_PUBLIC(Proxy)
+};
+
+}
+
+#endif // PROXY_P_H

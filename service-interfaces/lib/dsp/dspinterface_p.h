@@ -1,0 +1,68 @@
+#ifndef DSPINTERFACE_P_H
+#define DSPINTERFACE_P_H
+
+#include "interface_p.h"
+#include "dspinterface.h"
+#include <QList>
+#include <QStringList>
+
+namespace Zera {
+
+class cDSPInterfacePrivate: public cInterfacePrivate
+{
+    Q_OBJECT
+public:
+    explicit cDSPInterfacePrivate(cDSPInterface* iface, int entityId);
+    virtual ~cDSPInterfacePrivate();
+
+    void setClientSmart(const Zera::ProxyClientPtr &client);
+    const Zera::ProxyClientPtr &getClientSmart();
+
+    quint32 scpiCommand(const QString &scpi);
+
+    quint32 setSamplingSystem(int chncount, int samp_per, int samp_mper); // nmuber of channels, samples/signalperiod, samples/measperiod
+    quint32 varList2Dsp(); // send the var-list to dsp server
+    quint32 cmdList2Dsp(); // send cyclic command list to the dsp server
+    void addCycListItem(const QString &cmd); // appends new command to cyclic list
+    void addCycListItems(const QStringList &cmds); // appends new commands to cyclic list
+
+    DspVarGroupClientInterface* createVariableGroup(const QString &varGroupName);
+
+    quint32 activateInterface(); // load var- and cmdlists to dsp (starts theprogram on dsp)
+    quint32 deactivateAll();
+
+    quint32 dspMemoryRead(DspVarGroupClientInterface* varGroup, int limitValueCount = 0);
+    quint32 dspMemoryWrite(DspVarGroupClientInterface* varGroup);
+    quint32 readDeviceVersion();
+    quint32 readServerVersion();
+
+    // unused in ZENUX - kept for sake of future WM???
+    void addIntListItem(const QString &cmd); // same for interrupt list
+    quint32 intList2Dsp(); // send interrupt command list to the dsp server
+    quint32 triggerIntHKSK(quint32 hksk); // trigger start hksk in intlist
+
+    // Insights for tests - a compromise...
+    QString varList2String() const;
+    quint32 setEntityId(int entityId);
+    int getEntityId() const;
+
+    QStringList getCyclicCmdListForTest() const;
+    QList<DspVarGroupClientInterface*> getMemoryDataList() const;
+    DspVarGroupClientInterface* findVariableGroup(const QString &name) const;
+
+private slots:
+    void receiveAnswer(const std::shared_ptr<ProtobufMessage::NetMessage> &message);
+    void receiveError(QAbstractSocket::SocketError errorCode);
+private:
+    Q_DECLARE_PUBLIC(cDSPInterface)
+    cDSPInterface *q_ptr = nullptr;
+    int m_entityId = 0;
+
+    QStringList m_cycCmdList, m_irqCmdList;
+    QList<DspVarGroupClientInterface*> m_DspMemoryDataList; // eine liste mit zeigern auf dsp speicher
+    QHash<quint32, DspVarGroupClientInterface*> m_MsgNrMeasData;
+};
+
+}
+
+#endif // DSPINTERFACE_P_H

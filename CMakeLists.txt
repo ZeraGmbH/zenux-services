@@ -95,11 +95,12 @@ add_subdirectory(core-log-services)
 add_subdirectory(i2ceeprom)
 add_subdirectory(mt310s2d)
 add_subdirectory(scripts)
+add_subdirectory(service-interface-tasks)
+add_subdirectory(service-interfaces)
 add_subdirectory(source-control)
 add_subdirectory(sec1000d)
 add_subdirectory(zdsp1d)
 add_subdirectory(zenux-service-common)
-add_subdirectory(zenux-service-interfaces)
 
 write_basic_package_version_file(
     ZenuxServicesConfigVersion.cmake
