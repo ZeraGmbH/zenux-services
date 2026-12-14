@@ -124,9 +124,4 @@ install(EXPORT ZenuxServicesExport
     DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/ZenuxServices
     )
 
-add_custom_target(readme SOURCES
-    README.md
-)
-
-
 feature_summary(WHAT ALL FATAL_ON_MISSING_REQUIRED_PACKAGES)
