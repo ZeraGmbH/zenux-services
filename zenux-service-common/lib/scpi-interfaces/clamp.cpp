@@ -54,11 +54,6 @@ cClamp::~cClamp()
     removeAllRanges();
 }
 
-void cClamp::initSCPIConnection(const QString &leadingNodes)
-{
-    Q_UNUSED(leadingNodes)
-}
-
 QString cClamp::getChannelName() const
 {
     return m_chSettings->m_nameMx;

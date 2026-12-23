@@ -23,7 +23,6 @@ public:
            quint8 ctrlChannelSecondary);
     virtual ~cClamp();
 
-    void initSCPIConnection(const QString &leadingNodes);
     virtual QString exportXMLString(int indent = 1) override;
 
     const SenseSystem::cChannelSettings *getChannelSettings() const;
