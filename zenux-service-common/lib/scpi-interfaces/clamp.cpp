@@ -32,7 +32,7 @@ cClamp::cClamp(PCBServer *server,
     m_nCtrlChannelSecondary(ctrlChannelSecondary),
     m_adjReadWrite(std::move(adjMemory))
 {
-    quint8 type = readClampType();
+    quint8 type = readClampType(m_adjReadWrite);
     initClamp(type);
     // we need an adjustment interface in whatever state the clamp connected is
     addSystAdjInterface();
@@ -416,10 +416,10 @@ quint8 cClamp::getAdjStatus()
         return Adjustment::adjusted;
 }
 
-cClamp::ClampTypes cClamp::readClampType()
+cClamp::ClampTypes cClamp::readClampType(AdjustmentEepromReadWrite &eepromReadWrite)
 {
-    if(m_adjReadWrite.readData()) {
-        QByteArray ba = m_adjReadWrite.getData();
+    if(eepromReadWrite.readData()) {
+        QByteArray ba = eepromReadWrite.getData();
         quint8 type;
         QDataStream stream(&ba, QIODevice::ReadWrite);
         stream.setVersion(QDataStream::Qt_5_4);
@@ -1079,7 +1079,7 @@ QString cClamp::scpiReadFlash(QString& scpi)
     QString answer;
     cSCPICommand cmd = scpi;
     if (cmd.isCommand(1) && (cmd.getParam(0) == "")) {
-        if (readClampType() == m_nType) { // we first look whether the type matches
+        if (readClampType(m_adjReadWrite) == m_nType) { // we first look whether the type matches
             importClampAdjData();
             answer = ZSCPI::scpiAnswer[ZSCPI::ack];
         }

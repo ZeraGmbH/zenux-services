@@ -50,8 +50,11 @@ public:
            EepromI2cDeviceInterfacePtr adjMemory,
            quint8 ctrlChannelSecondary);
     virtual ~cClamp();
+
+    static ClampTypes readClampType(AdjustmentEepromReadWrite &eepromReadWrite);
     static bool isValidClampType(quint8 type);
     static QString getClampTypeName(quint8 type);
+
     void initSCPIConnection(const QString &leadingNodes);
     virtual QString exportXMLString(int indent = 1) override;
 
@@ -84,7 +87,6 @@ private:
     void createLEM1000VRanges(const PermissionStructAdj &permissions);
     void createVDE1400VRanges(const PermissionStructAdj &permissions);
     SenseRangeCommon* getRange(const QString &name);
-    ClampTypes readClampType();
     void removeAllRanges();
     void exportRangeXml(QDomDocument &justqdom, QDomElement &typeTag, SenseRangeCommon *range);
     quint8 getAdjStatus();
