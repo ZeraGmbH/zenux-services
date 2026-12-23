@@ -1,5 +1,5 @@
 #include "test_regression_sense_interface_mt581s2.h"
-#include "clamp.h"
+#include "clamptypebasics.h"
 #include "testfactoryi2cctrl.h"
 #include "senseregressionhelper.h"
 #include "scpisingletransactionblocked.h"
@@ -107,7 +107,7 @@ void test_regression_sense_interface_mt581s2::addClampIL1_CL120A()
     SenseSystem::cChannelSettings *channelSettingI = m_testServer->getSenseSettings()->findChannelSettingByAlias1("IL1");
     SenseSystem::cChannelSettings *channelSettingU = m_testServer->getSenseSettings()->findChannelSettingByAlias1("UL1");
 
-    m_testServer->addClamp(cClamp::CL120A, "IL1");
+    m_testServer->addClamp(ClampTypeBasics::CL120A, "IL1");
 
     QSignalSpy responseSpyI(m_pcbIFace.get(), &AbstractServerInterface::serverAnswer);
     m_pcbIFace->getRangeList(channelSettingI->m_nameMx);
@@ -130,7 +130,7 @@ void test_regression_sense_interface_mt581s2::addClampIL2_CL800ADC1000VDC()
     SenseSystem::cChannelSettings *channelSettingI = m_testServer->getSenseSettings()->findChannelSettingByAlias1("IL2");
     SenseSystem::cChannelSettings *channelSettingU = m_testServer->getSenseSettings()->findChannelSettingByAlias1("UL2");
 
-    m_testServer->addClamp(cClamp::CL800ADC1000VDC, "IL2");
+    m_testServer->addClamp(ClampTypeBasics::CL800ADC1000VDC, "IL2");
 
     QSignalSpy responseSpyI(m_pcbIFace.get(), &AbstractServerInterface::serverAnswer);
     m_pcbIFace->getRangeList(channelSettingI->m_nameMx);
@@ -151,7 +151,7 @@ void test_regression_sense_interface_mt581s2::addRemoveClampIAUX_CL800ADC1000VDC
     SenseSystem::cChannelSettings *channelSettingI = m_testServer->getSenseSettings()->findChannelSettingByAlias1("IAUX");
     SenseSystem::cChannelSettings *channelSettingU = m_testServer->getSenseSettings()->findChannelSettingByAlias1("UAUX");
 
-    m_testServer->addClamp(cClamp::CL800ADC1000VDC, "IAUX");
+    m_testServer->addClamp(ClampTypeBasics::CL800ADC1000VDC, "IAUX");
 
     QSignalSpy responseSpyIWishClamps(m_pcbIFace.get(), &AbstractServerInterface::serverAnswer);
     m_pcbIFace->getRangeList(channelSettingI->m_nameMx);
@@ -179,8 +179,8 @@ void test_regression_sense_interface_mt581s2::addRemoveClampIAUX_CL800ADC1000VDC
 void test_regression_sense_interface_mt581s2::clampIdsNamesGenJson()
 {
     QJsonObject jsonAll;
-    for(int clampTypeNo=cClamp::undefined+1; clampTypeNo<cClamp::anzCL; clampTypeNo++) {
-        QString clampName = cClamp::getClampTypeName(clampTypeNo);
+    for(int clampTypeNo=ClampTypeBasics::undefined+1; clampTypeNo<ClampTypeBasics::anzCL; clampTypeNo++) {
+        QString clampName = ClampTypeBasics::getClampTypeName(clampTypeNo);
         jsonAll.insert(SenseRegressionHelper::getJsonNumString(clampTypeNo), clampName);
     }
     QJsonDocument doc(jsonAll);
@@ -192,11 +192,11 @@ void test_regression_sense_interface_mt581s2::clampIdsNamesCheck()
 {
     QJsonObject json = cJsonFileLoader::loadJsonFile(TEST_SRC_DIR "/test-data/clamp-id-names.json");
     QVERIFY(!json.isEmpty());
-    int countClamps = cClamp::anzCL-1; // anzCL lies!!!
+    int countClamps = ClampTypeBasics::anzCL-1; // anzCL lies!!!
     QCOMPARE(json.count(), countClamps);
-    for(int clampTypeNo=cClamp::undefined+1; clampTypeNo<cClamp::anzCL; clampTypeNo++) {
+    for(int clampTypeNo=ClampTypeBasics::undefined+1; clampTypeNo<ClampTypeBasics::anzCL; clampTypeNo++) {
         QString jsonKey = SenseRegressionHelper::getJsonNumString(clampTypeNo);
-        QCOMPARE(cClamp::getClampTypeName(clampTypeNo), json.value(jsonKey).toString());
+        QCOMPARE(ClampTypeBasics::getClampTypeName(clampTypeNo), json.value(jsonKey).toString());
     }
 }
 
@@ -362,7 +362,7 @@ QByteArray test_regression_sense_interface_mt581s2::genJsonConstantValuesAllRang
         channelNameAdRemoveClamps = channelName;
     SenseSystem::cChannelSettings *channelSetting = m_testServer->getSenseSettings()->findChannelSettingByAlias1(channelName);
     QJsonObject jsonAll;
-    for(int clampTypeNo=cClamp::undefined+1; clampTypeNo<cClamp::anzCL; clampTypeNo++) { // all clamp types
+    for(int clampTypeNo=ClampTypeBasics::undefined+1; clampTypeNo<ClampTypeBasics::anzCL; clampTypeNo++) { // all clamp types
         m_testServer->addClamp(clampTypeNo, channelNameAdRemoveClamps);
 
         QSignalSpy responseSpy(m_pcbIFace.get(), &AbstractServerInterface::serverAnswer);
@@ -378,7 +378,7 @@ QByteArray test_regression_sense_interface_mt581s2::genJsonConstantValuesAllRang
         }
         m_testServer->removeAllClamps();
 
-        jsonAll.insert(cClamp::getClampTypeName(clampTypeNo), jsonRanges);
+        jsonAll.insert(ClampTypeBasics::getClampTypeName(clampTypeNo), jsonRanges);
     }
     QJsonDocument doc(jsonAll);
     return doc.toJson(QJsonDocument::Indented);

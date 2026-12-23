@@ -47,7 +47,7 @@ void test_taskemobreadexchangedata::readProperly()
     setupServers();
     const QString channelAlias = "IL1";
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap infoMap;
-    infoMap.insert(channelAlias, {"EMOB_MOCK-00V00", cClamp::undefined});
+    infoMap.insert(channelAlias, {"EMOB_MOCK-00V00", ClampTypeBasics::undefined});
     m_mt310s2d->fireHotplugInterrupt(infoMap);
     TimeMachineObject::feedEventLoop();
 
@@ -67,7 +67,7 @@ void test_taskemobreadexchangedata::readWrongChannel()
 {
     setupServers();
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap infoMap;
-    infoMap.insert("IL1", {"EMOB_MOCK-00V00", cClamp::undefined});
+    infoMap.insert("IL1", {"EMOB_MOCK-00V00", ClampTypeBasics::undefined});
     m_mt310s2d->fireHotplugInterrupt(infoMap);
     TimeMachineObject::feedEventLoop();
 

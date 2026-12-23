@@ -1,6 +1,6 @@
 #include "mockclampplugger.h"
 #include "mockeepromdevice.h"
-#include "clamp.h"
+#include "clamptypebasics.h"
 #include <QFile>
 
 MockClampPlugger::MockClampPlugger(const cSenseSettingsPtr &senseSettings, const I2cSettingsPtr &i2cSettings) :
@@ -12,8 +12,8 @@ MockClampPlugger::MockClampPlugger(const cSenseSettingsPtr &senseSettings, const
 QByteArray MockClampPlugger::getFreshEEpromData(int clampType)
 {
     Q_INIT_RESOURCE(clamps);
-    if (cClamp::isValidClampType(clampType)) {
-        const QString clampName = cClamp::getClampTypeName(clampType);
+    if (ClampTypeBasics::isValidClampType(clampType)) {
+        const QString clampName = ClampTypeBasics::getClampTypeName(clampType);
         const QString fileName = ":/clamps/fresh/" + clampName + ".eeprom";
         QFile eepromFile(fileName);
         if (eepromFile.open(QFile::ReadOnly))

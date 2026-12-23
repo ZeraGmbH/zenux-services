@@ -150,7 +150,7 @@ void test_hotplug_scpi_cmd::clearErrorStatusI3EmobIAUX()
 void test_hotplug_scpi_cmd::readDataEmobIL1()
 {
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap infoMap;
-    infoMap.insert("IL1", {"EMOB_MOCK-00V00", cClamp::undefined});
+    infoMap.insert("IL1", {"EMOB_MOCK-00V00", ClampTypeBasics::undefined});
     m_mt310s2d->fireHotplugInterrupt(infoMap);
     TimeMachineObject::feedEventLoop();
 
@@ -194,7 +194,7 @@ void test_hotplug_scpi_cmd::writeDataEmobIL1Id1()
     const QString channelAlias = "IL1";
     constexpr int otherEMOBId = 1;
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap infoMap;
-    infoMap.insert(channelAlias, {"EMOB_MOCK-00V00", cClamp::undefined});
+    infoMap.insert(channelAlias, {"EMOB_MOCK-00V00", ClampTypeBasics::undefined});
     m_mt310s2d->fireHotplugInterrupt(infoMap);
     TimeMachineObject::feedEventLoop();
 
@@ -219,7 +219,7 @@ void test_hotplug_scpi_cmd::writeDataEmobIL1Id1Empty()
     const QString channelAlias = "IL1";
     constexpr int otherEMOBId = 1;
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap infoMap;
-    infoMap.insert(channelAlias, {"EMOB_MOCK-00V00", cClamp::undefined});
+    infoMap.insert(channelAlias, {"EMOB_MOCK-00V00", ClampTypeBasics::undefined});
     m_mt310s2d->fireHotplugInterrupt(infoMap);
     TimeMachineObject::feedEventLoop();
 
@@ -241,7 +241,7 @@ void test_hotplug_scpi_cmd::writeDataEmobIL1Id1EmptyDoubleSemicolon()
     const QString channelAlias = "IL1";
     constexpr int otherEMOBId = 1;
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap infoMap;
-    infoMap.insert(channelAlias, {"EMOB_MOCK-00V00", cClamp::undefined});
+    infoMap.insert(channelAlias, {"EMOB_MOCK-00V00", ClampTypeBasics::undefined});
     m_mt310s2d->fireHotplugInterrupt(infoMap);
     TimeMachineObject::feedEventLoop();
 
@@ -263,7 +263,7 @@ void test_hotplug_scpi_cmd::writeDataEmobIL1Id3()
     const QString channelAlias = "IL1";
     constexpr int otherEMOBId = 3;
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap infoMap;
-    infoMap.insert(channelAlias, {"EMOB_MOCK-00V00", cClamp::undefined});
+    infoMap.insert(channelAlias, {"EMOB_MOCK-00V00", ClampTypeBasics::undefined});
     m_mt310s2d->fireHotplugInterrupt(infoMap);
     TimeMachineObject::feedEventLoop();
 
@@ -288,7 +288,7 @@ void test_hotplug_scpi_cmd::writeDataEmobIL1Id4Invalid()
     const QString channelAlias = "IL1";
     constexpr int otherEMOBId = 4;
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap infoMap;
-    infoMap.insert(channelAlias, {"EMOB_MOCK-00V00", cClamp::undefined});
+    infoMap.insert(channelAlias, {"EMOB_MOCK-00V00", ClampTypeBasics::undefined});
     m_mt310s2d->fireHotplugInterrupt(infoMap);
     TimeMachineObject::feedEventLoop();
 
@@ -310,7 +310,7 @@ void test_hotplug_scpi_cmd::writeDataEmobMissingParam()
 {
     const QString channelAlias = "IL1";
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap infoMap;
-    infoMap.insert(channelAlias, {"EMOB_MOCK-00V00", cClamp::undefined});
+    infoMap.insert(channelAlias, {"EMOB_MOCK-00V00", ClampTypeBasics::undefined});
     m_mt310s2d->fireHotplugInterrupt(infoMap);
     TimeMachineObject::feedEventLoop();
 
@@ -360,7 +360,7 @@ void test_hotplug_scpi_cmd::switchEmobDischargeOnIL1WithWithoutParam()
 {
     const QString channelAlias = "IL1";
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap infoMap;
-    infoMap.insert(channelAlias, {"EMOB_MOCK-00V00", cClamp::undefined});
+    infoMap.insert(channelAlias, {"EMOB_MOCK-00V00", ClampTypeBasics::undefined});
     m_mt310s2d->fireHotplugInterrupt(infoMap);
     TimeMachineObject::feedEventLoop();
 
@@ -408,7 +408,7 @@ void test_hotplug_scpi_cmd::switchEmobDischargeOffIL1WithWithoutParam()
 {
     const QString channelAlias = "IL1";
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap infoMap;
-    infoMap.insert(channelAlias, {"EMOB_MOCK-00V00", cClamp::undefined});
+    infoMap.insert(channelAlias, {"EMOB_MOCK-00V00", ClampTypeBasics::undefined});
     m_mt310s2d->fireHotplugInterrupt(infoMap);
     TimeMachineObject::feedEventLoop();
 
@@ -456,7 +456,7 @@ void test_hotplug_scpi_cmd::readEmobPruefgroessenIL1WithWithoutParam()
 {
     const QString channelAlias = "IL1";
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap infoMap;
-    infoMap.insert(channelAlias, {"EMOB_MOCK-00V00", cClamp::undefined});
+    infoMap.insert(channelAlias, {"EMOB_MOCK-00V00", ClampTypeBasics::undefined});
     m_mt310s2d->fireHotplugInterrupt(infoMap);
     TimeMachineObject::feedEventLoop();
 
@@ -504,7 +504,7 @@ void test_hotplug_scpi_cmd::writeEmobPruefgroessenIL1Fails()
 {
     const QString channelAlias = "IL1";
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap infoMap;
-    infoMap.insert(channelAlias, {"EMOB_MOCK-00V00", cClamp::undefined});
+    infoMap.insert(channelAlias, {"EMOB_MOCK-00V00", ClampTypeBasics::undefined});
     m_mt310s2d->fireHotplugInterrupt(infoMap);
     TimeMachineObject::feedEventLoop();
 

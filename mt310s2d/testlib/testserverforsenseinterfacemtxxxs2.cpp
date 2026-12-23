@@ -128,7 +128,7 @@ cClamp *TestServerForSenseInterfaceMtxxxs2::addClamp(int clampType, const QStrin
 
 void TestServerForSenseInterfaceMtxxxs2::addStdClamp()
 {
-    addClamp(cClamp::CL200ADC1000VDC, "IL1");
+    addClamp(ClampTypeBasics::CL200ADC1000VDC, "IL1");
     QString xml = TestLogHelpers::loadFile(":/import_clamp.xml");
     getClampInterface()->importClampXmls(xml, false);
 }

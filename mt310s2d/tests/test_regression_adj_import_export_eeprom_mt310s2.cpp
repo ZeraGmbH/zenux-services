@@ -148,8 +148,8 @@ void test_regression_adj_import_export_eeprom_mt310s2::allClampsEEpromWrite_data
 {
     QTest::addColumn<int>("clampType");
     QTest::addColumn<QString>("clampName");
-    for (int clampType=cClamp::undefined+1; clampType<cClamp::anzCL; ++clampType) {
-        const QString clampName = cClamp::getClampTypeName(clampType);
+    for (int clampType=ClampTypeBasics::undefined+1; clampType<ClampTypeBasics::anzCL; ++clampType) {
+        const QString clampName = ClampTypeBasics::getClampTypeName(clampType);
         QTest::newRow(qPrintable(clampName)) << clampType << clampName;
     }
 }
@@ -179,7 +179,7 @@ void test_regression_adj_import_export_eeprom_mt310s2::freshClampSetTypeIOnlyEep
     setupServers(std::make_shared<TestFactoryI2cCtrl>(true));
     cClamp *clamp = m_testServer->addClamp(0, "IAUX");
 
-    QString ret = ScpiSingleTransactionBlocked::cmd("SYSTEM:CLAMP:m7:TYPE", QString::number(cClamp::CL120A));
+    QString ret = ScpiSingleTransactionBlocked::cmd("SYSTEM:CLAMP:m7:TYPE", QString::number(ClampTypeBasics::CL120A));
     QCOMPARE(ret, ZSCPI::scpiAnswer[ZSCPI::ack]);
     QVERIFY(clamp->exportClampAdjData(refTime));
 
@@ -195,7 +195,7 @@ void test_regression_adj_import_export_eeprom_mt310s2::freshClampSetTypeUOnlyEep
     setupServers(std::make_shared<TestFactoryI2cCtrl>(true));
     cClamp *clamp = m_testServer->addClamp(0, "IAUX");
 
-    QString ret = ScpiSingleTransactionBlocked::cmd("SYSTEM:CLAMP:m7:TYPE", QString::number(cClamp::CL1000VDC));
+    QString ret = ScpiSingleTransactionBlocked::cmd("SYSTEM:CLAMP:m7:TYPE", QString::number(ClampTypeBasics::CL1000VDC));
     QCOMPARE(ret, ZSCPI::scpiAnswer[ZSCPI::ack]);
     QVERIFY(clamp->exportClampAdjData(refTime));
 
@@ -211,7 +211,7 @@ void test_regression_adj_import_export_eeprom_mt310s2::freshClampSetTypeUIEeprom
     setupServers(std::make_shared<TestFactoryI2cCtrl>(true));
     cClamp *clamp = m_testServer->addClamp(0, "IAUX");
 
-    QString ret = ScpiSingleTransactionBlocked::cmd("SYSTEM:CLAMP:m7:TYPE", QString::number(cClamp::CL200ADC1000VDC));
+    QString ret = ScpiSingleTransactionBlocked::cmd("SYSTEM:CLAMP:m7:TYPE", QString::number(ClampTypeBasics::CL200ADC1000VDC));
     QCOMPARE(ret, ZSCPI::scpiAnswer[ZSCPI::ack]);
     QVERIFY(clamp->exportClampAdjData(refTime));
 

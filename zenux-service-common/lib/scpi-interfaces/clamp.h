@@ -1,6 +1,7 @@
 #ifndef CLAMP_H
 #define CLAMP_H
 
+#include "clamptypebasics.h"
 #include "senseinterfacecommon.h"
 #include "pcbserver.h"
 #include "adjustmentxmlimportexporttemplate.h"
@@ -15,45 +16,12 @@ static const QString ClampDefaultVersion = QStringLiteral("unknown");
 class cClamp: public AdjustmentXmlImportExportTemplate, public ScpiConnection
 {
 public:
-    enum ClampTypes // APPEND NEW TYPES AT BOTTOM
-    {
-        undefined,
-        CL120A,
-        CL300A,
-        CL1000A,
-        EMOB32,
-        EMOB200DC,
-        EMOB80,
-        RC3000,
-        CL200ADC1000VDC, // LEM
-        CL1000VDC,
-
-        CL8ADC1000VDC,  // TESLA
-        CL800ADC1000VDC,
-
-        EMOB500DC,
-
-        CL8ADC1400VDC,  // VDE
-        CL800ADC1400VDC,
-        CL1400VDC,
-
-        CL1200ADC1400VDC, // LEM-3
-
-        EMOB750DC,
-        EMOB500_01DC, // EMOB 750 as EMOB 500
-
-        anzCL
-    };
     cClamp(PCBServer *server,
            SenseInterfaceCommon *senseInterface,
            const SenseSystem::cChannelSettings *chSettings,
            EepromI2cDeviceInterfacePtr adjMemory,
            quint8 ctrlChannelSecondary);
     virtual ~cClamp();
-
-    static ClampTypes readClampType(AdjustmentEepromReadWrite &eepromReadWrite);
-    static bool isValidClampType(quint8 type);
-    static QString getClampTypeName(quint8 type);
 
     void initSCPIConnection(const QString &leadingNodes);
     virtual QString exportXMLString(int indent = 1) override;
@@ -112,7 +80,7 @@ private:
     quint8 m_nCtrlChannelSecondary;
     QString m_sSerial =  ClampDefaultSerNo;
     QString m_sVersion = ClampDefaultVersion;
-    quint8 m_nType = undefined;
+    quint8 m_nType = ClampTypeBasics::undefined;
     quint32 m_nFlags = 0; // for future purpose
     QDateTime m_AdjDateTime;
     AdjustmentEepromReadWrite m_adjReadWrite;

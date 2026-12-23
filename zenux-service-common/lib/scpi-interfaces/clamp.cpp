@@ -32,7 +32,7 @@ cClamp::cClamp(PCBServer *server,
     m_nCtrlChannelSecondary(ctrlChannelSecondary),
     m_adjReadWrite(std::move(adjMemory))
 {
-    quint8 type = readClampType(m_adjReadWrite);
+    quint8 type = ClampTypeBasics::readClampType(m_adjReadWrite);
     initClamp(type);
     // we need an adjustment interface in whatever state the clamp connected is
     addSystAdjInterface();
@@ -42,7 +42,7 @@ cClamp::cClamp(PCBServer *server,
     connect(this, &ScpiConnection::cmdExecutionDone, server, &PCBServer::sendProtoAnswer);
     connect(server, &PCBServer::removeSubscribers, this, &ScpiConnection::onRemoveSubscribers);
 
-    if (type != undefined) {
+    if (type != ClampTypeBasics::undefined) {
         importClampAdjData();
         addSense();
         addSenseInterface();
@@ -129,7 +129,7 @@ bool cClamp::exportClampAdjData(QDateTime dateTimeWrite)
     stream << chksum;
     stream << m_nType;
     stream << m_nFlags;
-    stream << getClampTypeName(m_nType); // for sake of compatibilty
+    stream << ClampTypeBasics::getClampTypeName(m_nType); // for sake of compatibilty
     stream << m_sVersion; // version
     stream << m_sSerial; //  serial
     stream << m_AdjDateTime.toString(Qt::TextDate); // date, time
@@ -182,7 +182,7 @@ bool cClamp::importClampAdjData()
 
 QString cClamp::exportXMLString(int indent)
 {
-    if(!isValidType())
+    if(!isValidType()) // Hmm: Why other than ClampTypeStatics::isValidClampType???
         return QString();
 
     QDomDocument justqdom (QString("ClampAdjustmentData"));
@@ -192,7 +192,7 @@ QString cClamp::exportXMLString(int indent)
 
     QDomElement tag = justqdom.createElement( "Type" );
     pcbtag.appendChild( tag );
-    QDomText t = justqdom.createTextNode(getClampTypeName(m_nType));
+    QDomText t = justqdom.createTextNode(ClampTypeBasics::getClampTypeName(m_nType));
     tag.appendChild( t );
 
     tag = justqdom.createElement( "VersionNumber" );
@@ -281,7 +281,7 @@ bool cClamp::importXMLDocumentStatic(QDomDocument *qdomdoc, bool ignoreType,
                 TypeOK = true;
             }
             else {
-                TypeOK = qdElem.text() == getClampTypeName(clamptype);
+                TypeOK = qdElem.text() == ClampTypeBasics::getClampTypeName(clamptype);
                 if (!TypeOK) {
                     qCritical("Justdata import, wrong type information in xml file");
                     return false;
@@ -379,7 +379,7 @@ bool cClamp::importXmlForSerialNo(QDomDocument *qdomdoc, QString &serialNo)
 {
     serialNo = ClampDefaultSerNo;
     QString version = ClampDefaultVersion;
-    quint8 type = undefined;
+    quint8 type = ClampTypeBasics::undefined;
     return importXMLDocumentStatic(qdomdoc, true,
                                    type, serialNo, version,
                                    QList<SenseRangeCommon *>(), QList<SenseRangeCommon *>());
@@ -392,7 +392,7 @@ bool cClamp::importXMLDocument(QDomDocument *qdomdoc)
 
 bool cClamp::isValidType()
 {
-    return getClampTypeName(undefined) != getClampTypeName(m_nType);
+    return ClampTypeBasics::getClampTypeName(ClampTypeBasics::undefined) != ClampTypeBasics::getClampTypeName(m_nType);
 }
 
 quint8 cClamp::getAdjStatus()
@@ -414,20 +414,6 @@ quint8 cClamp::getAdjStatus()
         return Adjustment::notAdjusted;
     else
         return Adjustment::adjusted;
-}
-
-cClamp::ClampTypes cClamp::readClampType(AdjustmentEepromReadWrite &eepromReadWrite)
-{
-    if(eepromReadWrite.readData()) {
-        QByteArray ba = eepromReadWrite.getData();
-        quint8 type;
-        QDataStream stream(&ba, QIODevice::ReadWrite);
-        stream.setVersion(QDataStream::Qt_5_4);
-        stream.skipRawData(6);
-        stream >> type;
-        return ClampTypes(type);
-    }
-    return undefined;
 }
 
 void cClamp::createLEM1000VRanges(const PermissionStructAdj &permissions)
@@ -457,7 +443,7 @@ void cClamp::initClamp(quint8 type)
     const QString channelMName = m_chSettings->m_nameMx;
     switch (type)
     {
-    case CL120A:
+    case ClampTypeBasics::CL120A:
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("2V")), 48.0);
         m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C100A", true, 100.0, 2953735.0, 3692169.0, 11, acClampFlags, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("1V")), 48.0);
@@ -478,7 +464,7 @@ void cClamp::initClamp(quint8 type)
         m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C10mA",  true, 0.01,  279620.0,  349525.0, 20, acClampFlags, clampJustData));
         break;
 
-    case CL300A:
+    case ClampTypeBasics::CL300A:
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("5V")), 120.0);
         m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C300A", true, 300.0, 2097152.0, 2097152.0, 10, acClampFlags, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("2V")), 120.0);
@@ -497,7 +483,7 @@ void cClamp::initClamp(quint8 type)
         m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C150mA", true,  0.15, 1677722.0, 2097153.0, 20, acClampFlags, clampJustData));
         break;
 
-    case CL1000A:
+    case ClampTypeBasics::CL1000A:
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("1V")), 1200.0);
         m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C1000A", true, 1000.0, 2362988.0, 2362988.0, 12, acClampFlags, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("500mV")), 1200.0);
@@ -516,7 +502,7 @@ void cClamp::initClamp(quint8 type)
         m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C300mA", true,    0.3,  335544.0,  419430.0, 20, acClampFlags, clampJustData));
         break;
 
-    case EMOB32:
+    case ClampTypeBasics::EMOB32:
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("2V")), 1000.0);
         m_RangeList.append(new ClampSenseRange(m_scpiInterface,   "C50A", true, 50.0, 1772241.0, 2215301.0, 11, acClampFlags, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("500mV")), 1000.0);
@@ -533,7 +519,7 @@ void cClamp::initClamp(quint8 type)
         m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C50mA",  true, 0.05, 1677722.0, 2097152.0, 20, acClampFlags, clampJustData));
         break;
 
-    case EMOB200DC:
+    case ClampTypeBasics::EMOB200DC:
         // I
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("5V")), 1000.0);
         m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C200A", true, 200.0, 2516582.0, 2516582.0 * 1.25, 0x0A, dcClampMask, clampJustData));
@@ -548,7 +534,7 @@ void cClamp::initClamp(quint8 type)
         m_RangeListSecondary.append(new ClampSenseRange(m_scpiInterface, "C1000V", true, 1000.0, 3466367.0, 3466367.0 * 1.25, 1 /*8V*/, dcClampMask, clampJustData));
         break;
 
-    case EMOB80:
+    case ClampTypeBasics::EMOB80:
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("5V")), 1000.0);
         m_RangeList.append(new ClampSenseRange(m_scpiInterface,   "C100A", true, 100.0, 2097152.0, 2621440.0, 10, acClampFlags, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("2V")), 1000.0);
@@ -567,7 +553,7 @@ void cClamp::initClamp(quint8 type)
         m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C50mA", true,   0.05, 1677722.0, 2097152.0, 20, acClampFlags, clampJustData));
         break;
 
-    case RC3000:
+    case ClampTypeBasics::RC3000:
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("5V")), 1000.0);
         m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C3000A", true, 3000.0, 2516582.0, 2516582.0, 10, acClampFlags, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("500mV")), 1000.0);
@@ -576,7 +562,7 @@ void cClamp::initClamp(quint8 type)
         m_RangeList.append(new ClampSenseRange(m_scpiInterface,   "C30A", true,   30.0, 2013266.0, 2013266.0 * 1.25, 16, acClampFlags, clampJustData));
         break;
 
-    case CL200ADC1000VDC: // LEM U+I
+    case ClampTypeBasics::CL200ADC1000VDC: // LEM U+I
         // I
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("8V")), 500.0, permissionsOffsetAllowedAlways);
         m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C200A", true, 200.0, 2516582.0, 2516582.0 * 1.25, 0x09, dcClampMask, clampJustData));
@@ -604,11 +590,11 @@ void cClamp::initClamp(quint8 type)
         createLEM1000VRanges(permissionsOffsetAllowedAlways);
         break;
 
-    case CL1000VDC: // LEM U only
+    case ClampTypeBasics::CL1000VDC: // LEM U only
         createLEM1000VRanges(permissionsOffsetAllowedAlways);
         break;
 
-    case CL8ADC1000VDC: // TESLA U+I 8A/1000V
+    case ClampTypeBasics::CL8ADC1000VDC: // TESLA U+I 8A/1000V
         // I
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("1V")), 30.0, permissionsOffsetAllowedAlways);
         m_RangeList.append(new ClampSenseRange(m_scpiInterface,    "C8A", true, 8.0, 3024625.0, 3024625.0 * 1.25, 0x0C, dcClampMask, clampJustData));
@@ -624,7 +610,7 @@ void cClamp::initClamp(quint8 type)
         createLEM1000VRanges(permissionsOffsetAllowedAlways);
         break;
 
-    case CL800ADC1000VDC: // TESLA U+I 800A/1000V
+    case ClampTypeBasics::CL800ADC1000VDC: // TESLA U+I 800A/1000V
         // I
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("2V")), 1500.0, permissionsOffsetAllowedAlways);
         m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C800A", true, 800.0, 3024625.0, 3024625.0 * 1.30, 0x0B, dcClampMask, clampJustData));
@@ -642,7 +628,7 @@ void cClamp::initClamp(quint8 type)
         createLEM1000VRanges(permissionsOffsetAllowedAlways);
         break;
 
-    case EMOB500DC:
+    case ClampTypeBasics::EMOB500DC:
         // I
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("5V")), 2000.0);
         m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C500A", true, 500.0, 3145728.0, 3145728.0 * 1.25, 0x0A, dcClampMask, clampJustData));
@@ -657,7 +643,7 @@ void cClamp::initClamp(quint8 type)
         m_RangeListSecondary.append(new ClampSenseRange(m_scpiInterface, "C1000V", true, 1000.0, 3466367.0, 3466367.0 * 1.25, 1 /*8V*/, dcClampMask, clampJustData));
         break;
 
-    case EMOB750DC:
+    case ClampTypeBasics::EMOB750DC:
         // I
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("2V")), 1500.0);
         m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C750A", true, 750.0, 5316723.0, 5316723.0 *1.066, 0x0B, dcClampMask, clampJustData));
@@ -672,7 +658,7 @@ void cClamp::initClamp(quint8 type)
         m_RangeListSecondary.append(new ClampSenseRange(m_scpiInterface, "C1000V", true, 1000.0, 3466367.0, 3466367.0 * 1.25, 1 /*8V*/, dcClampMask, clampJustData));
         break;
 
-    case EMOB500_01DC:
+    case ClampTypeBasics::EMOB500_01DC:
         // I
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("2V")), 1500.0);
         m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C500A", true, 500.0, 3544482.0, 3544482.0 * 1.25, 0x0B, dcClampMask, clampJustData));
@@ -687,7 +673,7 @@ void cClamp::initClamp(quint8 type)
         m_RangeListSecondary.append(new ClampSenseRange(m_scpiInterface, "C1000V", true, 1000.0, 3466367.0, 3466367.0 * 1.25, 1 /*8V*/, dcClampMask, clampJustData));
         break;
 
-    case CL8ADC1400VDC: // VDE U+I 8A/1400V
+    case ClampTypeBasics::CL8ADC1400VDC: // VDE U+I 8A/1400V
         // I
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("1V")), 30.0, permissionsOffsetAllowedAlways);
         m_RangeList.append(new ClampSenseRange(m_scpiInterface,    "C8A", true, 8.0, 3024625.0, 3024625.0 * 1.25, 0x0C, dcClampMask, clampJustData));
@@ -705,7 +691,7 @@ void cClamp::initClamp(quint8 type)
         createVDE1400VRanges(permissionsOffsetAllowedAlways);
         break;
 
-    case CL800ADC1400VDC: // VDE U+I 800A/1400V
+    case ClampTypeBasics::CL800ADC1400VDC: // VDE U+I 800A/1400V
         // I
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("2V")), 1500.0);
         m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C800A", true, 800.0, 3024625.0, 3024625.0 * 1.30, 0x0B, dcClampMask, clampJustData));
@@ -723,7 +709,7 @@ void cClamp::initClamp(quint8 type)
         createVDE1400VRanges(permissionsOffsetAllowedAlways);
         break;
 
-    case CL1200ADC1400VDC: // LEM-3 1200A/1400V
+    case ClampTypeBasics::CL1200ADC1400VDC: // LEM-3 1200A/1400V
         // I
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("5V")), 1500.0, permissionsOffsetAllowedAlways);
         m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C1200A", true, 1200.0, 2684355.0, 2684355.0 * 1.2625, 0x0A, dcClampMask, clampJustData));
@@ -743,85 +729,15 @@ void cClamp::initClamp(quint8 type)
         createVDE1400VRanges(permissionsOffsetAllowedAlways);
         break;
 
-    case CL1400VDC:
+    case ClampTypeBasics::CL1400VDC:
         createVDE1400VRanges(permissionsOffsetAllowedAlways);
         break;
     }
 
     if(!m_RangeList.isEmpty() || !m_RangeListSecondary.isEmpty())
-        qInfo("Clamp type: %s", qPrintable(getClampTypeName(type)));
+        qInfo("Clamp type: %s", qPrintable(ClampTypeBasics::getClampTypeName(type)));
     else
         qCritical("Unkown clamp type %u - no ranges set!", type);
-}
-
-bool cClamp::isValidClampType(quint8 type)
-{
-    return type > undefined && type < anzCL;
-}
-
-QString cClamp::getClampTypeName(quint8 type)
-{
-    QString CLName;
-    switch (type)
-    {
-    case CL120A:
-        CLName = QString("CL120A");
-        break;
-    case CL300A:
-        CLName = QString("CL300A");
-        break;
-    case CL1000A:
-        CLName  = QString("CL1000A");
-        break;
-    case EMOB32:
-        CLName = QString("EMOB32");
-        break;
-    case EMOB200DC:
-        CLName = QString("EMOB200DC");
-        break;
-    case EMOB80:
-        CLName = QString("EMOB80");
-        break;
-    case RC3000:
-        CLName = QString("RC3000");
-        break;
-    case CL200ADC1000VDC:
-        CLName = QString("CL200ADC1000VDC");
-        break;
-    case CL1000VDC:
-        CLName = QString("CL1000VDC");
-        break;
-    case CL8ADC1000VDC:
-        CLName = QString("CL8ADC1000VDC");
-        break;
-    case CL800ADC1000VDC:
-        CLName = QString("CL800ADC1000VDC");
-        break;
-    case EMOB500DC:
-        CLName = QString("EMOB500DC");
-        break;
-    case EMOB750DC:
-        CLName = QString("EMOB750DC");
-        break;
-    case EMOB500_01DC:
-        CLName = QString("EMOB500-01DC");
-        break;
-    case CL8ADC1400VDC:
-        CLName = QString("CL8ADC1400VDC");
-        break;
-    case CL800ADC1400VDC:
-        CLName = QString("CL800ADC1400VDC");
-        break;
-    case CL1200ADC1400VDC:
-        CLName = QString("CL1200ADC1400VDC");
-        break;
-    case CL1400VDC:
-        CLName = QString("CL1400VDC");
-        break;
-    default:
-        CLName = QString("Undefined");
-    }
-    return CLName;
 }
 
 void cClamp::addSense()
@@ -1018,9 +934,8 @@ QString cClamp::scpiReadWriteType(QString& scpi)
     }
     else {
         if (cmd.isCommand(1)) {
-            quint8 type;
-            type = cmd.getParam(0).toInt();
-            if ( (type > undefined) && (type < anzCL)) {
+            quint8 type = cmd.getParam(0).toInt();
+            if (ClampTypeBasics::isValidClampType(type)) {
                 removeAllRanges();
                 initClamp(type);
                 if (exportClampAdjData(QDateTime::currentDateTime())) {
@@ -1048,7 +963,7 @@ QString cClamp::scpiReadName(QString& scpi)
     QString answer;
     cSCPICommand cmd =scpi;
     if (cmd.isQuery()) {
-        answer = getClampTypeName(m_nType);
+        answer = ClampTypeBasics::getClampTypeName(m_nType);
     }
     else {
         answer = ZSCPI::scpiAnswer[ZSCPI::nak];
@@ -1079,7 +994,7 @@ QString cClamp::scpiReadFlash(QString& scpi)
     QString answer;
     cSCPICommand cmd = scpi;
     if (cmd.isCommand(1) && (cmd.getParam(0) == "")) {
-        if (readClampType(m_adjReadWrite) == m_nType) { // we first look whether the type matches
+        if (ClampTypeBasics::readClampType(m_adjReadWrite) == m_nType) { // we first look whether the type matches
             importClampAdjData();
             answer = ZSCPI::scpiAnswer[ZSCPI::ack];
         }

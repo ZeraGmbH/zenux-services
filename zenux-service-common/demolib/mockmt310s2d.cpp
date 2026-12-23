@@ -54,7 +54,7 @@ void MockMt310s2d::fireHotplugInterrupt(const AbstractMockAllServices::ChannelAl
                 interruptMask |= (1 << channelSetting->m_nPluggedBit);
                 hotDevicesToSet[channelSetting->m_nMuxChannelNo] = hotplugI2CBus;
             }
-            if(cClamp::isValidClampType(hotplugI2CBus.clamp)) {
+            if(ClampTypeBasics::isValidClampType(hotplugI2CBus.clamp)) {
                 MockClampPlugger mockPlugger(senseSettings, m_server->getI2cSettings());
                 mockPlugger.initClampAdjMem(hotplugI2CBus.clamp, channelAlias);
                 interruptMask |= (1 << channelSetting->m_nPluggedBit);
@@ -71,7 +71,7 @@ void MockMt310s2d::addStandardEmobControllers(const QStringList &channelAliases)
 {
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap deviceMap = getCurrentHotplugMap();
     for (const QString &channelAlias : channelAliases)
-        deviceMap.insert(channelAlias, {"EMOB_MOCK-00V00", cClamp::undefined});
+        deviceMap.insert(channelAlias, {"EMOB_MOCK-00V00", ClampTypeBasics::undefined});
     fireHotplugInterrupt(deviceMap);
 }
 
@@ -117,7 +117,7 @@ void MockMt310s2d::onSimulGuiHotplugDevChanged(int channelIndex, int deviceIndex
     QString hotplugName = availableNames[deviceIndex];
     AbstractMockAllServices::hotplugI2cBus newDevice = MockAvailableHotplugDevices::getHotDevices(hotplugName, channelAlias);
     bool change = false;
-    bool addDevice = !newDevice.controllerName.isEmpty() || newDevice.clamp != cClamp::undefined;
+    bool addDevice = !newDevice.controllerName.isEmpty() || newDevice.clamp != ClampTypeBasics::undefined;
     if (addDevice) {
         change = !m_channelAliasesHotplugI2cBus.contains(channelAlias);
         m_channelAliasesHotplugI2cBus[channelAlias] = newDevice;

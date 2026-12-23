@@ -3,7 +3,7 @@
 
 #include <QStringList>
 #include "hotpluggablecontrollercontainer.h"
-#include "clamp.h"
+#include "clamptypebasics.h"
 
 class AbstractMockAllServices
 {
@@ -15,9 +15,9 @@ public:
     struct hotplugI2cBus {
         QString controllerName;
         QVector<QByteArray> emobDataReceived = QVector<QByteArray>(MaxHotControllerCount);
-        cClamp::ClampTypes clamp = cClamp::undefined;
+        ClampTypeBasics::ClampTypes clamp = ClampTypeBasics::undefined;
         hotplugI2cBus() = default;
-        hotplugI2cBus(const QString &controllerName, cClamp::ClampTypes clamp) {
+        hotplugI2cBus(const QString &controllerName, ClampTypeBasics::ClampTypes clamp) {
             this->controllerName = controllerName;
             this->clamp = clamp;
         }
@@ -31,7 +31,7 @@ public:
     virtual void addStandardEmobControllers(const QStringList &channelAliases) = 0;
     struct clampParam {
         QString channelAlias;
-        cClamp::ClampTypes clamp = cClamp::undefined;
+        ClampTypeBasics::ClampTypes clamp = ClampTypeBasics::undefined;
     };
     virtual void removeAllHotplugDevices() = 0;
     virtual void addClamps(const QList<clampParam> &clampParams) = 0;

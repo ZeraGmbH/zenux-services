@@ -76,7 +76,7 @@ void test_hotpluggablecontrollercontainer::addI1Controller()
     QSignalSpy spy(container.get(), &HotPluggableControllerContainer::sigControllersChanged);
 
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap deviceMap;
-    deviceMap.insert("IL1", {"EMOB", cClamp::undefined});
+    deviceMap.insert("IL1", {"EMOB", ClampTypeBasics::undefined});
     m_mt310s2d->fireHotplugInterrupt(deviceMap);
     TimeMachineObject::feedEventLoop();
 
@@ -92,8 +92,8 @@ void test_hotpluggablecontrollercontainer::addI1I2Controllers()
     QSignalSpy spy(container.get(), &HotPluggableControllerContainer::sigControllersChanged);
 
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap deviceMap;
-    deviceMap.insert("IL1", {"EMOB", cClamp::undefined});
-    deviceMap.insert("IL2", {"EMOB", cClamp::undefined});
+    deviceMap.insert("IL1", {"EMOB", ClampTypeBasics::undefined});
+    deviceMap.insert("IL2", {"EMOB", ClampTypeBasics::undefined});
     m_mt310s2d->fireHotplugInterrupt(deviceMap);
     TimeMachineObject::feedEventLoop();
 
@@ -110,7 +110,7 @@ void test_hotpluggablecontrollercontainer::addI1ControllerTwice()
     QSignalSpy spy(container.get(), &HotPluggableControllerContainer::sigControllersChanged);
 
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap deviceMap;
-    deviceMap.insert("IL1", {"EMOB", cClamp::undefined});
+    deviceMap.insert("IL1", {"EMOB", ClampTypeBasics::undefined});
     m_mt310s2d->fireHotplugInterrupt(deviceMap);
     TimeMachineObject::feedEventLoop();
     m_mt310s2d->fireHotplugInterrupt(deviceMap);
@@ -128,8 +128,8 @@ void test_hotpluggablecontrollercontainer::addI1I2ControllerRemoveI2()
     QSignalSpy spy(container.get(), &HotPluggableControllerContainer::sigControllersChanged);
 
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap deviceMap;
-    deviceMap.insert("IL1", {"EMOB", cClamp::undefined});
-    deviceMap.insert("IL2", {"EMOB", cClamp::undefined});
+    deviceMap.insert("IL1", {"EMOB", ClampTypeBasics::undefined});
+    deviceMap.insert("IL2", {"EMOB", ClampTypeBasics::undefined});
     m_mt310s2d->fireHotplugInterrupt(deviceMap);
     TimeMachineObject::feedEventLoop();
     deviceMap.remove("IL2");
@@ -147,7 +147,7 @@ void test_hotpluggablecontrollercontainer::addI1ControllerCheckI2cSettings()
     createServers();
 
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap deviceMap;
-    deviceMap.insert("IL1", {"EMOB", cClamp::undefined});
+    deviceMap.insert("IL1", {"EMOB", ClampTypeBasics::undefined});
     m_mt310s2d->fireHotplugInterrupt(deviceMap);
     TimeMachineObject::feedEventLoop();
 
@@ -168,10 +168,10 @@ void test_hotpluggablecontrollercontainer::addI1I2I3IAuxControllerCheckMuxSettin
     createServers();
 
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap deviceMap;
-    deviceMap.insert("IL1", {"EMOB", cClamp::undefined});
-    deviceMap.insert("IL2", {"EMOB", cClamp::undefined});
-    deviceMap.insert("IL3", {"EMOB", cClamp::undefined});
-    deviceMap.insert("IAUX", {"EMOB", cClamp::undefined});
+    deviceMap.insert("IL1", {"EMOB", ClampTypeBasics::undefined});
+    deviceMap.insert("IL2", {"EMOB", ClampTypeBasics::undefined});
+    deviceMap.insert("IL3", {"EMOB", ClampTypeBasics::undefined});
+    deviceMap.insert("IAUX", {"EMOB", ClampTypeBasics::undefined});
     m_mt310s2d->fireHotplugInterrupt(deviceMap);
     TimeMachineObject::feedEventLoop();
 
@@ -201,7 +201,7 @@ void test_hotpluggablecontrollercontainer::addI1ControllerBootloaderActiveCheckS
     QSignalSpy spy(container.get(), &HotPluggableControllerContainer::sigControllersChanged);
 
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap deviceMap;
-    deviceMap.insert("IL1", {"EMOB", cClamp::undefined});
+    deviceMap.insert("IL1", {"EMOB", ClampTypeBasics::undefined});
     m_mt310s2d->fireHotplugInterrupt(deviceMap);
     TimeMachineObject::feedEventLoop();
 
@@ -224,8 +224,8 @@ void test_hotpluggablecontrollercontainer::addI1I2ControllerApplicationActiveChe
     QSignalSpy spy(container.get(), &HotPluggableControllerContainer::sigControllersChanged);
 
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap deviceMap;
-    deviceMap.insert("IL1", {"EMOB", cClamp::undefined});
-    deviceMap.insert("IL2", {"EMOB", cClamp::undefined});
+    deviceMap.insert("IL1", {"EMOB", ClampTypeBasics::undefined});
+    deviceMap.insert("IL2", {"EMOB", ClampTypeBasics::undefined});
     m_mt310s2d->fireHotplugInterrupt(deviceMap);
     TimeMachineObject::feedEventLoop();
 
@@ -244,8 +244,8 @@ void test_hotpluggablecontrollercontainer::addI1I2ControllerBootloaderActiveChec
     QSignalSpy spy(container.get(), &HotPluggableControllerContainer::sigControllersChanged);
 
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap deviceMap;
-    deviceMap.insert("IL1", {"EMOB", cClamp::undefined});
-    deviceMap.insert("IL2", {"EMOB", cClamp::undefined});
+    deviceMap.insert("IL1", {"EMOB", ClampTypeBasics::undefined});
+    deviceMap.insert("IL2", {"EMOB", ClampTypeBasics::undefined});
     m_mt310s2d->fireHotplugInterrupt(deviceMap);
     TimeMachineObject::feedEventLoop();
 
@@ -269,7 +269,7 @@ void test_hotpluggablecontrollercontainer::addI1ControllerBootloaderActiveAndRem
     QSignalSpy spy(container.get(), &HotPluggableControllerContainer::sigControllersChanged);
 
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap deviceMap;
-    deviceMap.insert("IL1", {"EMOB", cClamp::undefined});
+    deviceMap.insert("IL1", {"EMOB", ClampTypeBasics::undefined});
     m_mt310s2d->fireHotplugInterrupt(deviceMap);
     TimeMachineObject::feedEventLoop();
 
@@ -295,7 +295,7 @@ void test_hotpluggablecontrollercontainer::addI1ControllerBootloaderActiveAndAdd
     QSignalSpy spy(container.get(), &HotPluggableControllerContainer::sigControllersChanged);
 
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap deviceMap;
-    deviceMap.insert("IL1", {"EMOB", cClamp::undefined});
+    deviceMap.insert("IL1", {"EMOB", ClampTypeBasics::undefined});
     m_mt310s2d->fireHotplugInterrupt(deviceMap);
     TimeMachineObject::feedEventLoop();
     QCOMPARE(spy.count(), 0);
@@ -304,7 +304,7 @@ void test_hotpluggablecontrollercontainer::addI1ControllerBootloaderActiveAndAdd
     QCOMPARE(controllers.size(), 0);
 
     TimeMachineForTest::getInstance()->processTimers(WaitControllerApplicationStartIssuedByBootloader/2); // 0.5
-    deviceMap.insert("IL2", {"EMOB", cClamp::undefined});
+    deviceMap.insert("IL2", {"EMOB", ClampTypeBasics::undefined});
     m_mt310s2d->fireHotplugInterrupt(deviceMap);
     TimeMachineObject::feedEventLoop();
     QCOMPARE(spy.count(), 0);
@@ -333,7 +333,7 @@ void test_hotpluggablecontrollercontainer::clampControllerSequence()
 
     // add clamp only IL1
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap deviceMap;
-    deviceMap.insert("IL1", {"", cClamp::CL1000A});
+    deviceMap.insert("IL1", {"", ClampTypeBasics::CL1000A});
     m_mt310s2d->fireHotplugInterrupt(deviceMap);
     TimeMachineObject::feedEventLoop();
 
@@ -343,7 +343,7 @@ void test_hotpluggablecontrollercontainer::clampControllerSequence()
     controllers.clear();
 
     // add emob to clamp IL2
-    deviceMap.insert("IL2", {"Emob", cClamp::CL1000A});
+    deviceMap.insert("IL2", {"Emob", ClampTypeBasics::CL1000A});
     m_mt310s2d->fireHotplugInterrupt(deviceMap);
     TimeMachineObject::feedEventLoop();
     QCOMPARE(spy.count(), 1);
@@ -374,8 +374,8 @@ void test_hotpluggablecontrollercontainer::clampControllerSequence()
     controllers.clear();
 
     // add clamp IL1 & emob only IL2
-    deviceMap.insert("IL1", {"", cClamp::CL1000A});
-    deviceMap.insert("IL2", {"Emob", cClamp::undefined});
+    deviceMap.insert("IL1", {"", ClampTypeBasics::CL1000A});
+    deviceMap.insert("IL2", {"Emob", ClampTypeBasics::undefined});
     m_mt310s2d->fireHotplugInterrupt(deviceMap);
     TimeMachineObject::feedEventLoop();
     QCOMPARE(spy.count(), 1);

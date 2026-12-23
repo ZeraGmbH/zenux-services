@@ -1,5 +1,5 @@
 #include "mockavailablehotplugdevices.h"
-#include "clamp.h"
+#include "clamptypebasics.h"
 
 QMap<QString, AbstractMockAllServices::hotplugI2cBus> MockAvailableHotplugDevices::m_availableHotDeviceMap;
 
@@ -27,12 +27,12 @@ void MockAvailableHotplugDevices::initMap()
         return;
 
     m_availableHotDeviceMap["--"] = AbstractMockAllServices::hotplugI2cBus();
-    for (int clampType=cClamp::undefined+1; clampType<cClamp::anzCL; ++clampType) {
-        const QString deviceName = cClamp::getClampTypeName(clampType);
+    for (int clampType = ClampTypeBasics::undefined+1; clampType<ClampTypeBasics::anzCL; ++clampType) {
+        const QString deviceName = ClampTypeBasics::getClampTypeName(clampType);
         if (deviceName.startsWith("EMOB", Qt::CaseInsensitive))
-            m_availableHotDeviceMap[deviceName] = AbstractMockAllServices::hotplugI2cBus{deviceName, cClamp::ClampTypes(clampType)};
+            m_availableHotDeviceMap[deviceName] = AbstractMockAllServices::hotplugI2cBus{deviceName, ClampTypeBasics::ClampTypes(clampType)};
         else
-            m_availableHotDeviceMap[deviceName] = AbstractMockAllServices::hotplugI2cBus{"", cClamp::ClampTypes(clampType)};
+            m_availableHotDeviceMap[deviceName] = AbstractMockAllServices::hotplugI2cBus{"", ClampTypeBasics::ClampTypes(clampType)};
     }
-    m_availableHotDeviceMap["MT650e"] = AbstractMockAllServices::hotplugI2cBus{"MT650e", cClamp::undefined};
+    m_availableHotDeviceMap["MT650e"] = AbstractMockAllServices::hotplugI2cBus{"MT650e", ClampTypeBasics::undefined};
 }

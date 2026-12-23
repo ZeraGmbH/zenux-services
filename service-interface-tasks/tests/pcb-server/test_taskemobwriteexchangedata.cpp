@@ -46,7 +46,7 @@ void test_taskemobwriteexchangedata::writeProperly()
     const QString channelAlias = "IL1";
     constexpr int emobId = 2;
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap infoMap;
-    infoMap.insert(channelAlias, {"EMOB_MOCK-00V00", cClamp::undefined});
+    infoMap.insert(channelAlias, {"EMOB_MOCK-00V00", ClampTypeBasics::undefined});
     m_mt310s2d->fireHotplugInterrupt(infoMap);
     TimeMachineObject::feedEventLoop();
 
@@ -69,7 +69,7 @@ void test_taskemobwriteexchangedata::writeProperlyEmpty()
     const QString channelAlias = "IL1";
     constexpr int emobId = 2;
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap infoMap;
-    infoMap.insert(channelAlias, {"EMOB_MOCK-00V00", cClamp::undefined});
+    infoMap.insert(channelAlias, {"EMOB_MOCK-00V00", ClampTypeBasics::undefined});
     m_mt310s2d->fireHotplugInterrupt(infoMap);
     TimeMachineObject::feedEventLoop();
 
@@ -93,7 +93,7 @@ void test_taskemobwriteexchangedata::writeWrongChannel()
     const QString channelAlias = "IL1";
     constexpr int emobId = 2;
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap infoMap;
-    infoMap.insert(channelAlias, {"EMOB_MOCK-00V00", cClamp::undefined});
+    infoMap.insert(channelAlias, {"EMOB_MOCK-00V00", ClampTypeBasics::undefined});
     m_mt310s2d->fireHotplugInterrupt(infoMap);
     TimeMachineObject::feedEventLoop();
 
