@@ -1,4 +1,5 @@
 #include "clamptypebasics.h"
+#include "senseinterfacecommon.h"
 #include <QDataStream>
 
 ClampTypeBasics::ClampTypes ClampTypeBasics::readClampType(AdjustmentEepromReadWrite &eepromReadWrite)
@@ -83,4 +84,14 @@ QString ClampTypeBasics::getClampTypeName(quint8 type)
         clampName = QString("Undefined");
     }
     return clampName;
+}
+
+int ClampTypeBasics::rangeFlagsExtern()
+{
+    return modeAC | Clamp;
+}
+
+int ClampTypeBasics::rangeFlagsExternDc()
+{
+    return rangeFlagsExtern() | modeDC;
 }

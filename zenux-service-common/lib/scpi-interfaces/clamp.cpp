@@ -413,7 +413,7 @@ quint8 cClamp::getAdjStatus()
 
 void cClamp::createLEM1000VRanges(const PermissionStructAdj &permissions)
 {
-    const quint16 dcClampMask = m_pSenseInterface->rangeFlagsExternDc();
+    const quint16 dcClampMask = ClampTypeBasics::rangeFlagsExternDc();
     m_sChannelNameSecondary = m_pSenseInterface->getChannelByCtrlChannelNo(m_nCtrlChannelSecondary);
     AdjRangeScpiClamp* clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(m_sChannelNameSecondary, QString("8V")), 118.6, permissions);
     m_RangeListSecondary.append(new ClampSenseRange(m_scpiInterface, "C1000V", true, 1000.0, 3535110.0, 3535110.0 * 1.25, 0x01 /*8V*/, dcClampMask, clampJustData));
@@ -421,7 +421,7 @@ void cClamp::createLEM1000VRanges(const PermissionStructAdj &permissions)
 
 void cClamp::createVDE1400VRanges(const PermissionStructAdj &permissions)
 {
-    const quint16 dcClampMask = m_pSenseInterface->rangeFlagsExternDc();
+    const quint16 dcClampMask = ClampTypeBasics::rangeFlagsExternDc();
     m_sChannelNameSecondary = m_pSenseInterface->getChannelByCtrlChannelNo(m_nCtrlChannelSecondary);
     AdjRangeScpiClamp* clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(m_sChannelNameSecondary, QString("8V")), 148.1, permissions);
     m_RangeListSecondary.append(new ClampSenseRange(m_scpiInterface, "C1400V", true, 1400.0, 3966009.0, 3966009.0 * 1.25, 0x01 /*8V*/, dcClampMask, clampJustData));
@@ -433,9 +433,9 @@ void cClamp::initClamp(quint8 type)
     AdjRangeScpiClamp* clampJustData;
     PermissionStructAdj permissionsOffsetAllowedAlways;
     permissionsOffsetAllowedAlways.funcAllowAdjOffset = PermissionFunctions::allowAlways;
-    const quint16 acClampFlags = m_pSenseInterface->rangeFlagsExtern();
-    const quint16 dcClampMask = m_pSenseInterface->rangeFlagsExternDc();
     const QString channelMName = m_chSettings->m_nameMx;
+    const quint16 acClampFlags = ClampTypeBasics::rangeFlagsExtern();
+    const quint16 dcClampMask = ClampTypeBasics::rangeFlagsExternDc();
     switch (type)
     {
     case ClampTypeBasics::CL120A:
