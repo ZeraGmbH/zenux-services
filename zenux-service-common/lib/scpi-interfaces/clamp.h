@@ -51,8 +51,6 @@ private:
     void addSenseInterface();
     void addSystAdjInterface();
     void addSystAdjInterfaceChannel(const QString &channelName);
-    void createLEM1000VRanges(const PermissionStructAdj &permissions);
-    void createVDE1400VRanges(const PermissionStructAdj &permissions);
     SenseRangeCommon* getRange(const QString &name);
     void removeAllRanges();
     void exportRangeXml(QDomDocument &justqdom, QDomElement &typeTag, SenseRangeCommon *range);
