@@ -1,4 +1,4 @@
-#include "test_booloaderstopper.h"
+#include "test_bootloaderstopper.h"
 #include "testfactoryi2cctrl.h"
 #include "i2cctlbootloaderstopper.h"
 #include <timemachinefortest.h>
@@ -6,15 +6,15 @@
 #include <QSignalSpy>
 #include <QTest>
 
-QTEST_MAIN(test_booloaderstopper)
+QTEST_MAIN(test_bootloaderstopper)
 
-void test_booloaderstopper::init()
+void test_bootloaderstopper::init()
 {
     TimerFactoryQtForTest::enableTest();
     TimeMachineForTest::reset();
 }
 
-void test_booloaderstopper::applicationRunning()
+void test_bootloaderstopper::applicationRunning()
 {
     TestFactoryI2cCtrlPtr ctrlFactory = std::make_shared<TestFactoryI2cCtrl>(true);
     ctrlFactory->simulateApplicationRunnung();
@@ -29,7 +29,7 @@ void test_booloaderstopper::applicationRunning()
     QCOMPARE(arguments.at(0).toInt(), 42);
 }
 
-void test_booloaderstopper::bootloaderRunning()
+void test_bootloaderstopper::bootloaderRunning()
 {
     TestFactoryI2cCtrlPtr ctrlFactory = std::make_shared<TestFactoryI2cCtrl>(true);
     ctrlFactory->simulateBootloaderRunning();
