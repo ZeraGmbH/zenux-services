@@ -2,6 +2,7 @@
 #define CLAMP_H
 
 #include "clamptypebasics.h"
+#include "clamprangeset.h"
 #include "senseinterfacecommon.h"
 #include "pcbserver.h"
 #include "adjustmentxmlimportexporttemplate.h"
@@ -70,9 +71,7 @@ private:
 
     SenseInterfaceCommon *m_pSenseInterface = nullptr;
     const SenseSystem::cChannelSettings *m_chSettings;
-    QList<SenseRangeCommon*> m_RangeList;
-    QList<SenseRangeCommon*> m_RangeListSecondary;
-    QString m_sChannelNameSecondary;
+    ClampRangeSet m_ranges;
 
     quint8 m_nCtrlChannelSecondary;
     QString m_sSerial =  ClampDefaultSerNo;
