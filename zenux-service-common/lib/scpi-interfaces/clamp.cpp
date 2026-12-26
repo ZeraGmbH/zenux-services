@@ -122,7 +122,8 @@ bool cClamp::exportClampAdjData(QDateTime dateTimeWrite)
     stream << count; // first we write place holders for count and chksum this is the same for each adjflash object
     stream << chksum;
     stream << m_nType;
-    stream << m_nFlags;
+    quint32 futureFlags = 0;
+    stream << futureFlags;
     stream << ClampTypeBasics::getClampTypeName(m_nType); // for sake of compatibilty
     stream << m_sVersion; // version
     stream << m_sSerial; //  serial
@@ -148,7 +149,8 @@ bool cClamp::importClampAdjData()
 
         stream.skipRawData(6);
         stream >> m_nType;
-        stream >> m_nFlags;
+        quint32 futureFlags = 0;
+        stream >> futureFlags;
         QString clampTypeNameDummy;
         stream >> clampTypeNameDummy; // for sake of compatibility
         stream >> m_sVersion;

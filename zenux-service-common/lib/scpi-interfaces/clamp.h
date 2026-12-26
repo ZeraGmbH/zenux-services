@@ -77,7 +77,6 @@ private:
     QString m_sSerial =  ClampDefaultSerNo;
     QString m_sVersion = ClampDefaultVersion;
     quint8 m_nType = ClampTypeBasics::undefined;
-    quint32 m_nFlags = 0; // for future purpose
     QDateTime m_AdjDateTime;
     AdjustmentEepromReadWrite m_adjReadWrite;
 };
