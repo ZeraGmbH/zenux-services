@@ -47,7 +47,8 @@ enum ScpiCommands
     OffsetSingle,
     DirectJustStatus,
     DirectJustCompute,
-    DirectJustInit
+    DirectJustInit,
+    CvRatio
 };
 
 AdjRangeScpi::AdjRangeScpi(const std::shared_ptr<cSCPI> &scpiInterface,
@@ -77,6 +78,7 @@ void AdjRangeScpi::initSCPIConnection(const QString &leadingNodes)
     addDelegate(QString("%1CORRECTION").arg(adjLeadNodes), "STATUS", SCPI::isQuery, m_scpiInterface, DirectJustStatus);
     addDelegate(QString("%1CORRECTION").arg(adjLeadNodes), "COMPUTE", SCPI::isCmdwP, m_scpiInterface, DirectJustCompute);
     addDelegate(QString("%1CORRECTION").arg(adjLeadNodes), "INIT", SCPI::isCmdwP, m_scpiInterface, DirectJustInit);
+    addDelegate(QString("%1CORRECTION").arg(adjLeadNodes), "CVRATIO", SCPI::isCmdwP, m_scpiInterface, CvRatio);
 
     connect(&m_gainCorrection, &ScpiConnection::cmdExecutionDone, this, &ScpiConnection::cmdExecutionDone);
     m_gainCorrection.initSCPIConnection(QString("%1CORRECTION:GAIN").arg(adjLeadNodes));
@@ -137,6 +139,9 @@ void AdjRangeScpi::executeProtoScpi(int cmdCode, const ProtonetCommandPtr &proto
         break;
     case DirectJustInit:
         protoCmd->m_sOutput = scpiCmdInitJustData(protoCmd->m_sInput);
+        break;
+    case CvRatio:
+        protoCmd->m_sOutput = scpiQueryCvRatio(protoCmd->m_sInput);
         break;
     }
     if (protoCmd->m_bwithOutput)
@@ -254,6 +259,14 @@ QString AdjRangeScpi::scpiCmdInitJustData(const QString &scpiInput)
             return ZSCPI::scpiAnswer[ZSCPI::ack];
         return ZSCPI::scpiAnswer[ZSCPI::erraut];
     }
+    return ZSCPI::scpiAnswer[ZSCPI::nak];
+}
+
+QString AdjRangeScpi::scpiQueryCvRatio(const QString &scpiInput)
+{
+    cSCPICommand cmd = scpiInput;
+    if (cmd.isQuery(0))
+        return QString::number(getClampCvRatio());
     return ZSCPI::scpiAnswer[ZSCPI::nak];
 }
 

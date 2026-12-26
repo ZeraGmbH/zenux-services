@@ -24,3 +24,8 @@ double AdjRangeScpiClamp::getOffsetCorrectionTotal(double par)
 {
     return getOffsetCorrectionSingle(par) + m_deviceInternalRange->getJustData()->getOffsetCorrectionSingle(par / m_cvRatio);
 }
+
+double AdjRangeScpiClamp::getClampCvRatio() const
+{
+    return m_cvRatio;
+}

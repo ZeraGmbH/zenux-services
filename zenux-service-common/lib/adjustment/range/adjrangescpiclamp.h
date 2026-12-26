@@ -18,6 +18,7 @@ protected:
     virtual double getGainCorrectionTotal(double par) override;
     virtual double getPhaseCorrectionTotal(double par) override;
     virtual double getOffsetCorrectionTotal(double par) override;
+    virtual double getClampCvRatio() const override;
 
 private:
     SenseRangeCommon* m_deviceInternalRange;

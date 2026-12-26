@@ -14,6 +14,7 @@ static const QString JsonOvRejectionStr = QStringLiteral("ovrejection");
 static const QString JsonAdcRejectionStr = QStringLiteral("adcrejection");
 static const QString JsonAdjustStatusFlags = QStringLiteral("adjuststatusflags");
 static const QString JsonAdjustControllerSelection = QStringLiteral("ctrlselection");
+static const QString JsonAdjustClampCvRatio = QStringLiteral("clampcvratio");
 
 QString SenseRegressionHelper::getJsonNumString(int clampTypeNo)
 {
@@ -49,6 +50,9 @@ void SenseRegressionHelper::addRangeConstantDataToJson(const QString &rangeName,
 
     QString ctrlSelectionNum = ScpiSingleTransactionBlocked::query(QString("SENS:%1:%2:CTRLSELECTION?").arg(channelName, rangeName));
     range.insert(JsonAdjustControllerSelection, ctrlSelectionNum);
+
+    QString ctrlClampCvRatio = ScpiSingleTransactionBlocked::query(QString("SENS:%1:%2:CORRECTION:CVRATIO?").arg(channelName, rangeName));
+    range.insert(JsonAdjustClampCvRatio, ctrlClampCvRatio);
 }
 
 QByteArray SenseRegressionHelper::genJsonConstantValuesAllRanges(const QList<SenseSystem::cChannelSettings *> &channelSettings,

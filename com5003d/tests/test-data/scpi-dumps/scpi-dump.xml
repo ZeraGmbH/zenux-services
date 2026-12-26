@@ -32,6 +32,7 @@
             <ADJOFFSET ScpiPath="SENSE:M0:120V:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M0:120V:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M0:120V:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M0:120V:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M0:120V:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M0:120V:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -94,6 +95,7 @@
             <ADJOFFSET ScpiPath="SENSE:M0:12V:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M0:12V:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M0:12V:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M0:12V:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M0:12V:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M0:12V:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -156,6 +158,7 @@
             <ADJOFFSET ScpiPath="SENSE:M0:240V:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M0:240V:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M0:240V:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M0:240V:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M0:240V:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M0:240V:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -218,6 +221,7 @@
             <ADJOFFSET ScpiPath="SENSE:M0:480V:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M0:480V:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M0:480V:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M0:480V:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M0:480V:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M0:480V:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -280,6 +284,7 @@
             <ADJOFFSET ScpiPath="SENSE:M0:5V:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M0:5V:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M0:5V:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M0:5V:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M0:5V:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M0:5V:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -342,6 +347,7 @@
             <ADJOFFSET ScpiPath="SENSE:M0:60V:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M0:60V:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M0:60V:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M0:60V:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M0:60V:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M0:60V:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -404,6 +410,7 @@
             <ADJOFFSET ScpiPath="SENSE:M0:R0V:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M0:R0V:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M0:R0V:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M0:R0V:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M0:R0V:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M0:R0V:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -466,6 +473,7 @@
             <ADJOFFSET ScpiPath="SENSE:M0:R10V:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M0:R10V:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M0:R10V:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M0:R10V:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M0:R10V:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M0:R10V:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -542,6 +550,7 @@
             <ADJOFFSET ScpiPath="SENSE:M1:120V:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M1:120V:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M1:120V:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M1:120V:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M1:120V:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M1:120V:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -604,6 +613,7 @@
             <ADJOFFSET ScpiPath="SENSE:M1:12V:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M1:12V:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M1:12V:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M1:12V:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M1:12V:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M1:12V:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -666,6 +676,7 @@
             <ADJOFFSET ScpiPath="SENSE:M1:240V:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M1:240V:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M1:240V:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M1:240V:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M1:240V:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M1:240V:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -728,6 +739,7 @@
             <ADJOFFSET ScpiPath="SENSE:M1:480V:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M1:480V:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M1:480V:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M1:480V:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M1:480V:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M1:480V:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -790,6 +802,7 @@
             <ADJOFFSET ScpiPath="SENSE:M1:5V:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M1:5V:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M1:5V:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M1:5V:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M1:5V:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M1:5V:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -852,6 +865,7 @@
             <ADJOFFSET ScpiPath="SENSE:M1:60V:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M1:60V:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M1:60V:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M1:60V:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M1:60V:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M1:60V:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -914,6 +928,7 @@
             <ADJOFFSET ScpiPath="SENSE:M1:R0V:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M1:R0V:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M1:R0V:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M1:R0V:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M1:R0V:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M1:R0V:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -976,6 +991,7 @@
             <ADJOFFSET ScpiPath="SENSE:M1:R10V:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M1:R10V:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M1:R10V:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M1:R10V:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M1:R10V:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M1:R10V:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -1052,6 +1068,7 @@
             <ADJOFFSET ScpiPath="SENSE:M2:120V:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M2:120V:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M2:120V:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M2:120V:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M2:120V:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M2:120V:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -1114,6 +1131,7 @@
             <ADJOFFSET ScpiPath="SENSE:M2:12V:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M2:12V:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M2:12V:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M2:12V:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M2:12V:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M2:12V:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -1176,6 +1194,7 @@
             <ADJOFFSET ScpiPath="SENSE:M2:240V:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M2:240V:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M2:240V:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M2:240V:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M2:240V:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M2:240V:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -1238,6 +1257,7 @@
             <ADJOFFSET ScpiPath="SENSE:M2:480V:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M2:480V:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M2:480V:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M2:480V:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M2:480V:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M2:480V:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -1300,6 +1320,7 @@
             <ADJOFFSET ScpiPath="SENSE:M2:5V:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M2:5V:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M2:5V:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M2:5V:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M2:5V:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M2:5V:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -1362,6 +1383,7 @@
             <ADJOFFSET ScpiPath="SENSE:M2:60V:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M2:60V:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M2:60V:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M2:60V:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M2:60V:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M2:60V:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -1424,6 +1446,7 @@
             <ADJOFFSET ScpiPath="SENSE:M2:R0V:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M2:R0V:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M2:R0V:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M2:R0V:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M2:R0V:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M2:R0V:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -1486,6 +1509,7 @@
             <ADJOFFSET ScpiPath="SENSE:M2:R10V:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M2:R10V:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M2:R10V:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M2:R10V:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M2:R10V:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M2:R10V:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -1562,6 +1586,7 @@
             <ADJOFFSET ScpiPath="SENSE:M3:1.0A:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M3:1.0A:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M3:1.0A:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M3:1.0A:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M3:1.0A:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M3:1.0A:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -1624,6 +1649,7 @@
             <ADJOFFSET ScpiPath="SENSE:M3:100A:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M3:100A:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M3:100A:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M3:100A:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M3:100A:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M3:100A:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -1686,6 +1712,7 @@
             <ADJOFFSET ScpiPath="SENSE:M3:100MA:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M3:100MA:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M3:100MA:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M3:100MA:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M3:100MA:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M3:100MA:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -1748,6 +1775,7 @@
             <ADJOFFSET ScpiPath="SENSE:M3:10A:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M3:10A:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M3:10A:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M3:10A:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M3:10A:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M3:10A:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -1810,6 +1838,7 @@
             <ADJOFFSET ScpiPath="SENSE:M3:10MA:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M3:10MA:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M3:10MA:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M3:10MA:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M3:10MA:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M3:10MA:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -1872,6 +1901,7 @@
             <ADJOFFSET ScpiPath="SENSE:M3:2.5A:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M3:2.5A:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M3:2.5A:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M3:2.5A:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M3:2.5A:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M3:2.5A:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -1934,6 +1964,7 @@
             <ADJOFFSET ScpiPath="SENSE:M3:200A:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M3:200A:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M3:200A:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M3:200A:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M3:200A:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M3:200A:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -1996,6 +2027,7 @@
             <ADJOFFSET ScpiPath="SENSE:M3:250MA:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M3:250MA:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M3:250MA:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M3:250MA:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M3:250MA:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M3:250MA:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -2058,6 +2090,7 @@
             <ADJOFFSET ScpiPath="SENSE:M3:25A:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M3:25A:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M3:25A:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M3:25A:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M3:25A:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M3:25A:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -2120,6 +2153,7 @@
             <ADJOFFSET ScpiPath="SENSE:M3:25MA:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M3:25MA:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M3:25MA:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M3:25MA:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M3:25MA:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M3:25MA:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -2182,6 +2216,7 @@
             <ADJOFFSET ScpiPath="SENSE:M3:500MA:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M3:500MA:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M3:500MA:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M3:500MA:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M3:500MA:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M3:500MA:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -2244,6 +2279,7 @@
             <ADJOFFSET ScpiPath="SENSE:M3:50A:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M3:50A:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M3:50A:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M3:50A:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M3:50A:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M3:50A:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -2306,6 +2342,7 @@
             <ADJOFFSET ScpiPath="SENSE:M3:50MA:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M3:50MA:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M3:50MA:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M3:50MA:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M3:50MA:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M3:50MA:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -2368,6 +2405,7 @@
             <ADJOFFSET ScpiPath="SENSE:M3:5A:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M3:5A:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M3:5A:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M3:5A:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M3:5A:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M3:5A:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -2430,6 +2468,7 @@
             <ADJOFFSET ScpiPath="SENSE:M3:5MA:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M3:5MA:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M3:5MA:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M3:5MA:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M3:5MA:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M3:5MA:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -2492,6 +2531,7 @@
             <ADJOFFSET ScpiPath="SENSE:M3:R0V:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M3:R0V:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M3:R0V:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M3:R0V:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M3:R0V:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M3:R0V:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -2554,6 +2594,7 @@
             <ADJOFFSET ScpiPath="SENSE:M3:R10V:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M3:R10V:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M3:R10V:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M3:R10V:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M3:R10V:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M3:R10V:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -2630,6 +2671,7 @@
             <ADJOFFSET ScpiPath="SENSE:M4:1.0A:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M4:1.0A:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M4:1.0A:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M4:1.0A:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M4:1.0A:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M4:1.0A:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -2692,6 +2734,7 @@
             <ADJOFFSET ScpiPath="SENSE:M4:100A:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M4:100A:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M4:100A:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M4:100A:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M4:100A:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M4:100A:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -2754,6 +2797,7 @@
             <ADJOFFSET ScpiPath="SENSE:M4:100MA:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M4:100MA:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M4:100MA:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M4:100MA:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M4:100MA:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M4:100MA:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -2816,6 +2860,7 @@
             <ADJOFFSET ScpiPath="SENSE:M4:10A:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M4:10A:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M4:10A:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M4:10A:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M4:10A:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M4:10A:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -2878,6 +2923,7 @@
             <ADJOFFSET ScpiPath="SENSE:M4:10MA:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M4:10MA:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M4:10MA:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M4:10MA:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M4:10MA:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M4:10MA:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -2940,6 +2986,7 @@
             <ADJOFFSET ScpiPath="SENSE:M4:2.5A:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M4:2.5A:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M4:2.5A:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M4:2.5A:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M4:2.5A:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M4:2.5A:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -3002,6 +3049,7 @@
             <ADJOFFSET ScpiPath="SENSE:M4:200A:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M4:200A:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M4:200A:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M4:200A:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M4:200A:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M4:200A:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -3064,6 +3112,7 @@
             <ADJOFFSET ScpiPath="SENSE:M4:250MA:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M4:250MA:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M4:250MA:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M4:250MA:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M4:250MA:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M4:250MA:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -3126,6 +3175,7 @@
             <ADJOFFSET ScpiPath="SENSE:M4:25A:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M4:25A:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M4:25A:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M4:25A:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M4:25A:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M4:25A:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -3188,6 +3238,7 @@
             <ADJOFFSET ScpiPath="SENSE:M4:25MA:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M4:25MA:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M4:25MA:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M4:25MA:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M4:25MA:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M4:25MA:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -3250,6 +3301,7 @@
             <ADJOFFSET ScpiPath="SENSE:M4:500MA:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M4:500MA:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M4:500MA:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M4:500MA:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M4:500MA:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M4:500MA:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -3312,6 +3364,7 @@
             <ADJOFFSET ScpiPath="SENSE:M4:50A:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M4:50A:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M4:50A:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M4:50A:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M4:50A:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M4:50A:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -3374,6 +3427,7 @@
             <ADJOFFSET ScpiPath="SENSE:M4:50MA:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M4:50MA:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M4:50MA:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M4:50MA:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M4:50MA:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M4:50MA:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -3436,6 +3490,7 @@
             <ADJOFFSET ScpiPath="SENSE:M4:5A:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M4:5A:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M4:5A:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M4:5A:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M4:5A:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M4:5A:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -3498,6 +3553,7 @@
             <ADJOFFSET ScpiPath="SENSE:M4:5MA:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M4:5MA:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M4:5MA:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M4:5MA:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M4:5MA:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M4:5MA:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -3560,6 +3616,7 @@
             <ADJOFFSET ScpiPath="SENSE:M4:R0V:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M4:R0V:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M4:R0V:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M4:R0V:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M4:R0V:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M4:R0V:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -3622,6 +3679,7 @@
             <ADJOFFSET ScpiPath="SENSE:M4:R10V:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M4:R10V:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M4:R10V:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M4:R10V:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M4:R10V:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M4:R10V:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -3698,6 +3756,7 @@
             <ADJOFFSET ScpiPath="SENSE:M5:1.0A:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M5:1.0A:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M5:1.0A:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M5:1.0A:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M5:1.0A:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M5:1.0A:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -3760,6 +3819,7 @@
             <ADJOFFSET ScpiPath="SENSE:M5:100A:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M5:100A:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M5:100A:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M5:100A:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M5:100A:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M5:100A:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -3822,6 +3882,7 @@
             <ADJOFFSET ScpiPath="SENSE:M5:100MA:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M5:100MA:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M5:100MA:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M5:100MA:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M5:100MA:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M5:100MA:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -3884,6 +3945,7 @@
             <ADJOFFSET ScpiPath="SENSE:M5:10A:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M5:10A:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M5:10A:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M5:10A:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M5:10A:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M5:10A:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -3946,6 +4008,7 @@
             <ADJOFFSET ScpiPath="SENSE:M5:10MA:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M5:10MA:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M5:10MA:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M5:10MA:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M5:10MA:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M5:10MA:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -4008,6 +4071,7 @@
             <ADJOFFSET ScpiPath="SENSE:M5:2.5A:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M5:2.5A:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M5:2.5A:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M5:2.5A:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M5:2.5A:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M5:2.5A:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -4070,6 +4134,7 @@
             <ADJOFFSET ScpiPath="SENSE:M5:200A:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M5:200A:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M5:200A:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M5:200A:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M5:200A:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M5:200A:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -4132,6 +4197,7 @@
             <ADJOFFSET ScpiPath="SENSE:M5:250MA:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M5:250MA:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M5:250MA:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M5:250MA:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M5:250MA:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M5:250MA:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -4194,6 +4260,7 @@
             <ADJOFFSET ScpiPath="SENSE:M5:25A:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M5:25A:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M5:25A:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M5:25A:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M5:25A:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M5:25A:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -4256,6 +4323,7 @@
             <ADJOFFSET ScpiPath="SENSE:M5:25MA:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M5:25MA:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M5:25MA:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M5:25MA:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M5:25MA:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M5:25MA:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -4318,6 +4386,7 @@
             <ADJOFFSET ScpiPath="SENSE:M5:500MA:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M5:500MA:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M5:500MA:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M5:500MA:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M5:500MA:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M5:500MA:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -4380,6 +4449,7 @@
             <ADJOFFSET ScpiPath="SENSE:M5:50A:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M5:50A:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M5:50A:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M5:50A:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M5:50A:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M5:50A:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -4442,6 +4512,7 @@
             <ADJOFFSET ScpiPath="SENSE:M5:50MA:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M5:50MA:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M5:50MA:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M5:50MA:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M5:50MA:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M5:50MA:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -4504,6 +4575,7 @@
             <ADJOFFSET ScpiPath="SENSE:M5:5A:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M5:5A:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M5:5A:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M5:5A:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M5:5A:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M5:5A:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -4566,6 +4638,7 @@
             <ADJOFFSET ScpiPath="SENSE:M5:5MA:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M5:5MA:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M5:5MA:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M5:5MA:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M5:5MA:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M5:5MA:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -4628,6 +4701,7 @@
             <ADJOFFSET ScpiPath="SENSE:M5:R0V:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M5:R0V:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M5:R0V:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M5:R0V:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M5:R0V:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M5:R0V:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>
@@ -4690,6 +4764,7 @@
             <ADJOFFSET ScpiPath="SENSE:M5:R10V:CORRECTION:ADJOFFSET" Type="Command+Par"/>
             <ADJPHASE ScpiPath="SENSE:M5:R10V:CORRECTION:ADJPHASE" Type="Command+Par"/>
             <COMPUTE ScpiPath="SENSE:M5:R10V:CORRECTION:COMPUTE" Type="Command+Par"/>
+            <CVRATIO ScpiPath="SENSE:M5:R10V:CORRECTION:CVRATIO" Type="Command+Par"/>
             <GAIN ScpiPath="SENSE:M5:R10V:CORRECTION:GAIN" Type="Node,Query">
               <COEFFICIENT Type="Node">
                 <N_0 ScpiPath="SENSE:M5:R10V:CORRECTION:GAIN:COEFFICIENT:0" Type="Query,Command+Par"/>

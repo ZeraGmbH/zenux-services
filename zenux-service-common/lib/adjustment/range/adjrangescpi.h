@@ -53,6 +53,7 @@ protected:
     virtual double getGainCorrectionTotal(double par);
     virtual double getPhaseCorrectionTotal(double par);
     virtual double getOffsetCorrectionTotal(double par);
+    virtual double getClampCvRatio() const { return 1.0; }
 
 private:
     QString scpiQueryGainCorrectionTotal(const QString &scpiInput);
@@ -64,6 +65,7 @@ private:
     QString scpiQueryStatus(const QString &scpiInput);
     QString scpiCmdComputeJustData(const QString &scpiInput);
     QString scpiCmdInitJustData(const QString &scpiInput); // done in Adjustmentmodule - left for compatibility
+    QString scpiQueryCvRatio(const QString &scpiInput);
 
     AdjDataRange m_adjGroupData;
     AdjDataItemScpi m_gainCorrection;
