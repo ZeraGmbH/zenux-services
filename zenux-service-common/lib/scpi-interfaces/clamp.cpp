@@ -248,12 +248,12 @@ const SenseSystem::cChannelSettings *cClamp::getChannelSettings() const
 bool cClamp::importXMLDocument(QDomDocument *qdomdoc, bool ignoreType)
 {
     return importXMLDocumentStatic(qdomdoc, ignoreType,
-                                   m_nType, m_sSerial, m_sVersion, m_ranges.m_rangeList, m_ranges.m_rangeListSecondary);
+                                   m_nType, m_sSerial, m_sVersion, m_ranges);
 }
 
 bool cClamp::importXMLDocumentStatic(QDomDocument *qdomdoc, bool ignoreType,
                                      quint8 clamptype, QString &serialNo, QString &version,
-                                     const QList<SenseRangeCommon *> &rangeList, const QList<SenseRangeCommon *> &rangeListSecondary)
+                                     const ClampRangeSet &ranges)
 {
     QDateTime DateTime; // useless - TBD
     QDomDocumentType TheDocType = qdomdoc->doctype ();
@@ -332,7 +332,7 @@ bool cClamp::importXMLDocumentStatic(QDomDocument *qdomdoc, bool ignoreType,
                                     tName = qdElem.tagName();
                                     if (tName == "Name") {
                                         QString Name = qdElem.text();
-                                        rngPtr = getRangeStatic(Name, rangeList, rangeListSecondary);
+                                        rngPtr = getRangeStatic(Name, ranges);
                                     }
 
                                     AdjDataItemScpi* pJustData = nullptr;
@@ -382,9 +382,9 @@ bool cClamp::importXmlForSerialNo(QDomDocument *qdomdoc, QString &serialNo)
     serialNo = ClampDefaultSerNo;
     QString version = ClampDefaultVersion;
     quint8 type = ClampTypeBasics::undefined;
+    ClampRangeSet emptyRanges;
     return importXMLDocumentStatic(qdomdoc, true,
-                                   type, serialNo, version,
-                                   QList<SenseRangeCommon *>(), QList<SenseRangeCommon *>());
+                                   type, serialNo, version, emptyRanges);
 }
 
 bool cClamp::importXMLDocument(QDomDocument *qdomdoc)
@@ -482,29 +482,18 @@ void cClamp::addSystAdjInterfaceChannel(const QString &channelName)
 
 SenseRangeCommon *cClamp::getRange(const QString &name)
 {
-    return getRangeStatic(name, m_ranges.m_rangeList, m_ranges.m_rangeListSecondary);
+    return getRangeStatic(name, m_ranges);
 }
 
-SenseRangeCommon *cClamp::getRangeStatic(const QString &name,
-                                         const QList<SenseRangeCommon*> &rangeList,
-                                         const QList<SenseRangeCommon*> &rangeListSecondary)
+SenseRangeCommon *cClamp::getRangeStatic(const QString &name, const ClampRangeSet &ranges)
 {
-    SenseRangeCommon* rangeFound = nullptr;
-    for(auto range : rangeList) {
-        if (range->getRangeName() == name) {
-            rangeFound = range;
-            break;
-        }
-    }
-    if(!rangeFound) {
-        for(auto range : rangeListSecondary) {
-            if (range->getRangeName() == name) {
-                rangeFound = range;
-                break;
-            }
-        }
-    }
-    return rangeFound;
+    for(SenseRangeCommon *range : ranges.m_rangeList)
+        if (range->getRangeName() == name)
+            return range;
+    for(SenseRangeCommon *range : ranges.m_rangeListSecondary)
+        if (range->getRangeName() == name)
+            return range;
+    return nullptr;
 }
 
 void cClamp::removeAllRanges()

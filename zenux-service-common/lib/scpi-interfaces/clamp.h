@@ -40,12 +40,10 @@ protected:
     bool importXMLDocument(QDomDocument* qdomdoc) override;
 
 private:
-    static SenseRangeCommon* getRangeStatic(const QString &name,
-                                            const QList<SenseRangeCommon *> &rangeList,
-                                            const QList<SenseRangeCommon *> &rangeListSecondary);
+    static SenseRangeCommon* getRangeStatic(const QString &name, const ClampRangeSet &ranges);
     static bool importXMLDocumentStatic(QDomDocument *qdomdoc, bool ignoreType,
                                         quint8 clamptype, QString &serialNo, QString &version,
-                                        const QList<SenseRangeCommon *> &rangeList, const QList<SenseRangeCommon *> &rangeListSecondary);
+                                        const ClampRangeSet &ranges);
     bool isValidType();
     void initClamp(quint8 type);
     void addSense();
