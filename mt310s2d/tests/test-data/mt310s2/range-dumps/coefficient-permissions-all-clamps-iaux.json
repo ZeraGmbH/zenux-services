@@ -1,0 +1,1302 @@
+{
+    "withSchnubbel": {
+        "CL1000A": {
+            "m7/IAUX": [
+                {
+                    "gain": "ack",
+                    "name": "C1000A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C300A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C100A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C30A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C10A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C3A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C1A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C300mA",
+                    "offset": "ack",
+                    "phase": "ack"
+                }
+            ]
+        },
+        "CL1000VDC": {
+            "m7/IAUX": [
+            ]
+        },
+        "CL1200ADC1400VDC": {
+            "m7/IAUX": [
+                {
+                    "gain": "ack",
+                    "name": "C1200A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C800A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C400A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C200A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C80A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C40A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C20A",
+                    "offset": "ack",
+                    "phase": "ack"
+                }
+            ]
+        },
+        "CL120A": {
+            "m7/IAUX": [
+                {
+                    "gain": "ack",
+                    "name": "C100A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C50A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C10A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C5A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C1A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C500mA",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C100mA",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C50mA",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C10mA",
+                    "offset": "ack",
+                    "phase": "ack"
+                }
+            ]
+        },
+        "CL1400VDC": {
+            "m7/IAUX": [
+            ]
+        },
+        "CL200ADC1000VDC": {
+            "m7/IAUX": [
+                {
+                    "gain": "ack",
+                    "name": "C200A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C100A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C50A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C20A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C10A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C5A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C2A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C1A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C500mA",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C200mA",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C100mA",
+                    "offset": "ack",
+                    "phase": "ack"
+                }
+            ]
+        },
+        "CL300A": {
+            "m7/IAUX": [
+                {
+                    "gain": "ack",
+                    "name": "C300A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C150A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C30A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C15A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C3A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C1.5A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C300mA",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C150mA",
+                    "offset": "ack",
+                    "phase": "ack"
+                }
+            ]
+        },
+        "CL800ADC1000VDC": {
+            "m7/IAUX": [
+                {
+                    "gain": "ack",
+                    "name": "C800A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C400A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C200A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C80A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C40A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C20A",
+                    "offset": "ack",
+                    "phase": "ack"
+                }
+            ]
+        },
+        "CL800ADC1400VDC": {
+            "m7/IAUX": [
+                {
+                    "gain": "ack",
+                    "name": "C800A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C400A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C200A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C80A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C40A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C20A",
+                    "offset": "ack",
+                    "phase": "ack"
+                }
+            ]
+        },
+        "CL8ADC1000VDC": {
+            "m7/IAUX": [
+                {
+                    "gain": "ack",
+                    "name": "C8A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C4A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C2A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C800mA",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C400mA",
+                    "offset": "ack",
+                    "phase": "ack"
+                }
+            ]
+        },
+        "CL8ADC1400VDC": {
+            "m7/IAUX": [
+                {
+                    "gain": "ack",
+                    "name": "C8A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C4A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C2A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C800mA",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C400mA",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C200mA",
+                    "offset": "ack",
+                    "phase": "ack"
+                }
+            ]
+        },
+        "EMOB200DC": {
+            "m7/IAUX": [
+                {
+                    "gain": "ack",
+                    "name": "C200A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C20A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C2A",
+                    "offset": "ack",
+                    "phase": "ack"
+                }
+            ]
+        },
+        "EMOB32": {
+            "m7/IAUX": [
+                {
+                    "gain": "ack",
+                    "name": "C50A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C10A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C5A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C1A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C500mA",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C100mA",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C50mA",
+                    "offset": "ack",
+                    "phase": "ack"
+                }
+            ]
+        },
+        "EMOB500-01DC": {
+            "m7/IAUX": [
+                {
+                    "gain": "ack",
+                    "name": "C500A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C50A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C5A",
+                    "offset": "ack",
+                    "phase": "ack"
+                }
+            ]
+        },
+        "EMOB500DC": {
+            "m7/IAUX": [
+                {
+                    "gain": "ack",
+                    "name": "C500A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C50A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C5A",
+                    "offset": "ack",
+                    "phase": "ack"
+                }
+            ]
+        },
+        "EMOB750DC": {
+            "m7/IAUX": [
+                {
+                    "gain": "ack",
+                    "name": "C750A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C75A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C7.5A",
+                    "offset": "ack",
+                    "phase": "ack"
+                }
+            ]
+        },
+        "EMOB80": {
+            "m7/IAUX": [
+                {
+                    "gain": "ack",
+                    "name": "C100A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C50A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C10A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C5A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C1A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C500mA",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C100mA",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C50mA",
+                    "offset": "ack",
+                    "phase": "ack"
+                }
+            ]
+        },
+        "RC3000": {
+            "m7/IAUX": [
+                {
+                    "gain": "ack",
+                    "name": "C3000A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C300A",
+                    "offset": "ack",
+                    "phase": "ack"
+                },
+                {
+                    "gain": "ack",
+                    "name": "C30A",
+                    "offset": "ack",
+                    "phase": "ack"
+                }
+            ]
+        }
+    },
+    "withoutSchnubbel": {
+        "CL1000A": {
+            "m7/IAUX": [
+                {
+                    "gain": "erraut",
+                    "name": "C1000A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C300A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C100A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C30A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C10A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C3A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C1A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C300mA",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                }
+            ]
+        },
+        "CL1000VDC": {
+            "m7/IAUX": [
+            ]
+        },
+        "CL1200ADC1400VDC": {
+            "m7/IAUX": [
+                {
+                    "gain": "erraut",
+                    "name": "C1200A",
+                    "offset": "ack",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C800A",
+                    "offset": "ack",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C400A",
+                    "offset": "ack",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C200A",
+                    "offset": "ack",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C80A",
+                    "offset": "ack",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C40A",
+                    "offset": "ack",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C20A",
+                    "offset": "ack",
+                    "phase": "erraut"
+                }
+            ]
+        },
+        "CL120A": {
+            "m7/IAUX": [
+                {
+                    "gain": "erraut",
+                    "name": "C100A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C50A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C10A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C5A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C1A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C500mA",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C100mA",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C50mA",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C10mA",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                }
+            ]
+        },
+        "CL1400VDC": {
+            "m7/IAUX": [
+            ]
+        },
+        "CL200ADC1000VDC": {
+            "m7/IAUX": [
+                {
+                    "gain": "erraut",
+                    "name": "C200A",
+                    "offset": "ack",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C100A",
+                    "offset": "ack",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C50A",
+                    "offset": "ack",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C20A",
+                    "offset": "ack",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C10A",
+                    "offset": "ack",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C5A",
+                    "offset": "ack",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C2A",
+                    "offset": "ack",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C1A",
+                    "offset": "ack",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C500mA",
+                    "offset": "ack",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C200mA",
+                    "offset": "ack",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C100mA",
+                    "offset": "ack",
+                    "phase": "erraut"
+                }
+            ]
+        },
+        "CL300A": {
+            "m7/IAUX": [
+                {
+                    "gain": "erraut",
+                    "name": "C300A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C150A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C30A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C15A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C3A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C1.5A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C300mA",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C150mA",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                }
+            ]
+        },
+        "CL800ADC1000VDC": {
+            "m7/IAUX": [
+                {
+                    "gain": "erraut",
+                    "name": "C800A",
+                    "offset": "ack",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C400A",
+                    "offset": "ack",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C200A",
+                    "offset": "ack",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C80A",
+                    "offset": "ack",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C40A",
+                    "offset": "ack",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C20A",
+                    "offset": "ack",
+                    "phase": "erraut"
+                }
+            ]
+        },
+        "CL800ADC1400VDC": {
+            "m7/IAUX": [
+                {
+                    "gain": "erraut",
+                    "name": "C800A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C400A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C200A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C80A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C40A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C20A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                }
+            ]
+        },
+        "CL8ADC1000VDC": {
+            "m7/IAUX": [
+                {
+                    "gain": "erraut",
+                    "name": "C8A",
+                    "offset": "ack",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C4A",
+                    "offset": "ack",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C2A",
+                    "offset": "ack",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C800mA",
+                    "offset": "ack",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C400mA",
+                    "offset": "ack",
+                    "phase": "erraut"
+                }
+            ]
+        },
+        "CL8ADC1400VDC": {
+            "m7/IAUX": [
+                {
+                    "gain": "erraut",
+                    "name": "C8A",
+                    "offset": "ack",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C4A",
+                    "offset": "ack",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C2A",
+                    "offset": "ack",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C800mA",
+                    "offset": "ack",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C400mA",
+                    "offset": "ack",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C200mA",
+                    "offset": "ack",
+                    "phase": "erraut"
+                }
+            ]
+        },
+        "EMOB200DC": {
+            "m7/IAUX": [
+                {
+                    "gain": "erraut",
+                    "name": "C200A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C20A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C2A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                }
+            ]
+        },
+        "EMOB32": {
+            "m7/IAUX": [
+                {
+                    "gain": "erraut",
+                    "name": "C50A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C10A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C5A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C1A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C500mA",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C100mA",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C50mA",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                }
+            ]
+        },
+        "EMOB500-01DC": {
+            "m7/IAUX": [
+                {
+                    "gain": "erraut",
+                    "name": "C500A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C50A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C5A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                }
+            ]
+        },
+        "EMOB500DC": {
+            "m7/IAUX": [
+                {
+                    "gain": "erraut",
+                    "name": "C500A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C50A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C5A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                }
+            ]
+        },
+        "EMOB750DC": {
+            "m7/IAUX": [
+                {
+                    "gain": "erraut",
+                    "name": "C750A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C75A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C7.5A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                }
+            ]
+        },
+        "EMOB80": {
+            "m7/IAUX": [
+                {
+                    "gain": "erraut",
+                    "name": "C100A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C50A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C10A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C5A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C1A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C500mA",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C100mA",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C50mA",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                }
+            ]
+        },
+        "RC3000": {
+            "m7/IAUX": [
+                {
+                    "gain": "erraut",
+                    "name": "C3000A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C300A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                },
+                {
+                    "gain": "erraut",
+                    "name": "C30A",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                }
+            ]
+        }
+    }
+}

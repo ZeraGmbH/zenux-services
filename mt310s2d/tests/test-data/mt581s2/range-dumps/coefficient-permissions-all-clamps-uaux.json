@@ -1,0 +1,294 @@
+{
+    "withSchnubbel": {
+        "CL1000A": {
+            "m6/UAUX": [
+            ]
+        },
+        "CL1000VDC": {
+            "m6/UAUX": [
+                {
+                    "gain": "ack",
+                    "name": "C1000V",
+                    "offset": "ack",
+                    "phase": "ack"
+                }
+            ]
+        },
+        "CL1200ADC1400VDC": {
+            "m6/UAUX": [
+                {
+                    "gain": "ack",
+                    "name": "C1400V",
+                    "offset": "ack",
+                    "phase": "ack"
+                }
+            ]
+        },
+        "CL120A": {
+            "m6/UAUX": [
+            ]
+        },
+        "CL1400VDC": {
+            "m6/UAUX": [
+                {
+                    "gain": "ack",
+                    "name": "C1400V",
+                    "offset": "ack",
+                    "phase": "ack"
+                }
+            ]
+        },
+        "CL200ADC1000VDC": {
+            "m6/UAUX": [
+                {
+                    "gain": "ack",
+                    "name": "C1000V",
+                    "offset": "ack",
+                    "phase": "ack"
+                }
+            ]
+        },
+        "CL300A": {
+            "m6/UAUX": [
+            ]
+        },
+        "CL800ADC1000VDC": {
+            "m6/UAUX": [
+                {
+                    "gain": "ack",
+                    "name": "C1000V",
+                    "offset": "ack",
+                    "phase": "ack"
+                }
+            ]
+        },
+        "CL800ADC1400VDC": {
+            "m6/UAUX": [
+                {
+                    "gain": "ack",
+                    "name": "C1400V",
+                    "offset": "ack",
+                    "phase": "ack"
+                }
+            ]
+        },
+        "CL8ADC1000VDC": {
+            "m6/UAUX": [
+                {
+                    "gain": "ack",
+                    "name": "C1000V",
+                    "offset": "ack",
+                    "phase": "ack"
+                }
+            ]
+        },
+        "CL8ADC1400VDC": {
+            "m6/UAUX": [
+                {
+                    "gain": "ack",
+                    "name": "C1400V",
+                    "offset": "ack",
+                    "phase": "ack"
+                }
+            ]
+        },
+        "EMOB200DC": {
+            "m6/UAUX": [
+                {
+                    "gain": "ack",
+                    "name": "C1000V",
+                    "offset": "ack",
+                    "phase": "ack"
+                }
+            ]
+        },
+        "EMOB32": {
+            "m6/UAUX": [
+            ]
+        },
+        "EMOB500-01DC": {
+            "m6/UAUX": [
+                {
+                    "gain": "ack",
+                    "name": "C1000V",
+                    "offset": "ack",
+                    "phase": "ack"
+                }
+            ]
+        },
+        "EMOB500DC": {
+            "m6/UAUX": [
+                {
+                    "gain": "ack",
+                    "name": "C1000V",
+                    "offset": "ack",
+                    "phase": "ack"
+                }
+            ]
+        },
+        "EMOB750DC": {
+            "m6/UAUX": [
+                {
+                    "gain": "ack",
+                    "name": "C1000V",
+                    "offset": "ack",
+                    "phase": "ack"
+                }
+            ]
+        },
+        "EMOB80": {
+            "m6/UAUX": [
+            ]
+        },
+        "RC3000": {
+            "m6/UAUX": [
+            ]
+        }
+    },
+    "withoutSchnubbel": {
+        "CL1000A": {
+            "m6/UAUX": [
+            ]
+        },
+        "CL1000VDC": {
+            "m6/UAUX": [
+                {
+                    "gain": "erraut",
+                    "name": "C1000V",
+                    "offset": "ack",
+                    "phase": "erraut"
+                }
+            ]
+        },
+        "CL1200ADC1400VDC": {
+            "m6/UAUX": [
+                {
+                    "gain": "erraut",
+                    "name": "C1400V",
+                    "offset": "ack",
+                    "phase": "erraut"
+                }
+            ]
+        },
+        "CL120A": {
+            "m6/UAUX": [
+            ]
+        },
+        "CL1400VDC": {
+            "m6/UAUX": [
+                {
+                    "gain": "erraut",
+                    "name": "C1400V",
+                    "offset": "ack",
+                    "phase": "erraut"
+                }
+            ]
+        },
+        "CL200ADC1000VDC": {
+            "m6/UAUX": [
+                {
+                    "gain": "erraut",
+                    "name": "C1000V",
+                    "offset": "ack",
+                    "phase": "erraut"
+                }
+            ]
+        },
+        "CL300A": {
+            "m6/UAUX": [
+            ]
+        },
+        "CL800ADC1000VDC": {
+            "m6/UAUX": [
+                {
+                    "gain": "erraut",
+                    "name": "C1000V",
+                    "offset": "ack",
+                    "phase": "erraut"
+                }
+            ]
+        },
+        "CL800ADC1400VDC": {
+            "m6/UAUX": [
+                {
+                    "gain": "erraut",
+                    "name": "C1400V",
+                    "offset": "ack",
+                    "phase": "erraut"
+                }
+            ]
+        },
+        "CL8ADC1000VDC": {
+            "m6/UAUX": [
+                {
+                    "gain": "erraut",
+                    "name": "C1000V",
+                    "offset": "ack",
+                    "phase": "erraut"
+                }
+            ]
+        },
+        "CL8ADC1400VDC": {
+            "m6/UAUX": [
+                {
+                    "gain": "erraut",
+                    "name": "C1400V",
+                    "offset": "ack",
+                    "phase": "erraut"
+                }
+            ]
+        },
+        "EMOB200DC": {
+            "m6/UAUX": [
+                {
+                    "gain": "erraut",
+                    "name": "C1000V",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                }
+            ]
+        },
+        "EMOB32": {
+            "m6/UAUX": [
+            ]
+        },
+        "EMOB500-01DC": {
+            "m6/UAUX": [
+                {
+                    "gain": "erraut",
+                    "name": "C1000V",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                }
+            ]
+        },
+        "EMOB500DC": {
+            "m6/UAUX": [
+                {
+                    "gain": "erraut",
+                    "name": "C1000V",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                }
+            ]
+        },
+        "EMOB750DC": {
+            "m6/UAUX": [
+                {
+                    "gain": "erraut",
+                    "name": "C1000V",
+                    "offset": "erraut",
+                    "phase": "erraut"
+                }
+            ]
+        },
+        "EMOB80": {
+            "m6/UAUX": [
+            ]
+        },
+        "RC3000": {
+            "m6/UAUX": [
+            ]
+        }
+    }
+}

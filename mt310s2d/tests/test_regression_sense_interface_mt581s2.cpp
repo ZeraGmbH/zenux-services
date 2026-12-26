@@ -45,6 +45,13 @@ void test_regression_sense_interface_mt581s2::init()
     ScpiSingleTransactionBlocked::cmd("SENS:MMODE", "AC");
 }
 
+void test_regression_sense_interface_mt581s2::cleanup()
+{
+    SenseRegressionHelper::setSchnubbel(true);
+    if(m_testServer)
+        m_testServer->removeAllClamps();
+}
+
 void test_regression_sense_interface_mt581s2::checkVersionsOfSystemInterface()
 {
     QCOMPARE(m_testServer->getDeviceVersion(), "DEVICE: Unknown;PCB: Unknown;LCA: Unknown;CTRL: Unknown");
@@ -300,6 +307,49 @@ void test_regression_sense_interface_mt581s2::constantRangeValuesAllClampsUAUX()
 {
     QByteArray jsonDumped = genJsonConstantValuesAllRangesForAllClamps("UAUX", "IAUX");
     QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("mt581s2/range-dumps/all-ranges-all-clamps-uaux.json", jsonDumped, TEST_SRC_DIR));
+}
+
+void test_regression_sense_interface_mt581s2::coefficientPermissionsNoClamp()
+{
+    QList<SenseSystem::cChannelSettings*> channelSettings;
+    channelSettings.append(m_testServer->getSenseSettings()->findChannelSettingByAlias1("IL1"));
+    channelSettings.append(m_testServer->getSenseSettings()->findChannelSettingByAlias1("IAUX"));
+    channelSettings.append(m_testServer->getSenseSettings()->findChannelSettingByAlias1("UL1"));
+    channelSettings.append(m_testServer->getSenseSettings()->findChannelSettingByAlias1("UAUX"));
+
+    QByteArray jsonDumped = SenseRegressionHelper::genJsonCoefficientPermissions(channelSettings, m_pcbIFace.get());
+    QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("mt581s2/range-dumps/coefficient-permissions-no-clamp.json", jsonDumped, TEST_SRC_DIR));
+}
+
+void test_regression_sense_interface_mt581s2::coefficientPermissionsAllClampsIL3()
+{
+    SenseSystem::cChannelSettings *channelSetting = m_testServer->getSenseSettings()->findChannelSettingByAlias1("IL3");
+    QByteArray jsonDumped = SenseRegressionHelper::genJsonCoefficientPermissionsForAllClamps(
+        channelSetting, QStringLiteral("IL3"), m_pcbIFace.get(),
+        [this](int clampTypeNo, const QString &channelAlias) { m_testServer->addClamp(clampTypeNo, channelAlias); },
+        [this]() { m_testServer->removeAllClamps(); });
+    QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("mt581s2/range-dumps/coefficient-permissions-all-clamps-il3.json", jsonDumped, TEST_SRC_DIR));
+}
+
+void test_regression_sense_interface_mt581s2::coefficientPermissionsAllClampsIAUX()
+{
+    SenseSystem::cChannelSettings *channelSetting = m_testServer->getSenseSettings()->findChannelSettingByAlias1("IAUX");
+    QByteArray jsonDumped = SenseRegressionHelper::genJsonCoefficientPermissionsForAllClamps(
+        channelSetting, QStringLiteral("IAUX"), m_pcbIFace.get(),
+        [this](int clampTypeNo, const QString &channelAlias) { m_testServer->addClamp(clampTypeNo, channelAlias); },
+        [this]() { m_testServer->removeAllClamps(); });
+    QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("mt581s2/range-dumps/coefficient-permissions-all-clamps-iaux.json", jsonDumped, TEST_SRC_DIR));
+}
+
+void test_regression_sense_interface_mt581s2::coefficientPermissionsAllClampsUAUX()
+{
+    // secondary (U) ranges of clamps plugged on IAUX
+    SenseSystem::cChannelSettings *channelSetting = m_testServer->getSenseSettings()->findChannelSettingByAlias1("UAUX");
+    QByteArray jsonDumped = SenseRegressionHelper::genJsonCoefficientPermissionsForAllClamps(
+        channelSetting, QStringLiteral("IAUX"), m_pcbIFace.get(),
+        [this](int clampTypeNo, const QString &channelAlias) { m_testServer->addClamp(clampTypeNo, channelAlias); },
+        [this]() { m_testServer->removeAllClamps(); });
+    QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("mt581s2/range-dumps/coefficient-permissions-all-clamps-uaux.json", jsonDumped, TEST_SRC_DIR));
 }
 
 void test_regression_sense_interface_mt581s2::mmodeCat()

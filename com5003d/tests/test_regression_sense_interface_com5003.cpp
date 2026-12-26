@@ -140,6 +140,16 @@ void test_regression_sense_interface_com5003::constantRangeValuesUModeREF()
     QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("range-dumps/all-ranges-u-ref-mode.json", jsonDumped, TEST_SRC_DIR));
 }
 
+void test_regression_sense_interface_com5003::coefficientPermissionsNoClamp()
+{
+    QList<SenseSystem::cChannelSettings*> channelSettings;
+    channelSettings.append(m_testServer->getSenseSettings()->findChannelSettingByAlias1("IL1"));
+    channelSettings.append(m_testServer->getSenseSettings()->findChannelSettingByAlias1("UL3"));
+
+    QByteArray jsonDumped = SenseRegressionHelper::genJsonCoefficientPermissions(channelSettings, m_pcbIFace.get());
+    QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("range-dumps/coefficient-permissions.json", jsonDumped, TEST_SRC_DIR));
+}
+
 void test_regression_sense_interface_com5003::channelAliasChangeOnREF()
 {
     QString channelM0AliasBefore = ScpiSingleTransactionBlocked::query("SENSE:m0:ALIAS?");

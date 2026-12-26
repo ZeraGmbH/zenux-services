@@ -26,6 +26,8 @@ private slots:
     void constantRangeValuesIModeREF();
     void constantRangeValuesUModeREF();
 
+    void coefficientPermissionsNoClamp();
+
     void channelAliasChangeOnREF();
     void mmodeCat();
     void invalidMode();

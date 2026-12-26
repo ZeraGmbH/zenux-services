@@ -1,0 +1,314 @@
+{
+    "withSchnubbel": {
+        "m2/UL3/REF3": [
+            {
+                "gain": "ack",
+                "name": "480V",
+                "offset": "ack",
+                "phase": "ack"
+            },
+            {
+                "gain": "ack",
+                "name": "240V",
+                "offset": "ack",
+                "phase": "ack"
+            },
+            {
+                "gain": "ack",
+                "name": "120V",
+                "offset": "ack",
+                "phase": "ack"
+            },
+            {
+                "gain": "ack",
+                "name": "60V",
+                "offset": "ack",
+                "phase": "ack"
+            },
+            {
+                "gain": "ack",
+                "name": "12V",
+                "offset": "ack",
+                "phase": "ack"
+            },
+            {
+                "gain": "ack",
+                "name": "5V",
+                "offset": "ack",
+                "phase": "ack"
+            },
+            {
+                "gain": "ack",
+                "name": "R0V",
+                "offset": "ack",
+                "phase": "ack"
+            },
+            {
+                "gain": "ack",
+                "name": "R10V",
+                "offset": "ack",
+                "phase": "ack"
+            }
+        ],
+        "m3/IL1/REF4": [
+            {
+                "gain": "ack",
+                "name": "200A",
+                "offset": "ack",
+                "phase": "ack"
+            },
+            {
+                "gain": "ack",
+                "name": "100A",
+                "offset": "ack",
+                "phase": "ack"
+            },
+            {
+                "gain": "ack",
+                "name": "50A",
+                "offset": "ack",
+                "phase": "ack"
+            },
+            {
+                "gain": "ack",
+                "name": "25A",
+                "offset": "ack",
+                "phase": "ack"
+            },
+            {
+                "gain": "ack",
+                "name": "10A",
+                "offset": "ack",
+                "phase": "ack"
+            },
+            {
+                "gain": "ack",
+                "name": "5A",
+                "offset": "ack",
+                "phase": "ack"
+            },
+            {
+                "gain": "ack",
+                "name": "2.5A",
+                "offset": "ack",
+                "phase": "ack"
+            },
+            {
+                "gain": "ack",
+                "name": "1.0A",
+                "offset": "ack",
+                "phase": "ack"
+            },
+            {
+                "gain": "ack",
+                "name": "500mA",
+                "offset": "ack",
+                "phase": "ack"
+            },
+            {
+                "gain": "ack",
+                "name": "250mA",
+                "offset": "ack",
+                "phase": "ack"
+            },
+            {
+                "gain": "ack",
+                "name": "100mA",
+                "offset": "ack",
+                "phase": "ack"
+            },
+            {
+                "gain": "ack",
+                "name": "50mA",
+                "offset": "ack",
+                "phase": "ack"
+            },
+            {
+                "gain": "ack",
+                "name": "25mA",
+                "offset": "ack",
+                "phase": "ack"
+            },
+            {
+                "gain": "ack",
+                "name": "10mA",
+                "offset": "ack",
+                "phase": "ack"
+            },
+            {
+                "gain": "ack",
+                "name": "5mA",
+                "offset": "ack",
+                "phase": "ack"
+            },
+            {
+                "gain": "ack",
+                "name": "R0V",
+                "offset": "ack",
+                "phase": "ack"
+            },
+            {
+                "gain": "ack",
+                "name": "R10V",
+                "offset": "ack",
+                "phase": "ack"
+            }
+        ]
+    },
+    "withoutSchnubbel": {
+        "m2/UL3/REF3": [
+            {
+                "gain": "erraut",
+                "name": "480V",
+                "offset": "erraut",
+                "phase": "erraut"
+            },
+            {
+                "gain": "erraut",
+                "name": "240V",
+                "offset": "erraut",
+                "phase": "erraut"
+            },
+            {
+                "gain": "erraut",
+                "name": "120V",
+                "offset": "erraut",
+                "phase": "erraut"
+            },
+            {
+                "gain": "erraut",
+                "name": "60V",
+                "offset": "erraut",
+                "phase": "erraut"
+            },
+            {
+                "gain": "erraut",
+                "name": "12V",
+                "offset": "erraut",
+                "phase": "erraut"
+            },
+            {
+                "gain": "erraut",
+                "name": "5V",
+                "offset": "erraut",
+                "phase": "erraut"
+            },
+            {
+                "gain": "erraut",
+                "name": "R0V",
+                "offset": "erraut",
+                "phase": "erraut"
+            },
+            {
+                "gain": "erraut",
+                "name": "R10V",
+                "offset": "erraut",
+                "phase": "erraut"
+            }
+        ],
+        "m3/IL1/REF4": [
+            {
+                "gain": "erraut",
+                "name": "200A",
+                "offset": "erraut",
+                "phase": "erraut"
+            },
+            {
+                "gain": "erraut",
+                "name": "100A",
+                "offset": "erraut",
+                "phase": "erraut"
+            },
+            {
+                "gain": "erraut",
+                "name": "50A",
+                "offset": "erraut",
+                "phase": "erraut"
+            },
+            {
+                "gain": "erraut",
+                "name": "25A",
+                "offset": "erraut",
+                "phase": "erraut"
+            },
+            {
+                "gain": "erraut",
+                "name": "10A",
+                "offset": "erraut",
+                "phase": "erraut"
+            },
+            {
+                "gain": "erraut",
+                "name": "5A",
+                "offset": "erraut",
+                "phase": "erraut"
+            },
+            {
+                "gain": "erraut",
+                "name": "2.5A",
+                "offset": "erraut",
+                "phase": "erraut"
+            },
+            {
+                "gain": "erraut",
+                "name": "1.0A",
+                "offset": "erraut",
+                "phase": "erraut"
+            },
+            {
+                "gain": "erraut",
+                "name": "500mA",
+                "offset": "erraut",
+                "phase": "erraut"
+            },
+            {
+                "gain": "erraut",
+                "name": "250mA",
+                "offset": "erraut",
+                "phase": "erraut"
+            },
+            {
+                "gain": "erraut",
+                "name": "100mA",
+                "offset": "erraut",
+                "phase": "erraut"
+            },
+            {
+                "gain": "erraut",
+                "name": "50mA",
+                "offset": "erraut",
+                "phase": "erraut"
+            },
+            {
+                "gain": "erraut",
+                "name": "25mA",
+                "offset": "erraut",
+                "phase": "erraut"
+            },
+            {
+                "gain": "erraut",
+                "name": "10mA",
+                "offset": "erraut",
+                "phase": "erraut"
+            },
+            {
+                "gain": "erraut",
+                "name": "5mA",
+                "offset": "erraut",
+                "phase": "erraut"
+            },
+            {
+                "gain": "erraut",
+                "name": "R0V",
+                "offset": "erraut",
+                "phase": "erraut"
+            },
+            {
+                "gain": "erraut",
+                "name": "R10V",
+                "offset": "erraut",
+                "phase": "erraut"
+            }
+        ]
+    }
+}

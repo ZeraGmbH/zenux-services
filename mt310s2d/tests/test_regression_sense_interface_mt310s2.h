@@ -15,6 +15,7 @@ class test_regression_sense_interface_mt310s2 : public QObject
 private slots:
     void initTestCase();
     void init();
+    void cleanup();
 
     void checkVersionsOfSystemInterface();
     void checkChannelCatalogAsExpected();
@@ -47,6 +48,12 @@ private slots:
     void constantRangeValuesAllClampsIL3();
     void constantRangeValuesAllClampsIAUX();
     void constantRangeValuesAllClampsUAUX();
+
+    // coefficient write permissions (gain/phase/offset), with/without schnubbel
+    void coefficientPermissionsNoClamp();
+    void coefficientPermissionsAllClampsIL3();
+    void coefficientPermissionsAllClampsIAUX();
+    void coefficientPermissionsAllClampsUAUX();
 
     void mmodeCat();
     void invalidMode();
