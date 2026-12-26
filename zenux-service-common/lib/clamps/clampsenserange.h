@@ -9,7 +9,6 @@ class ClampSenseRange: public SenseRangeCommon
 public:
     ClampSenseRange(const std::shared_ptr<cSCPI> &scpiInterface,
                     const QString &name,
-                    bool avail,
                     double rValue,
                     double rejection,
                     double ovrejection,

@@ -5,7 +5,6 @@ static constexpr int rejectionScpiQueryDigitsClamp = 8;
 
 ClampSenseRange::ClampSenseRange(const std::shared_ptr<cSCPI> &scpiInterface,
                                  const QString &name,
-                                 bool avail,
                                  double rValue,
                                  double rejection,
                                  double ovrejection,
@@ -14,7 +13,7 @@ ClampSenseRange::ClampSenseRange(const std::shared_ptr<cSCPI> &scpiInterface,
                                  AdjRangeScpi* justdata) :
     SenseRangeCommon(
         scpiInterface,
-        avail,
+        true, // always available
         {
             name,
             rValue,

@@ -416,7 +416,7 @@ void cClamp::createLEM1000VRanges(const PermissionStructAdj &permissions)
     const quint16 dcClampMask = ClampTypeBasics::rangeFlagsExternDc();
     m_sChannelNameSecondary = m_pSenseInterface->getChannelByCtrlChannelNo(m_nCtrlChannelSecondary);
     AdjRangeScpiClamp* clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(m_sChannelNameSecondary, QString("8V")), 118.6, permissions);
-    m_RangeListSecondary.append(new ClampSenseRange(m_scpiInterface, "C1000V", true, 1000.0, 3535110.0, 3535110.0 * 1.25, 0x01 /*8V*/, dcClampMask, clampJustData));
+    m_RangeListSecondary.append(new ClampSenseRange(m_scpiInterface, "C1000V", 1000.0, 3535110.0, 3535110.0 * 1.25, 0x01 /*8V*/, dcClampMask, clampJustData));
 }
 
 void cClamp::createVDE1400VRanges(const PermissionStructAdj &permissions)
@@ -424,7 +424,7 @@ void cClamp::createVDE1400VRanges(const PermissionStructAdj &permissions)
     const quint16 dcClampMask = ClampTypeBasics::rangeFlagsExternDc();
     m_sChannelNameSecondary = m_pSenseInterface->getChannelByCtrlChannelNo(m_nCtrlChannelSecondary);
     AdjRangeScpiClamp* clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(m_sChannelNameSecondary, QString("8V")), 148.1, permissions);
-    m_RangeListSecondary.append(new ClampSenseRange(m_scpiInterface, "C1400V", true, 1400.0, 3966009.0, 3966009.0 * 1.25, 0x01 /*8V*/, dcClampMask, clampJustData));
+    m_RangeListSecondary.append(new ClampSenseRange(m_scpiInterface, "C1400V", 1400.0, 3966009.0, 3966009.0 * 1.25, 0x01 /*8V*/, dcClampMask, clampJustData));
 }
 
 void cClamp::initClamp(quint8 type)
@@ -440,147 +440,147 @@ void cClamp::initClamp(quint8 type)
     {
     case ClampTypeBasics::CL120A:
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("2V")), 48.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C100A", true, 100.0, 2953735.0, 3692169.0, 11, acClampFlags, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C100A", 100.0, 2953735.0, 3692169.0, 11, acClampFlags, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("1V")), 48.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,   "C50A", true,  50.0, 2953735.0, 3692169.0, 12, acClampFlags, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,   "C50A",  50.0, 2953735.0, 3692169.0, 12, acClampFlags, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("200mV")), 48.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,   "C10A", true,  10.0, 2796203.0, 3495254.0, 14, acClampFlags, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,   "C10A",  10.0, 2796203.0, 3495254.0, 14, acClampFlags, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("100mV")), 48.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,    "C5A", true,   5.0, 3495253.0, 4369066.0, 15, acClampFlags, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,    "C5A",   5.0, 3495253.0, 4369066.0, 15, acClampFlags, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("20mV")), 48.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,    "C1A", true,   1.0, 2796203.0, 3495254.0, 17, acClampFlags, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,    "C1A",   1.0, 2796203.0, 3495254.0, 17, acClampFlags, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("10mV")), 48.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C500mA",  true,  0.5, 3495253.0, 4369066.0, 18, acClampFlags, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C500mA",   0.5, 3495253.0, 4369066.0, 18, acClampFlags, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("2mV")), 48.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C100mA",  true,  0.1, 2796203.0, 3495254.0, 20, acClampFlags, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C100mA",   0.1, 2796203.0, 3495254.0, 20, acClampFlags, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("2mV")), 48.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C50mA",  true, 0.05, 1398101.0, 1747626.0, 20, acClampFlags, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C50mA",  0.05, 1398101.0, 1747626.0, 20, acClampFlags, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("2mV")), 48.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C10mA",  true, 0.01,  279620.0,  349525.0, 20, acClampFlags, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C10mA",  0.01,  279620.0,  349525.0, 20, acClampFlags, clampJustData));
         break;
 
     case ClampTypeBasics::CL300A:
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("5V")), 120.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C300A", true, 300.0, 2097152.0, 2097152.0, 10, acClampFlags, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C300A", 300.0, 2097152.0, 2097152.0, 10, acClampFlags, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("2V")), 120.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C150A", true, 150.0, 1772241.0, 2215302.0, 11, acClampFlags, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C150A", 150.0, 1772241.0, 2215302.0, 11, acClampFlags, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("500mV")), 120.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,   "C30A", true,  30.0, 1772241.0, 2215302.0, 13, acClampFlags, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,   "C30A",  30.0, 1772241.0, 2215302.0, 13, acClampFlags, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("200mV")), 120.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,   "C15A", true,  15.0, 1677722.0, 2097153.0, 14, acClampFlags, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,   "C15A",  15.0, 1677722.0, 2097153.0, 14, acClampFlags, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("50mV")), 120.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,    "C3A", true,   3.0, 1677722.0, 2097153.0, 16, acClampFlags, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,    "C3A",   3.0, 1677722.0, 2097153.0, 16, acClampFlags, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("20mV")), 120.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C1.5A", true,   1.5, 1677722.0, 2097153.0, 17, acClampFlags, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C1.5A",   1.5, 1677722.0, 2097153.0, 17, acClampFlags, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("5mV")), 120.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C300mA", true,   0.3, 1677722.0, 2097153.0, 19, acClampFlags, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C300mA",   0.3, 1677722.0, 2097153.0, 19, acClampFlags, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("2mV")), 120.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C150mA", true,  0.15, 1677722.0, 2097153.0, 20, acClampFlags, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C150mA",  0.15, 1677722.0, 2097153.0, 20, acClampFlags, clampJustData));
         break;
 
     case ClampTypeBasics::CL1000A:
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("1V")), 1200.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C1000A", true, 1000.0, 2362988.0, 2362988.0, 12, acClampFlags, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C1000A", 1000.0, 2362988.0, 2362988.0, 12, acClampFlags, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("500mV")), 1200.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C300A", true,  300.0, 1772241.0, 2215302.0, 13, acClampFlags, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C300A",  300.0, 1772241.0, 2215302.0, 13, acClampFlags, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("100mV")), 1200.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C100A", true,  100.0, 2796203.0, 3495254.0, 15, acClampFlags, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C100A",  100.0, 2796203.0, 3495254.0, 15, acClampFlags, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("50mV")), 1200.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,   "C30A", true,   30.0, 1677722.0, 2097153.0, 16, acClampFlags, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,   "C30A",   30.0, 1677722.0, 2097153.0, 16, acClampFlags, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("10mV")), 1200.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,   "C10A", true,   10.0, 2796203.0, 3495254.0, 18, acClampFlags, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,   "C10A",   10.0, 2796203.0, 3495254.0, 18, acClampFlags, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("5mV")), 1200.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,    "C3A", true,    3.0, 1677722.0, 2097153.0, 19, acClampFlags, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,    "C3A",    3.0, 1677722.0, 2097153.0, 19, acClampFlags, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("2mV")), 1200.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,    "C1A", true,    1.0, 1118481.0, 1398109.0, 20, acClampFlags, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,    "C1A",    1.0, 1118481.0, 1398109.0, 20, acClampFlags, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("2mV")), 1200.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C300mA", true,    0.3,  335544.0,  419430.0, 20, acClampFlags, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C300mA",    0.3,  335544.0,  419430.0, 20, acClampFlags, clampJustData));
         break;
 
     case ClampTypeBasics::EMOB32:
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("2V")), 1000.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,   "C50A", true, 50.0, 1772241.0, 2215301.0, 11, acClampFlags, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,   "C50A", 50.0, 1772241.0, 2215301.0, 11, acClampFlags, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("500mV")), 1000.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,   "C10A", true, 10.0, 1772241.0, 2215301.0, 13, acClampFlags, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,   "C10A", 10.0, 1772241.0, 2215301.0, 13, acClampFlags, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("200mV")), 1000.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,    "C5A", true,  5.0, 1677722.0, 2097152.0, 14, acClampFlags, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,    "C5A",  5.0, 1677722.0, 2097152.0, 14, acClampFlags, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("50mV")), 1000.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,    "C1A", true,  1.0, 1677722.0, 2097152.0, 16, acClampFlags, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,    "C1A",  1.0, 1677722.0, 2097152.0, 16, acClampFlags, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("20mV")), 1000.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C500mA", true,  0.5, 1677722.0, 2097152.0, 17, acClampFlags, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C500mA",  0.5, 1677722.0, 2097152.0, 17, acClampFlags, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("5mV")), 1000.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C100mA", true,  0.1, 1677722.0, 2097152.0, 19, acClampFlags, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C100mA",  0.1, 1677722.0, 2097152.0, 19, acClampFlags, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("2mV")), 1000.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C50mA",  true, 0.05, 1677722.0, 2097152.0, 20, acClampFlags, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C50mA",  0.05, 1677722.0, 2097152.0, 20, acClampFlags, clampJustData));
         break;
 
     case ClampTypeBasics::EMOB200DC:
         // I
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("5V")), 1000.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C200A", true, 200.0, 2516582.0, 2516582.0 * 1.25, 0x0A, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C200A", 200.0, 2516582.0, 2516582.0 * 1.25, 0x0A, dcClampMask, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("500mV")), 1000.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C20A", true,  20.0, 2126689.0, 2126689.0 * 1.25, 0x0D, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C20A",  20.0, 2126689.0, 2126689.0 * 1.25, 0x0D, dcClampMask, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("50mV")), 1000.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,   "C2A", true,   2.0, 2013266.0, 2013266.0 * 1.25, 0x10, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,   "C2A",   2.0, 2013266.0, 2013266.0 * 1.25, 0x10, dcClampMask, clampJustData));
 
         // This clamp has a secondary channnel U
         m_sChannelNameSecondary = m_pSenseInterface->getChannelByCtrlChannelNo(m_nCtrlChannelSecondary);
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(m_sChannelNameSecondary, QString("8V")), 121.0);
-        m_RangeListSecondary.append(new ClampSenseRange(m_scpiInterface, "C1000V", true, 1000.0, 3466367.0, 3466367.0 * 1.25, 1 /*8V*/, dcClampMask, clampJustData));
+        m_RangeListSecondary.append(new ClampSenseRange(m_scpiInterface, "C1000V", 1000.0, 3466367.0, 3466367.0 * 1.25, 1 /*8V*/, dcClampMask, clampJustData));
         break;
 
     case ClampTypeBasics::EMOB80:
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("5V")), 1000.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,   "C100A", true, 100.0, 2097152.0, 2621440.0, 10, acClampFlags, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,   "C100A", 100.0, 2097152.0, 2621440.0, 10, acClampFlags, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("2V")), 1000.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,   "C50A", true,   50.0, 1772241.0, 2215301.0, 11, acClampFlags, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,   "C50A",   50.0, 1772241.0, 2215301.0, 11, acClampFlags, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("500mV")), 1000.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,   "C10A", true,   10.0, 1772241.0, 2215301.0, 13, acClampFlags, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,   "C10A",   10.0, 1772241.0, 2215301.0, 13, acClampFlags, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("200mV")), 1000.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,    "C5A", true,    5.0, 1677722.0, 2097152.0, 14, acClampFlags, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,    "C5A",    5.0, 1677722.0, 2097152.0, 14, acClampFlags, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("50mV")), 1000.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,    "C1A", true,    1.0, 1677722.0, 2097152.0, 16, acClampFlags, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,    "C1A",    1.0, 1677722.0, 2097152.0, 16, acClampFlags, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("20mV")), 1000.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C500mA", true,    0.5, 1677722.0, 2097152.0, 17, acClampFlags, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C500mA",    0.5, 1677722.0, 2097152.0, 17, acClampFlags, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("5mV")), 1000.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C100mA", true,    0.1, 1677722.0, 2097152.0, 19, acClampFlags, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C100mA",    0.1, 1677722.0, 2097152.0, 19, acClampFlags, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("2mV")), 1000.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C50mA", true,   0.05, 1677722.0, 2097152.0, 20, acClampFlags, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C50mA",   0.05, 1677722.0, 2097152.0, 20, acClampFlags, clampJustData));
         break;
 
     case ClampTypeBasics::RC3000:
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("5V")), 1000.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C3000A", true, 3000.0, 2516582.0, 2516582.0, 10, acClampFlags, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C3000A", 3000.0, 2516582.0, 2516582.0, 10, acClampFlags, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("500mV")), 1000.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C300A", true,  300.0, 2126689.0, 2126689.0 * 1.25, 13, acClampFlags, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C300A",  300.0, 2126689.0, 2126689.0 * 1.25, 13, acClampFlags, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("50mV")), 1000.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,   "C30A", true,   30.0, 2013266.0, 2013266.0 * 1.25, 16, acClampFlags, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,   "C30A",   30.0, 2013266.0, 2013266.0 * 1.25, 16, acClampFlags, clampJustData));
         break;
 
     case ClampTypeBasics::CL200ADC1000VDC: // LEM U+I
         // I
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("8V")), 500.0, permissionsOffsetAllowedAlways);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C200A", true, 200.0, 2516582.0, 2516582.0 * 1.25, 0x09, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C200A", 200.0, 2516582.0, 2516582.0 * 1.25, 0x09, dcClampMask, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("5V")), 500.0, permissionsOffsetAllowedAlways);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C100A", true, 100.0, 2516582.0, 2516582.0 * 1.25, 0x0A, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C100A", 100.0, 2516582.0, 2516582.0 * 1.25, 0x0A, dcClampMask, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("2V")), 500.0, permissionsOffsetAllowedAlways);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,   "C50A", true, 50.0, 2126689.0, 2126689.0 * 1.25, 0x0B, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,   "C50A", 50.0, 2126689.0, 2126689.0 * 1.25, 0x0B, dcClampMask, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("1V")), 500.0, permissionsOffsetAllowedAlways);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,   "C20A", true, 20.0, 1701351.0, 1701351.0 * 1.25, 0x0C, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,   "C20A", 20.0, 1701351.0, 1701351.0 * 1.25, 0x0C, dcClampMask, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("500mV")), 500.0, permissionsOffsetAllowedAlways);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,   "C10A", true, 10.0, 2126689.0, 2126689.0 * 1.25, 0x0D, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,   "C10A", 10.0, 2126689.0, 2126689.0 * 1.25, 0x0D, dcClampMask, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("200mV")), 500.0, permissionsOffsetAllowedAlways);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,    "C5A", true,  5.0, 2013266.0, 2013266.0 * 1.25, 0x0E, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,    "C5A",  5.0, 2013266.0, 2013266.0 * 1.25, 0x0E, dcClampMask, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("100mV")), 500.0, permissionsOffsetAllowedAlways);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,    "C2A", true,  2.0, 2013266.0, 2013266.0 * 1.25, 0x0F, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,    "C2A",  2.0, 2013266.0, 2013266.0 * 1.25, 0x0F, dcClampMask, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("50mV")), 500.0, permissionsOffsetAllowedAlways);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,    "C1A", true,  1.0, 2013266.0, 2013266.0 * 1.25, 0x10, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,    "C1A",  1.0, 2013266.0, 2013266.0 * 1.25, 0x10, dcClampMask, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("20mV")), 500.0, permissionsOffsetAllowedAlways);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C500mA", true,  0.5, 2013266.0, 2013266.0 * 1.25, 0x11, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C500mA",  0.5, 2013266.0, 2013266.0 * 1.25, 0x11, dcClampMask, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("10mV")), 500.0, permissionsOffsetAllowedAlways);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C200mA", true,  0.2, 2013266.0, 2013266.0 * 1.25, 0x12, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C200mA",  0.2, 2013266.0, 2013266.0 * 1.25, 0x12, dcClampMask, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("5mV")), 500.0, permissionsOffsetAllowedAlways);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C100mA", true,  0.1, 2013266.0, 2013266.0 * 1.25, 0x13, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C100mA",  0.1, 2013266.0, 2013266.0 * 1.25, 0x13, dcClampMask, clampJustData));
         // U
         createLEM1000VRanges(permissionsOffsetAllowedAlways);
         break;
@@ -592,15 +592,15 @@ void cClamp::initClamp(quint8 type)
     case ClampTypeBasics::CL8ADC1000VDC: // TESLA U+I 8A/1000V
         // I
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("1V")), 30.0, permissionsOffsetAllowedAlways);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,    "C8A", true, 8.0, 3024625.0, 3024625.0 * 1.25, 0x0C, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,    "C8A", 8.0, 3024625.0, 3024625.0 * 1.25, 0x0C, dcClampMask, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("500mV")), 30.0, permissionsOffsetAllowedAlways);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,    "C4A", true, 4.0, 3780781.0, 3780781.0 * 1.25, 0x0D, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,    "C4A", 4.0, 3780781.0, 3780781.0 * 1.25, 0x0D, dcClampMask, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("200mV")), 30.0, permissionsOffsetAllowedAlways);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,    "C2A", true, 2.0, 3579139.0, 3579139.0 * 1.25, 0x0E, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,    "C2A", 2.0, 3579139.0, 3579139.0 * 1.25, 0x0E, dcClampMask, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("100mV")), 30.0, permissionsOffsetAllowedAlways);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C800mA", true, 0.8, 3579139.0, 3579139.0 * 1.25, 0x0F, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C800mA", 0.8, 3579139.0, 3579139.0 * 1.25, 0x0F, dcClampMask, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("50mV")), 30.0, permissionsOffsetAllowedAlways);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C400mA", true, 0.4, 3579139.0, 3579139.0 * 1.25, 0x10, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C400mA", 0.4, 3579139.0, 3579139.0 * 1.25, 0x10, dcClampMask, clampJustData));
         // U
         createLEM1000VRanges(permissionsOffsetAllowedAlways);
         break;
@@ -608,17 +608,17 @@ void cClamp::initClamp(quint8 type)
     case ClampTypeBasics::CL800ADC1000VDC: // TESLA U+I 800A/1000V
         // I
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("2V")), 1500.0, permissionsOffsetAllowedAlways);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C800A", true, 800.0, 3024625.0, 3024625.0 * 1.30, 0x0B, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C800A", 800.0, 3024625.0, 3024625.0 * 1.30, 0x0B, dcClampMask, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("1V")), 1500.0, permissionsOffsetAllowedAlways);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C400A", true, 400.0, 3024625.0, 3024625.0 * 1.25, 0x0C, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C400A", 400.0, 3024625.0, 3024625.0 * 1.25, 0x0C, dcClampMask, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("500mV")), 1500.0, permissionsOffsetAllowedAlways);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C200A", true, 200.0, 3780781.0, 3780781.0 * 1.25, 0x0D, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C200A", 200.0, 3780781.0, 3780781.0 * 1.25, 0x0D, dcClampMask, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("200mV")), 1500.0, permissionsOffsetAllowedAlways);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C80A", true,  80.0, 2863312.0, 2863312.0 * 1.25, 0x0E, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C80A",  80.0, 2863312.0, 2863312.0 * 1.25, 0x0E, dcClampMask, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("100mV")), 1500.0, permissionsOffsetAllowedAlways);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C40A", true,  40.0, 3579139.0, 3579139.0 * 1.25, 0x0F, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C40A",  40.0, 3579139.0, 3579139.0 * 1.25, 0x0F, dcClampMask, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("50mV")), 1500.0, permissionsOffsetAllowedAlways);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C20A", true,  20.0, 3579139.0, 3579139.0 * 1.25, 0x10, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C20A",  20.0, 3579139.0, 3579139.0 * 1.25, 0x10, dcClampMask, clampJustData));
         // U
         createLEM1000VRanges(permissionsOffsetAllowedAlways);
         break;
@@ -626,62 +626,62 @@ void cClamp::initClamp(quint8 type)
     case ClampTypeBasics::EMOB500DC:
         // I
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("5V")), 2000.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C500A", true, 500.0, 3145728.0, 3145728.0 * 1.25, 0x0A, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C500A", 500.0, 3145728.0, 3145728.0 * 1.25, 0x0A, dcClampMask, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("500mV")), 2000.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C50A", true,  50.0, 2658362.0, 2658362.0 * 1.25, 0x0D, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C50A",  50.0, 2658362.0, 2658362.0 * 1.25, 0x0D, dcClampMask, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("50mV")), 2000.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,   "C5A", true,   5.0, 2516582.0, 2516582.0 * 1.25, 0x10, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,   "C5A",   5.0, 2516582.0, 2516582.0 * 1.25, 0x10, dcClampMask, clampJustData));
 
         // This clamp has a secondary channnel U
         m_sChannelNameSecondary = m_pSenseInterface->getChannelByCtrlChannelNo(m_nCtrlChannelSecondary);
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(m_sChannelNameSecondary, QString("8V")), 121.0);
-        m_RangeListSecondary.append(new ClampSenseRange(m_scpiInterface, "C1000V", true, 1000.0, 3466367.0, 3466367.0 * 1.25, 1 /*8V*/, dcClampMask, clampJustData));
+        m_RangeListSecondary.append(new ClampSenseRange(m_scpiInterface, "C1000V", 1000.0, 3466367.0, 3466367.0 * 1.25, 1 /*8V*/, dcClampMask, clampJustData));
         break;
 
     case ClampTypeBasics::EMOB750DC:
         // I
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("2V")), 1500.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C750A", true, 750.0, 5316723.0, 5316723.0 *1.066, 0x0B, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C750A", 750.0, 5316723.0, 5316723.0 *1.066, 0x0B, dcClampMask, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("200mV")), 1500.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C75A", true,  75.0, 5033165.0, 5033165.0 * 1.25, 0x0E, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C75A",  75.0, 5033165.0, 5033165.0 * 1.25, 0x0E, dcClampMask, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("20mV")), 1500.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C7.5A", true,  7.50, 5033165.0, 5033165.0 * 1.25, 0x11, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C7.5A",  7.50, 5033165.0, 5033165.0 * 1.25, 0x11, dcClampMask, clampJustData));
 
         // This clamp has a secondary channnel U
         m_sChannelNameSecondary = m_pSenseInterface->getChannelByCtrlChannelNo(m_nCtrlChannelSecondary);
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(m_sChannelNameSecondary, QString("8V")), 121.0);
-        m_RangeListSecondary.append(new ClampSenseRange(m_scpiInterface, "C1000V", true, 1000.0, 3466367.0, 3466367.0 * 1.25, 1 /*8V*/, dcClampMask, clampJustData));
+        m_RangeListSecondary.append(new ClampSenseRange(m_scpiInterface, "C1000V", 1000.0, 3466367.0, 3466367.0 * 1.25, 1 /*8V*/, dcClampMask, clampJustData));
         break;
 
     case ClampTypeBasics::EMOB500_01DC:
         // I
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("2V")), 1500.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C500A", true, 500.0, 3544482.0, 3544482.0 * 1.25, 0x0B, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C500A", 500.0, 3544482.0, 3544482.0 * 1.25, 0x0B, dcClampMask, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("200mV")), 1500.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C50A", true,  50.0, 3355443.0, 3355443.0 * 1.25, 0x0E, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C50A",  50.0, 3355443.0, 3355443.0 * 1.25, 0x0E, dcClampMask, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("20mV")), 1500.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C5A", true,     5.0, 3355443.0, 3355443.0 * 1.25, 0x11, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C5A",     5.0, 3355443.0, 3355443.0 * 1.25, 0x11, dcClampMask, clampJustData));
 
         // This clamp has a secondary channnel U
         m_sChannelNameSecondary = m_pSenseInterface->getChannelByCtrlChannelNo(m_nCtrlChannelSecondary);
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(m_sChannelNameSecondary, QString("8V")), 121.0);
-        m_RangeListSecondary.append(new ClampSenseRange(m_scpiInterface, "C1000V", true, 1000.0, 3466367.0, 3466367.0 * 1.25, 1 /*8V*/, dcClampMask, clampJustData));
+        m_RangeListSecondary.append(new ClampSenseRange(m_scpiInterface, "C1000V", 1000.0, 3466367.0, 3466367.0 * 1.25, 1 /*8V*/, dcClampMask, clampJustData));
         break;
 
     case ClampTypeBasics::CL8ADC1400VDC: // VDE U+I 8A/1400V
         // I
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("1V")), 30.0, permissionsOffsetAllowedAlways);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,    "C8A", true, 8.0, 3024625.0, 3024625.0 * 1.25, 0x0C, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,    "C8A", 8.0, 3024625.0, 3024625.0 * 1.25, 0x0C, dcClampMask, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("500mV")), 30.0, permissionsOffsetAllowedAlways);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,    "C4A", true, 4.0, 3780781.0, 3780781.0 * 1.25, 0x0D, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,    "C4A", 4.0, 3780781.0, 3780781.0 * 1.25, 0x0D, dcClampMask, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("200mV")), 30.0, permissionsOffsetAllowedAlways);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,    "C2A", true, 2.0, 3579139.0, 3579139.0 * 1.25, 0x0E, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,    "C2A", 2.0, 3579139.0, 3579139.0 * 1.25, 0x0E, dcClampMask, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("100mV")), 30.0, permissionsOffsetAllowedAlways);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C800mA", true, 0.8, 3579139.0, 3579139.0 * 1.25, 0x0F, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C800mA", 0.8, 3579139.0, 3579139.0 * 1.25, 0x0F, dcClampMask, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("50mV")), 30.0, permissionsOffsetAllowedAlways);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C400mA", true, 0.4, 3579139.0, 3579139.0 * 1.25, 0x10, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C400mA", 0.4, 3579139.0, 3579139.0 * 1.25, 0x10, dcClampMask, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("20mV")), 30.0, permissionsOffsetAllowedAlways);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C200mA", true, 0.2, 3579139.0, 3579139.0 * 1.25, 0x11, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C200mA", 0.2, 3579139.0, 3579139.0 * 1.25, 0x11, dcClampMask, clampJustData));
         // U
         createVDE1400VRanges(permissionsOffsetAllowedAlways);
         break;
@@ -689,17 +689,17 @@ void cClamp::initClamp(quint8 type)
     case ClampTypeBasics::CL800ADC1400VDC: // VDE U+I 800A/1400V
         // I
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("2V")), 1500.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C800A", true, 800.0, 3024625.0, 3024625.0 * 1.30, 0x0B, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C800A", 800.0, 3024625.0, 3024625.0 * 1.30, 0x0B, dcClampMask, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("1V")), 1500.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C400A", true, 400.0, 3024625.0, 3024625.0 * 1.25, 0x0C, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C400A", 400.0, 3024625.0, 3024625.0 * 1.25, 0x0C, dcClampMask, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("500mV")), 1500.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C200A", true, 200.0, 3780781.0, 3780781.0 * 1.25, 0x0D, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C200A", 200.0, 3780781.0, 3780781.0 * 1.25, 0x0D, dcClampMask, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("200mV")), 1500.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C80A", true,  80.0, 2863312.0, 2863312.0 * 1.25, 0x0E, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C80A",  80.0, 2863312.0, 2863312.0 * 1.25, 0x0E, dcClampMask, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("100mV")), 1500.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C40A", true,  40.0, 3579139.0, 3579139.0 * 1.25, 0x0F, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C40A",  40.0, 3579139.0, 3579139.0 * 1.25, 0x0F, dcClampMask, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("50mV")), 1500.0);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C20A", true,  20.0, 3579139.0, 3579139.0 * 1.25, 0x10, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C20A",  20.0, 3579139.0, 3579139.0 * 1.25, 0x10, dcClampMask, clampJustData));
         // U
         createVDE1400VRanges(permissionsOffsetAllowedAlways);
         break;
@@ -707,19 +707,19 @@ void cClamp::initClamp(quint8 type)
     case ClampTypeBasics::CL1200ADC1400VDC: // LEM-3 1200A/1400V
         // I
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("5V")), 1500.0, permissionsOffsetAllowedAlways);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C1200A", true, 1200.0, 2684355.0, 2684355.0 * 1.2625, 0x0A, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C1200A", 1200.0, 2684355.0, 2684355.0 * 1.2625, 0x0A, dcClampMask, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("2V")), 1500.0, permissionsOffsetAllowedAlways);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C800A", true, 800.0, 3024625.0, 3024625.0 * 1.30, 0x0B, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C800A", 800.0, 3024625.0, 3024625.0 * 1.30, 0x0B, dcClampMask, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("1V")), 1500.0, permissionsOffsetAllowedAlways);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C400A", true, 400.0, 3024625.0, 3024625.0 * 1.25, 0x0C, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C400A", 400.0, 3024625.0, 3024625.0 * 1.25, 0x0C, dcClampMask, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("500mV")), 1500.0, permissionsOffsetAllowedAlways);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C200A", true, 200.0, 3780781.0, 3780781.0 * 1.25, 0x0D, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface, "C200A", 200.0, 3780781.0, 3780781.0 * 1.25, 0x0D, dcClampMask, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("200mV")), 1500.0, permissionsOffsetAllowedAlways);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C80A", true,  80.0, 2863312.0, 2863312.0 * 1.25, 0x0E, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C80A",  80.0, 2863312.0, 2863312.0 * 1.25, 0x0E, dcClampMask, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("100mV")), 1500.0, permissionsOffsetAllowedAlways);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C40A", true,  40.0, 3579139.0, 3579139.0 * 1.25, 0x0F, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C40A",  40.0, 3579139.0, 3579139.0 * 1.25, 0x0F, dcClampMask, clampJustData));
         clampJustData = new AdjRangeScpiClamp(m_scpiInterface, m_pSenseInterface->getRange(channelMName, QString("50mV")), 1500.0, permissionsOffsetAllowedAlways);
-        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C20A", true,  20.0, 3579139.0, 3579139.0 * 1.25, 0x10, dcClampMask, clampJustData));
+        m_RangeList.append(new ClampSenseRange(m_scpiInterface,  "C20A",  20.0, 3579139.0, 3579139.0 * 1.25, 0x10, dcClampMask, clampJustData));
         // U
         createVDE1400VRanges(permissionsOffsetAllowedAlways);
         break;
