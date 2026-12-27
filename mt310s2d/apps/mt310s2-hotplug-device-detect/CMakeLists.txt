@@ -6,7 +6,6 @@ add_executable(mt310s2-hotplug-device-detect
 target_link_libraries(mt310s2-hotplug-device-detect
     PUBLIC
     mt310s2d-lib
-    zenuxservicecommon-demolib
     )
 
 install(TARGETS mt310s2-hotplug-device-detect

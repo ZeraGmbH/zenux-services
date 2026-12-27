@@ -1,6 +1,7 @@
-#include "eeprom24lcxxxpca9547factory.h"
 #include "mt310s2d.h"
 #include "mt310s2dglobal.h"
+#include "mtxxxs2settingsbase.h"
+#include "eeprom24lcxxxpca9547factory.h"
 #include "factoryi2cctrl.h"
 #include "factorydevicenodepcb.h"
 #include <tcpnetworkfactory.h>
@@ -11,14 +12,8 @@ int main( int argc, char *argv[] )
 {
     QCoreApplication* app = new QCoreApplication (argc, argv);
 
-    QString deviceName = ZenuxDeviceInfo::getDeviceNameFromKernelParam();
-    SettingsContainer::TServiceConfig config = SettingsContainer::getServiceConfig(deviceName);
-    ServerParams defaultParams { 8,
-                                 ServerName,
-                                 ServerVersion,
-                                 "/etc/zera/mt310s2d/" + config.xsdFileName,
-                                 "/etc/zera/mt310s2d/" + config.xmlFileName};
-    SettingsContainerPtr settings = std::make_unique<SettingsContainer>(defaultParams);
+    const QString deviceName = ZenuxDeviceInfo::getDeviceNameFromKernelParam();
+    SettingsContainerPtr settings = Mtxxxs2SettingsBase::getSettingsContainer(deviceName);
 
     AbstractFactoryI2cCtrlPtr ctrlFactory = std::make_shared<FactoryI2cCtrl>(settings->getI2cSettings());
 
