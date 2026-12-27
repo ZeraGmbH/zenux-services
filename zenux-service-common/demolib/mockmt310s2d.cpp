@@ -40,9 +40,9 @@ cSenseSettingsPtr MockMt310s2d::getSenseSettings() const
     return m_server->getSenseSettings();
 }
 
-void MockMt310s2d::fireHotplugInterrupt(const AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap &deviceMap)
+void MockMt310s2d::setHotplugDevices(const AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap &deviceMap,
+                                     const cSenseSettingsPtr &senseSettings, const I2cSettingsPtr &i2cSettings)
 {
-    cSenseSettingsPtr senseSettings = m_server->getSenseSettings();
     quint16 interruptMask = 0;
     ControllerPersitentData::MuxChannelDeviceNameMap hotDevicesToSet;
     for (auto iter = deviceMap.constBegin(); iter!= deviceMap.constEnd(); iter++) {
@@ -55,15 +55,20 @@ void MockMt310s2d::fireHotplugInterrupt(const AbstractMockAllServices::ChannelAl
                 hotDevicesToSet[channelSetting->m_nMuxChannelNo] = hotplugI2CBus;
             }
             if (ClampTypeBasics::isValidClampType(hotplugI2CBus.clamp)) {
-                MockClampPlugger mockPlugger(senseSettings, m_server->getI2cSettings());
+                MockClampPlugger mockPlugger(senseSettings, i2cSettings);
                 mockPlugger.initClampAdjMem(hotplugI2CBus.clamp, channelAlias);
                 interruptMask |= (1 << channelSetting->m_nPluggedBit);
             }
         }
     }
-    m_channelAliasesHotplugI2cBus = deviceMap;
     ControllerPersitentData::setHotplugDevices(hotDevicesToSet);
     ControllerPersitentData::injectInterruptFlags(interruptMask);
+}
+
+void MockMt310s2d::fireHotplugInterrupt(const AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap &deviceMap)
+{
+    setHotplugDevices(deviceMap, m_server->getSenseSettings(), m_server->getI2cSettings());
+    m_channelAliasesHotplugI2cBus = deviceMap;
     m_server->MTIntHandler();
 }
 

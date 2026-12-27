@@ -1,7 +1,6 @@
 #ifndef TEST_HOTPLUG_DEVICE_DETECT_H
 #define TEST_HOTPLUG_DEVICE_DETECT_H
 
-#include "abstractmockallservices.h"
 #include "testhotplugctrlfactoryi2cctrl.h"
 #include "testi2csettings.h"
 #include "sensesettings.h"
@@ -22,8 +21,6 @@ private slots:
     void clampI1I2EmobI3IAux();
 
 private:
-    void setHotplugDevices(const AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap &deviceMap);
-
     Zera::XMLConfig::cReader m_configReader;
     std::shared_ptr<TestI2cSettings> m_i2cSettings;
     cSenseSettingsPtr m_senseSettings;

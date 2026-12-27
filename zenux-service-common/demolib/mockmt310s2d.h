@@ -19,6 +19,8 @@ public:
 
     cMT310S2dServer* getServer() const;
     cSenseSettingsPtr getSenseSettings() const;
+    static void setHotplugDevices(const AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap &deviceMap,
+                                  const cSenseSettingsPtr &senseSettings, const I2cSettingsPtr &i2cSettings);
     void fireHotplugInterrupt(const AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap &deviceMap);
     void addStandardEmobControllers(const QStringList &channelAliases);
     void addClamps(const QList<AbstractMockAllServices::clampParam> &clampParams);

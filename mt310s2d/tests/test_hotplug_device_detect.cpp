@@ -1,5 +1,5 @@
 #include "test_hotplug_device_detect.h"
-#include "mockclampplugger.h"
+#include "mockmt310s2d.h"
 #include "mtxxxs2hotplugdevicedetect.h"
 #include "settingscontainer.h"
 #include "controllerpersitentdata.h"
@@ -54,7 +54,7 @@ void test_hotplug_device_detect::clampI1()
 {
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap deviceMap;
     deviceMap.insert("IL1", {"", ClampTypeBasics::CL120A});
-    setHotplugDevices(deviceMap);
+    MockMt310s2d::setHotplugDevices(deviceMap, m_senseSettings, m_i2cSettings);
     TimeMachineObject::feedEventLoop();
 
     QStringList muxValue = MTxxxs2HotplugDeviceDetect::getI2cMuxerValues(m_ctrlFactory, m_senseSettings);
@@ -67,7 +67,7 @@ void test_hotplug_device_detect::clampI1I2()
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap deviceMap;
     deviceMap.insert("IL1", {"", ClampTypeBasics::CL120A});
     deviceMap.insert("IL2", {"", ClampTypeBasics::CL120A});
-    setHotplugDevices(deviceMap);
+    MockMt310s2d::setHotplugDevices(deviceMap, m_senseSettings, m_i2cSettings);
     TimeMachineObject::feedEventLoop();
 
     QStringList muxValue = MTxxxs2HotplugDeviceDetect::getI2cMuxerValues(m_ctrlFactory, m_senseSettings);
@@ -81,7 +81,7 @@ void test_hotplug_device_detect::emobI3IAux()
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap deviceMap;
     deviceMap.insert("IL3", {"EMOB", ClampTypeBasics::EMOB32});
     deviceMap.insert("IAUX", {"EMOB", ClampTypeBasics::EMOB200DC});
-    setHotplugDevices(deviceMap);
+    MockMt310s2d::setHotplugDevices(deviceMap, m_senseSettings, m_i2cSettings);
     TimeMachineObject::feedEventLoop();
 
     QStringList muxValue = MTxxxs2HotplugDeviceDetect::getI2cMuxerValues(m_ctrlFactory, m_senseSettings);
@@ -97,7 +97,7 @@ void test_hotplug_device_detect::clampI1I2EmobI3IAux()
     deviceMap.insert("IL2", {"", ClampTypeBasics::CL120A});
     deviceMap.insert("IL3", {"EMOB", ClampTypeBasics::EMOB32});
     deviceMap.insert("IAUX", {"EMOB", ClampTypeBasics::EMOB200DC});
-    setHotplugDevices(deviceMap);
+    MockMt310s2d::setHotplugDevices(deviceMap, m_senseSettings, m_i2cSettings);
     TimeMachineObject::feedEventLoop();
 
     QStringList muxValue = MTxxxs2HotplugDeviceDetect::getI2cMuxerValues(m_ctrlFactory, m_senseSettings);
@@ -106,29 +106,4 @@ void test_hotplug_device_detect::clampI1I2EmobI3IAux()
     QVERIFY(muxValue.contains("0x0A"));
     QVERIFY(muxValue.contains("0x0B"));
     QVERIFY(muxValue.contains("0x0C"));
-}
-
-void test_hotplug_device_detect::setHotplugDevices(const AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap &deviceMap)
-{
-    // stolen from MockMt310s2d::setHotplugDevices
-    quint16 interruptMask = 0;
-    ControllerPersitentData::MuxChannelDeviceNameMap hotDevicesToSet;
-    for (auto iter = deviceMap.constBegin(); iter!= deviceMap.constEnd(); iter++) {
-        AbstractMockAllServices::hotplugI2cBus hotplugI2CBus = iter.value();
-        QString channelAlias = iter.key();
-        const SenseSystem::cChannelSettings* channelSetting = m_senseSettings->findChannelSettingByAlias1(channelAlias);
-        if (channelSetting) {
-            if (!hotplugI2CBus.controllerName.isEmpty()) {
-                interruptMask |= (1 << channelSetting->m_nPluggedBit);
-                hotDevicesToSet[channelSetting->m_nMuxChannelNo] = hotplugI2CBus;
-            }
-            if (ClampTypeBasics::isValidClampType(hotplugI2CBus.clamp)) {
-                MockClampPlugger mockPlugger(m_senseSettings, m_i2cSettings);
-                mockPlugger.initClampAdjMem(hotplugI2CBus.clamp, channelAlias);
-                interruptMask |= (1 << channelSetting->m_nPluggedBit);
-            }
-        }
-    }
-    ControllerPersitentData::setHotplugDevices(hotDevicesToSet);
-    ControllerPersitentData::injectInterruptFlags(interruptMask);
 }
