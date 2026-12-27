@@ -10,18 +10,16 @@
 int main( int argc, char *argv[] )
 {
     QCoreApplication* app = new QCoreApplication (argc, argv);
-    QString serviceName = "mt310s2d";
+
     QString deviceName = ZenuxDeviceInfo::getDeviceNameFromKernelParam();
-    if (!deviceName.isEmpty())
-        serviceName = deviceName +"d";
-    SettingsContainer::TServiceConfig config = SettingsContainer::getServiceConfig(serviceName);
+    SettingsContainer::TServiceConfig config = SettingsContainer::getServiceConfig(deviceName);
     ServerParams defaultParams { 8,
                                  ServerName,
                                  ServerVersion,
                                  "/etc/zera/mt310s2d/" + config.xsdFileName,
                                  "/etc/zera/mt310s2d/" + config.xmlFileName};
-
     SettingsContainerPtr settings = std::make_unique<SettingsContainer>(defaultParams);
+
     AbstractFactoryI2cCtrlPtr ctrlFactory = std::make_shared<FactoryI2cCtrl>(settings->getI2cSettings());
 
     cMT310S2dServer* mt310s2d = new cMT310S2dServer(
@@ -30,7 +28,7 @@ int main( int argc, char *argv[] )
         std::make_shared<FactoryDeviceNodePcb>(),
         std::make_shared<Eeprom24LCxxxPca9547Factory>(),
         VeinTcp::TcpNetworkFactory::create(),
-        SettingsContainer::createChannelRangeFactory(serviceName));
+        SettingsContainer::createChannelRangeFactory(deviceName));
     qInfo(ServerName " started on %s", qPrintable(deviceName));
 
     int r = app->exec();
