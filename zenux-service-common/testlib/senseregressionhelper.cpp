@@ -140,7 +140,8 @@ static QJsonObject genJsonCoefficientPermissionsForChannelSettings(const QList<S
     QJsonObject jsonAll;
     for(const auto &channelSetting : channelSettings) {
         QJsonArray jsonRanges;
-        for(const QString &range : getCoefficientPermissionRangeList(pcbIFace, channelSetting->m_nameMx)) {
+        const QStringList rangeList = getCoefficientPermissionRangeList(pcbIFace, qAsConst(channelSetting->m_nameMx));
+        for(const QString &range : rangeList) {
             if(skipRanges.contains(range))
                 continue;
             QJsonObject jsonRange;
@@ -162,17 +163,17 @@ QByteArray SenseRegressionHelper::genJsonCoefficientPermissions(const QList<Sens
 QByteArray SenseRegressionHelper::genJsonCoefficientPermissionsForAllClamps(SenseSystem::cChannelSettings *channelSetting,
                                                                             const QString &channelAlias,
                                                                             Zera::cPCBInterface* pcbIFace,
-                                                                            std::function<void(int clampTypeNo, const QString &channelAlias)> addClamp)
+                                                                            std::function<void(int clampTypeNo, const QString &channelAlias)> addClampFunction)
 {
-    // Baseline without any clamp: with-clamp dumps only contain the ranges
-    // a clamp adds on top of these (internal ranges belong to the no-clamp dump).
-    // Assumes no clamp is plugged (see header).
-    const QStringList baselineRanges = getCoefficientPermissionRangeList(pcbIFace, channelSetting->m_nameMx);
-    const QSet<QString> skipRanges(baselineRanges.begin(), baselineRanges.end());
+    QSet<QString> skipRanges;
+    const QStringList ranges = getCoefficientPermissionRangeList(pcbIFace, channelSetting->m_nameMx);
+    for (const QString &range : ranges)
+        if (!range.startsWith("C"))
+            skipRanges.insert(range);
 
     QJsonObject jsonByClamp;
     for(int clampTypeNo = ClampTypeBasics::undefined+1; clampTypeNo<ClampTypeBasics::anzCL; clampTypeNo++) { // all clamp types
-        addClamp(clampTypeNo, channelAlias);
+        addClampFunction(clampTypeNo, channelAlias);
         jsonByClamp.insert(ClampTypeBasics::getClampTypeName(clampTypeNo),
                            genJsonCoefficientPermissionsForChannelSettings(QList<SenseSystem::cChannelSettings*>{channelSetting}, pcbIFace, skipRanges));
     }

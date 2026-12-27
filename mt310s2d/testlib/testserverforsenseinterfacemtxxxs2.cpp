@@ -133,6 +133,12 @@ void TestServerForSenseInterfaceMtxxxs2::addStdClamp()
     getClampInterface()->importClampXmls(xml, false);
 }
 
+cClamp *TestServerForSenseInterfaceMtxxxs2::setOneClamp(int clampType, const QString &channelAlias)
+{
+    removeAllClamps();
+    return addClamp(clampType, channelAlias);
+}
+
 void TestServerForSenseInterfaceMtxxxs2::removeAllClamps()
 {
     // to execute as much production code as possible we use actualizeClampStatus

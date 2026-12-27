@@ -35,6 +35,7 @@ public:
 
     cClamp *addClamp(int clampType, const QString &channelAlias);
     void addStdClamp();
+    cClamp *setOneClamp(int clampType, const QString &channelAlias);
     void removeAllClamps();
 
     void setSourceOnMode(const QStringList &channelMNamesOn);
