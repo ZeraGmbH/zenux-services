@@ -71,14 +71,3 @@ QStringList MTxxxs2HotplugDeviceDetect::getI2cMuxerValues(const QString &service
         printf("Hotplugged devices on channels %s detected.\n", qPrintable(channelAliasStrings.join(",")));
     return muxerStrings;
 }
-
-bool MTxxxs2HotplugDeviceDetect::isDeviceSupported(const QString &deviceName)
-{
-    const QStringList supportedDevices = QStringList() << "mt310s2" << "mt581s2";
-    if (!supportedDevices.contains(deviceName)) {
-        fprintf(stderr, "Invalid device name '%s' - supported are: %s!\n",
-                qPrintable(deviceName), qPrintable(supportedDevices.join(" / ")));
-        return false;
-    }
-    return true;
-}

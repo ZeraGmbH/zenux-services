@@ -21,7 +21,7 @@ int main( int argc, char *argv[] )
     QString serviceName = "mt310s2d";
     if (parser.isSet(deviceparam)) {
         QString deviceName = parser.value(deviceparam);
-        if (!MTxxxs2HotplugDeviceDetect::isDeviceSupported(deviceName))
+        if (!SettingsContainer::isHotplugDevice(deviceName))
             return -1;
         serviceName = deviceName + "d";
     }

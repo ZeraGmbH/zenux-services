@@ -47,6 +47,7 @@ public:
         QString xsdFileName;
         QString xmlFileName;
     };
+    static bool isHotplugDevice(const QString &deviceName);
     static const TServiceConfig getServiceConfig(const QString &serviceOrDeviceName);
     static AbstractChannelRangeFactoryPtr createChannelRangeFactory(const QString &serviceOrDeviceName);
 private:

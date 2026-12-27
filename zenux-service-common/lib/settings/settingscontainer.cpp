@@ -95,6 +95,17 @@ SamplingSettingsPtr SettingsContainer::getSamplingSettings() const
     return m_samplingSettings;
 }
 
+bool SettingsContainer::isHotplugDevice(const QString &deviceName)
+{
+    const QStringList supportedDevices = QStringList() << "mt310s2" << "mt581s2";
+    if (!supportedDevices.contains(deviceName)) {
+        fprintf(stderr, "Invalid device name '%s' - supported are: %s!\n",
+                qPrintable(deviceName), qPrintable(supportedDevices.join(" / ")));
+        return false;
+    }
+    return true;
+}
+
 AbstractChannelRangeFactoryPtr SettingsContainer::createChannelRangeFactory(const QString &serviceOrDeviceName)
 {
     static const QMap<QString, std::function<AbstractChannelRangeFactoryPtr()>> supportedChannelRangeFactories {
