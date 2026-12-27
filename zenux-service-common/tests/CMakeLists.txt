@@ -58,12 +58,6 @@ SETUP_SERVICE_COMMON_TESTS(
     test_hardware_overload
     )
 
-target_sources(test_hotpluggablecontrollercontainer
-  PRIVATE
-    testhotplugi2cctrlcommoninfo.cpp testhotplugi2cctrlcommoninfo.h
-    testhotplugctrlfactoryi2cctrl.cpp testhotplugctrlfactoryi2cctrl.h
-)
-
 target_sources(test_accumulatorinterface_mock
   PRIVATE
     regression_data_accumulator/regression_data.qrc

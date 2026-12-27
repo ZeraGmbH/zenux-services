@@ -1,6 +1,5 @@
 #include "mtxxxs2settingsbase.h"
 #include "mt310s2dglobal.h"
-#include <zenuxdeviceinfo.h>
 
 SettingsContainerPtr Mtxxxs2SettingsBase::getSettingsContainer(const QString &deviceName)
 {

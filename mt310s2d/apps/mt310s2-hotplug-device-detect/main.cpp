@@ -1,4 +1,7 @@
 #include "mtxxxs2hotplugdevicedetect.h"
+#include "factoryi2cctrl.h"
+#include "mtxxxs2settingsbase.h"
+#include <zenuxdeviceinfo.h>
 #include <QFile>
 
 // A shell script helper for multiple firmware update
@@ -8,7 +11,13 @@
 
 int main( int argc, char *argv[] )
 {
-    QStringList muxerStrings = MTxxxs2HotplugDeviceDetect::getI2cMuxerValues();
+    const QString deviceName = ZenuxDeviceInfo::getDeviceNameFromKernelParam();
+    SettingsContainerPtr settingsContainer = Mtxxxs2SettingsBase::getSettingsContainer(deviceName);
+    std::shared_ptr<cSenseSettings> senseSettings = settingsContainer->getSenseSettings();
+    AbstractFactoryI2cCtrlPtr i2cCtlFactory = std::make_shared<FactoryI2cCtrl>(settingsContainer->getI2cSettings());
+
+    QStringList muxerStrings = MTxxxs2HotplugDeviceDetect::getI2cMuxerValues(i2cCtlFactory, senseSettings);
+
     QFile file("/tmp/hotplug-i2c-mux-info");
     if (file.open(QFile::WriteOnly)) {
         file.write(muxerStrings.join(" ").toLocal8Bit());

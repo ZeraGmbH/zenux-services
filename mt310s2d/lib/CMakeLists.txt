@@ -37,7 +37,6 @@ target_link_libraries(mt310s2d-lib
     ${QTX}::Network
     Zera::zera-i2c-devices
     Zera::zeraprotobuf
-    Zera::zenux-device-info
     system-metrics
     zenuxservicecommon
     )
