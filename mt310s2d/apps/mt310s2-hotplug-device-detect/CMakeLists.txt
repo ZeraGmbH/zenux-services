@@ -1,5 +1,6 @@
 add_executable(mt310s2-hotplug-device-detect
     main.cpp
+    mtxxxs2hotplugdevicedetect.h mtxxxs2hotplugdevicedetect.cpp
     )
 
 target_link_libraries(mt310s2-hotplug-device-detect
