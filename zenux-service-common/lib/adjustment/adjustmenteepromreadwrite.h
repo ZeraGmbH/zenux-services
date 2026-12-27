@@ -3,7 +3,6 @@
 
 #include <abstracteepromi2cdevice.h>
 #include <i2caddressparameter.h>
-#include <i2cmuxerinterface.h>
 #include <QString>
 
 class AdjustmentEepromReadWrite

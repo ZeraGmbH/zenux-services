@@ -1,5 +1,4 @@
 #include "adjustmenteepromreadwrite.h"
-#include <i2cmuxerscopedonoff.h>
 #include <QDataStream>
 #include <QBuffer>
 #include <QDir>
