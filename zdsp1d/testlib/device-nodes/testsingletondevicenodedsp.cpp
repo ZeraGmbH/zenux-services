@@ -10,13 +10,13 @@ AbstractDspDeviceNodePtr TestSingletonDeviceNodeDsp::getInstancePtr(int dspMagic
 
 TestDeviceNodeDspPtr TestSingletonDeviceNodeDsp::getInstancePtrTest(int dspMagicId)
 {
-    if(dspMagicId == DeviceNodeDsp::MAGIC_ID21262) {
-        if(m_instanceMagicId21262 == nullptr)
+    if (dspMagicId == DeviceNodeDsp::MAGIC_ID21262) {
+        if (m_instanceMagicId21262 == nullptr)
             m_instanceMagicId21262 = std::make_shared<TestDeviceNodeDsp>(dspMagicId);
         return m_instanceMagicId21262;
     }
-    else if(dspMagicId == DeviceNodeDsp::MAGIC_ID21362) {
-        if(m_instanceMagicId21362 == nullptr)
+    else if (dspMagicId == DeviceNodeDsp::MAGIC_ID21362) {
+        if (m_instanceMagicId21362 == nullptr)
             m_instanceMagicId21362 = std::make_shared<TestDeviceNodeDsp>(dspMagicId);
         return m_instanceMagicId21362;
     }

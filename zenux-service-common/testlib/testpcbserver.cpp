@@ -48,7 +48,7 @@ void TestPcbServer::doSetupServer()
 {
     connectProtoConnectionSignals();
     m_scpiConnectionList.append(this); // the server itself has some commands
-    for(const auto &scpiConnection : qAsConst(m_scpiConnecttionsAddedFromExtern))
+    for (const auto &scpiConnection : qAsConst(m_scpiConnecttionsAddedFromExtern))
         m_scpiConnectionList.append(scpiConnection);
     initSCPIConnections();
 

@@ -25,7 +25,7 @@ ZeraMControllerIoTemplate::atmelRM I2cCtrlPll::readPLLChannel(quint8 &chn)
     hw_cmd CMD(hwGetPLLChannel, 0, nullptr, 0);
     quint8 answ[2];
     m_ctrlIo.writeCommand(&CMD, answ, 2);
-    if(m_ctrlIo.getLastErrorMask() == 0) {
+    if (m_ctrlIo.getLastErrorMask() == 0) {
         chn = answ[0];
         ret = ZeraMControllerIo::cmddone;
     }

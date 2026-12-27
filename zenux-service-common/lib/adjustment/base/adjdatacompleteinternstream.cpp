@@ -17,7 +17,7 @@ AdjDataPtr AdjDataCompleteInternStream::decodeAdjBytes(QByteArray ba)
 {
     qInfo("Decode adjustment data...");
     std::shared_ptr<AdjDataCompleteIntern> adjData = std::make_shared<AdjDataCompleteIntern>();
-    if(ba.size() > m_maxSize) {
+    if (ba.size() > m_maxSize) {
         qWarning("Adjustment data size exceeds max size: %i (max: %i)", ba.size(), m_maxSize);
         return adjData;
     }
@@ -27,14 +27,14 @@ AdjDataPtr AdjDataCompleteInternStream::decodeAdjBytes(QByteArray ba)
 
     quint32 sizeStored;
     stream >> sizeStored;
-    if(sizeStored != ba.size()) {
+    if (sizeStored != ba.size()) {
         qWarning("Adjustment data size %i does not match size stored %i!", ba.size(), sizeStored);
         return adjData;
     }
     quint16 checkSum;
     stream >> checkSum; // ignore - checked in AdjustmentEepromReadWrite
 
-    if(!decodeHeader(stream, adjData)) {
+    if (!decodeHeader(stream, adjData)) {
         qWarning("Adjustment data contains invalid header!");
         return adjData;
     }
@@ -48,13 +48,13 @@ AdjDataPtr AdjDataCompleteInternStream::decodeAdjBytes(QByteArray ba)
 
 bool AdjDataCompleteInternStream::decodeHeader(QDataStream &stream, AdjDataPtr adjData)
 {
-    if(!decodeServerVersion(stream, adjData))
+    if (!decodeServerVersion(stream, adjData))
         return false;
-    if(!decodeDeviceName(stream, adjData))
+    if (!decodeDeviceName(stream, adjData))
         return false;
-    if(!decodeDeviceVersion(stream, adjData))
+    if (!decodeDeviceVersion(stream, adjData))
         return false;
-    if(!decodeSerialNumber(stream, adjData))
+    if (!decodeSerialNumber(stream, adjData))
         return false;
     // before 4.4.3 COM5003 did not store valid timestamps
     // see test_regression_adj_import_export_eeprom_com5003
@@ -73,7 +73,7 @@ bool AdjDataCompleteInternStream::decodeServerVersion(QDataStream &stream, AdjDa
     }
     stream >> m_tmpWorkBuffer;
     adjData->getAdjHeader().m_serverVersion = m_tmpWorkBuffer;
-    if(adjData->getAdjHeader().m_serverVersion.isEmpty()) {
+    if (adjData->getAdjHeader().m_serverVersion.isEmpty()) {
         qWarning("Adjustment data is missing server version!");
         return false;
     }
@@ -84,7 +84,7 @@ bool AdjDataCompleteInternStream::decodeDeviceName(QDataStream &stream, AdjDataP
 {
     stream >> m_tmpWorkBuffer;
     adjData->getAdjHeader().m_deviceName = m_tmpWorkBuffer;
-    if(adjData->getAdjHeader().m_deviceName.isEmpty()) {
+    if (adjData->getAdjHeader().m_deviceName.isEmpty()) {
         qWarning("Adjustment data is missing device name!");
         return false;
     }
@@ -95,7 +95,7 @@ bool AdjDataCompleteInternStream::decodeDeviceVersion(QDataStream &stream, AdjDa
 {
     stream >> m_tmpWorkBuffer;
     adjData->getAdjHeader().m_deviceVersion = m_tmpWorkBuffer;
-    if(adjData->getAdjHeader().m_deviceVersion.isEmpty()) {
+    if (adjData->getAdjHeader().m_deviceVersion.isEmpty()) {
         qWarning("Adjustment data is missing device version!");
         return false;
     }
@@ -106,7 +106,7 @@ bool AdjDataCompleteInternStream::decodeSerialNumber(QDataStream &stream, AdjDat
 {
     stream >> m_tmpWorkBuffer;
     adjData->getAdjHeader().m_serialNumber = m_tmpWorkBuffer;
-    if(adjData->getAdjHeader().m_serialNumber.isEmpty()) {
+    if (adjData->getAdjHeader().m_serialNumber.isEmpty()) {
         qWarning("Adjustment data is missing device serial number!");
         return false;
     }
@@ -117,12 +117,12 @@ bool AdjDataCompleteInternStream::decodeAdjTimeStamp(QDataStream &stream, AdjDat
 {
     stream >> m_tmpWorkBuffer;
     QString adjTimeStamp = m_tmpWorkBuffer;
-    if(adjTimeStamp.isEmpty()) {
+    if (adjTimeStamp.isEmpty()) {
         qWarning("Adjustment data is missing device adjustment timestamp!");
         return false;
     }
     adjData->getAdjHeader().m_adjustmentDate = QDateTime::fromString(adjTimeStamp, Qt::TextDate);
-    if(!adjData->getAdjHeader().m_adjustmentDate.isValid()) {
+    if (!adjData->getAdjHeader().m_adjustmentDate.isValid()) {
         qWarning("Adjustment data'a adjustment timestamp is invalid!");
         return false;
     }
@@ -135,13 +135,13 @@ void AdjDataCompleteInternStream::decodeRanges(QDataStream &stream, AdjDataPtr a
         QString channelRangeInfo;
         stream >> m_tmpWorkBuffer;
         channelRangeInfo = m_tmpWorkBuffer;
-        if(!channelRangeInfo.isEmpty()) {
+        if (!channelRangeInfo.isEmpty()) {
             QStringList rangeCmdList = channelRangeInfo.split(':'); //[0]:SENSE  [1]:m0  [2]:250V
             QString senseId = rangeCmdList[0];
-            if(senseId == "SENSE") {
+            if (senseId == "SENSE") {
                 QString channelName = rangeCmdList[1];
                 QString rangeName = rangeCmdList[2];
-                if(!adjData->isChannelRangeAvailable(channelName, rangeName)) {
+                if (!adjData->isChannelRangeAvailable(channelName, rangeName)) {
                     AdjDataRange rangeAdjData;
                     rangeAdjData.fromStream(stream);
                     adjData->setChannelRange(channelName, rangeName, rangeAdjData);

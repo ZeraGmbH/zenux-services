@@ -185,7 +185,7 @@ void test_regression_sense_interface_mt581s2::addRemoveClampIAUX_CL800ADC1000VDC
 void test_regression_sense_interface_mt581s2::clampIdsNamesGenJson()
 {
     QJsonObject jsonAll;
-    for(int clampTypeNo=ClampTypeBasics::undefined+1; clampTypeNo<ClampTypeBasics::anzCL; clampTypeNo++) {
+    for (int clampTypeNo=ClampTypeBasics::undefined+1; clampTypeNo<ClampTypeBasics::anzCL; clampTypeNo++) {
         QString clampName = ClampTypeBasics::getClampTypeName(clampTypeNo);
         jsonAll.insert(SenseRegressionHelper::getJsonNumString(clampTypeNo), clampName);
     }
@@ -200,7 +200,7 @@ void test_regression_sense_interface_mt581s2::clampIdsNamesCheck()
     QVERIFY(!json.isEmpty());
     int countClamps = ClampTypeBasics::anzCL-1; // anzCL lies!!!
     QCOMPARE(json.count(), countClamps);
-    for(int clampTypeNo=ClampTypeBasics::undefined+1; clampTypeNo<ClampTypeBasics::anzCL; clampTypeNo++) {
+    for (int clampTypeNo=ClampTypeBasics::undefined+1; clampTypeNo<ClampTypeBasics::anzCL; clampTypeNo++) {
         QString jsonKey = SenseRegressionHelper::getJsonNumString(clampTypeNo);
         QCOMPARE(ClampTypeBasics::getClampTypeName(clampTypeNo), json.value(jsonKey).toString());
     }
@@ -463,11 +463,11 @@ void test_regression_sense_interface_mt581s2::channelAliasHfMode()
 
 QByteArray test_regression_sense_interface_mt581s2::genJsonConstantValuesAllRangesForAllClamps(QString channelName, QString channelNameAdRemoveClamps)
 {
-    if(channelNameAdRemoveClamps.isEmpty())
+    if (channelNameAdRemoveClamps.isEmpty())
         channelNameAdRemoveClamps = channelName;
     SenseSystem::cChannelSettings *channelSetting = m_testServer->getSenseSettings()->findChannelSettingByAlias1(channelName);
     QJsonObject jsonAll;
-    for(int clampTypeNo=ClampTypeBasics::undefined+1; clampTypeNo<ClampTypeBasics::anzCL; clampTypeNo++) { // all clamp types
+    for (int clampTypeNo=ClampTypeBasics::undefined+1; clampTypeNo<ClampTypeBasics::anzCL; clampTypeNo++) { // all clamp types
         m_testServer->addClamp(clampTypeNo, channelNameAdRemoveClamps);
 
         QSignalSpy responseSpy(m_pcbIFace.get(), &AbstractServerInterface::serverAnswer);
@@ -476,7 +476,7 @@ QByteArray test_regression_sense_interface_mt581s2::genJsonConstantValuesAllRang
 
         QJsonArray jsonRanges;
         const QStringList ranges = responseSpy[0][2].toStringList();
-        for(const QString &range : ranges) {
+        for (const QString &range : ranges) {
             QJsonObject jsonRange;
             SenseRegressionHelper::addRangeConstantDataToJson(range, channelSetting, jsonRange);
             jsonRanges.append(jsonRange);

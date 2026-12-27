@@ -208,7 +208,7 @@ void test_regression_dsp_var::createOneVarAndAcquireFFFFFFFFAsSignedOrUnsignedIn
 
     TestDeviceNodeDspPtr deviceNode = TestSingletonDeviceNodeDsp::getInstancePtrTest();
     TestDeviceNodeDsp::CharArray nextResponse;
-    for(int i=0; i<4; i++)
+    for (int i=0; i<4; i++)
         nextResponse.append(0xFF);
     deviceNode->setNextResponseBytes(nextResponse);
     QSignalSpy spyRead(m_dspIFace.get(), &AbstractServerInterface::serverAnswer);

@@ -101,7 +101,7 @@ void test_zdspclientcontainer::checkDspInterruptIds()
 
     bool allIdsPossibleFound = true;
     for (int i=1; i<=maxIds; i++) {
-        if(!ids.contains(i))
+        if (!ids.contains(i))
             allIdsPossibleFound = false;
     }
     QVERIFY(allIdsPossibleFound);

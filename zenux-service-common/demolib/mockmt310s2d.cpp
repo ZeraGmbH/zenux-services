@@ -45,16 +45,16 @@ void MockMt310s2d::fireHotplugInterrupt(const AbstractMockAllServices::ChannelAl
     cSenseSettingsPtr senseSettings = m_server->getSenseSettings();
     quint16 interruptMask = 0;
     ControllerPersitentData::MuxChannelDeviceNameMap hotDevicesToSet;
-    for(auto iter = deviceMap.constBegin(); iter!= deviceMap.constEnd(); iter++) {
+    for (auto iter = deviceMap.constBegin(); iter!= deviceMap.constEnd(); iter++) {
         AbstractMockAllServices::hotplugI2cBus hotplugI2CBus = iter.value();
         QString channelAlias = iter.key();
         const SenseSystem::cChannelSettings* channelSetting = senseSettings->findChannelSettingByAlias1(channelAlias);
-        if(channelSetting) {
-            if(!hotplugI2CBus.controllerName.isEmpty()) {
+        if (channelSetting) {
+            if (!hotplugI2CBus.controllerName.isEmpty()) {
                 interruptMask |= (1 << channelSetting->m_nPluggedBit);
                 hotDevicesToSet[channelSetting->m_nMuxChannelNo] = hotplugI2CBus;
             }
-            if(ClampTypeBasics::isValidClampType(hotplugI2CBus.clamp)) {
+            if (ClampTypeBasics::isValidClampType(hotplugI2CBus.clamp)) {
                 MockClampPlugger mockPlugger(senseSettings, m_server->getI2cSettings());
                 mockPlugger.initClampAdjMem(hotplugI2CBus.clamp, channelAlias);
                 interruptMask |= (1 << channelSetting->m_nPluggedBit);
@@ -126,7 +126,7 @@ void MockMt310s2d::onSimulGuiHotplugDevChanged(int channelIndex, int deviceIndex
         change = m_channelAliasesHotplugI2cBus.contains(channelAlias);
         m_channelAliasesHotplugI2cBus.remove(channelAlias);
     }
-    if(change)
+    if (change)
         fireHotplugInterrupt(m_channelAliasesHotplugI2cBus);
 }
 

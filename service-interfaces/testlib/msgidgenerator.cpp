@@ -8,7 +8,7 @@ quint32 MsgIdGenerator::currId()
 quint32 MsgIdGenerator::nextId()
 {
     m_currMsgId++;
-    if(m_currMsgId == 0)
+    if (m_currMsgId == 0)
         m_currMsgId++;
     return currId();
 }

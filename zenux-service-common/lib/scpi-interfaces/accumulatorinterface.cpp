@@ -15,7 +15,7 @@ AccumulatorInterface::AccumulatorInterface(const std::shared_ptr<cSCPI> &scpiInt
     ScpiServerConnection(scpiInterface),
     m_ctrlFactory(ctrlFactory)
 {
-    if(settings->isAvailable()) {
+    if (settings->isAvailable()) {
         m_pollingTimer = TimerFactoryQt::createPeriodic(ACCU_POLLING_PERIOD_MS);
         connect(m_pollingTimer.get(), &TimerTemplateQt::sigExpired, this, &AccumulatorInterface::getAccuStateOfCharge);
         connect(m_pollingTimer.get(), &TimerTemplateQt::sigExpired, this, &AccumulatorInterface::getAccumulatorStatus);
@@ -47,10 +47,10 @@ void AccumulatorInterface::executeProtoScpi(int cmdCode, const ProtonetCommandPt
 void AccumulatorInterface::getAccumulatorStatus()
 {
     quint8 status = 0;
-    if(m_ctrlFactory->getAccuController()->readAccuStatus(status) == ZeraMControllerIo::atmelRM::cmddone) {
+    if (m_ctrlFactory->getAccuController()->readAccuStatus(status) == ZeraMControllerIo::atmelRM::cmddone) {
         m_accumulatorStatus = QString::number(status);
         QString newStatus = m_accumulatorStatus.getString();
-        if(m_oldaccuStatus != newStatus) {
+        if (m_oldaccuStatus != newStatus) {
             m_oldaccuStatus = newStatus;
             emit sigAccumulatorStatusChange(status);
         }
@@ -62,7 +62,7 @@ void AccumulatorInterface::getAccumulatorStatus()
 void AccumulatorInterface::getAccuStateOfCharge()
 {
     quint8 charge = 0;
-    if(m_ctrlFactory->getAccuController()->readAccuStateOfCharge(charge) == ZeraMControllerIo::atmelRM::cmddone)
+    if (m_ctrlFactory->getAccuController()->readAccuStateOfCharge(charge) == ZeraMControllerIo::atmelRM::cmddone)
         m_accuStateOfCharge = QString::number(charge);
     else
         m_accuStateOfCharge = QString::number(ERROR);

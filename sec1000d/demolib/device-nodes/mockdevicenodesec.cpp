@@ -27,7 +27,7 @@ int MockDeviceNodeSec::write(const char *buf, int len)
 int MockDeviceNodeSec::read(char *buf, int len)
 {
     m_deviceNodeRecorder.read(buf, len);
-    if(!m_nextReadValue.isEmpty()) {
+    if (!m_nextReadValue.isEmpty()) {
         for (int byteNo = 0; byteNo<len; byteNo++)
             buf[byteNo] = m_nextReadValue[byteNo];
         m_nextReadValue.clear();

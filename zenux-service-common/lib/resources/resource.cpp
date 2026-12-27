@@ -23,8 +23,8 @@ void cResource::unregister1Resource(RMConnection *rmConnection, quint32 msgnr, c
 
 void cResource::resourceManagerAck(quint32 msgnr)
 {
-    if(m_msgNrListRegister.removeOne(msgnr) && m_msgNrListRegister.isEmpty())
+    if (m_msgNrListRegister.removeOne(msgnr) && m_msgNrListRegister.isEmpty())
         emit registerRdy();
-    if(m_msgNrListUnregister.removeOne(msgnr) && m_msgNrListUnregister.isEmpty())
+    if (m_msgNrListUnregister.removeOne(msgnr) && m_msgNrListUnregister.isEmpty())
         emit unregisterRdy();
 }

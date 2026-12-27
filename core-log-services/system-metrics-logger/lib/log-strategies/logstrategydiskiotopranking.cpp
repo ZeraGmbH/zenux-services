@@ -12,11 +12,11 @@ void LogStrategyDiskIoTopRanking::addValue(DiskValuesProcesses newValue)
     DiskReadWriteRanking ranking = DiskIoToTopRanking::createRanking(newValue);
 
     QString processesStringRead = genProcessString(ranking.readRanking, ranking.totalBytesRead, m_rankingDepth, m_measPeriodMs);
-    if(!processesStringRead.isEmpty())
+    if (!processesStringRead.isEmpty())
         m_loggingFunction("Read ranking:" + processesStringRead);
 
     QString processesStringWrite = genProcessString(ranking.writeRanking, ranking.totalBytesWritten, m_rankingDepth, m_measPeriodMs);
-    if(!processesStringWrite.isEmpty())
+    if (!processesStringWrite.isEmpty())
         m_loggingFunction("Write ranking:" + processesStringWrite);
 }
 
@@ -27,8 +27,8 @@ QString LogStrategyDiskIoTopRanking::genProcessString(const QVector<DiskIoRankin
 {
     QString processesString;
     float measPeriodS = float(measPeriodMs) / 1000.0;
-    for(int i=0; i<processRankings.count(); i++) {
-        if(i >= rankingDepth)
+    for (int i=0; i<processRankings.count(); i++) {
+        if (i >= rankingDepth)
             break;
         DiskIoRankingEntry rankingEntry = processRankings[i];
         float ioKiBytes = float(rankingEntry.ioBytes) / 1024.0;
@@ -38,7 +38,7 @@ QString LogStrategyDiskIoTopRanking::genProcessString(const QVector<DiskIoRankin
                                     .arg(rankingEntry.processName)
                                     .arg(ioKiBytesPerSecond, 0, 'f', 1)
                                     .arg(percentage, 0, 'f', 1);
-        if(!processesString.isEmpty())
+        if (!processesString.isEmpty())
             processesString += ",";
         processesString += processString;
     }

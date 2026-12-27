@@ -105,7 +105,7 @@ void PCBServer::onTelnetReceived(const QString &input)
                                                                     input);
     // peer = 0 means we are working on the scpi socket ....
     ScpiObjectPtr scpiObject = m_scpiInterface->getSCPIObject(input);
-    if(scpiObject) {
+    if (scpiObject) {
         ScpiDelegate* scpiDelegate = static_cast<ScpiDelegate*>(scpiObject.get());
         if (!scpiDelegate->executeSCPI(protoCmd)) {
             protoCmd->m_sOutput = ZSCPI::scpiAnswer[ZSCPI::nak];
@@ -127,7 +127,7 @@ void PCBServer::sendProtoAnswer(const ProtonetCommandPtr &protoCmd)
 void PCBServer::onNotifySubscriber(const ScpiNotificationSubscriber &subscriber, const QString &newValue)
 {
     QString notificationMsg = QString("Notify:%1").arg(subscriber.m_notifierId);
-    if(subscriber.m_notifyWithValue)
+    if (subscriber.m_notifyWithValue)
         notificationMsg.append(QString(":%1").arg(newValue));
     sendNotificationToClient(notificationMsg, subscriber.m_clientId, subscriber.m_netPeer);
 }
@@ -140,10 +140,10 @@ void PCBServer::onProtobufDisconnect(VeinTcp::TcpPeer *peer)
 void PCBServer::registerNotifier(const ProtonetCommandPtr &protoCmd)
 {
     cSCPICommand cmd = protoCmd->m_sInput;
-    if(cmd.isCommand(1)) { // SEC service receives registerNotifier with 1 param
+    if (cmd.isCommand(1)) { // SEC service receives registerNotifier with 1 param
         QString query = cmd.getParam(0);
         ScpiObjectPtr scpiObject = m_scpiInterface->getSCPIObject(query);
-        if(scpiObject) {
+        if (scpiObject) {
             NotificationStructWithValue notData;
             notData.netPeer = protoCmd->m_pPeer;
             notData.clientID = protoCmd->m_clientId;
@@ -165,10 +165,10 @@ void PCBServer::registerNotifier(const ProtonetCommandPtr &protoCmd)
         else
             protoCmd->m_sOutput = ZSCPI::scpiAnswer[ZSCPI::nak];
     }
-    else if(cmd.isCommand(2) || cmd.isCommand(3)) {// mt310s2/com5003 service receives registerNotifier with 2/3 params
+    else if (cmd.isCommand(2) || cmd.isCommand(3)) {// mt310s2/com5003 service receives registerNotifier with 2/3 params
         QString query = cmd.getParam(0);
         ScpiObjectPtr scpiObject = m_scpiInterface->getSCPIObject(query);
-        if(scpiObject) {
+        if (scpiObject) {
             connect( protoCmd->m_pPeer, &VeinTcp::TcpPeer::sigConnectionClosed, this, &PCBServer::onNotifyPeerConnectionClosed);
             ScpiDelegate* scpiDelegate = static_cast<ScpiDelegate*>(scpiObject.get());
             ProtonetCommandPtr procmd = std::make_shared<ProtonetCommand>(*protoCmd);
@@ -176,7 +176,7 @@ void PCBServer::registerNotifier(const ProtonetCommandPtr &protoCmd)
             procmd->m_sInput = query;
             int notifyId = cmd.getParam(1).toInt();
             bool notifyWithValue = false;
-            if(cmd.isCommand(3))
+            if (cmd.isCommand(3))
                 notifyWithValue = cmd.getParam(2).toInt();
             ScpiNotificationSubscriber subscriber(protoCmd->m_pPeer, protoCmd->m_clientId, notifyId, notifyWithValue);
             scpiDelegate->getScpiNotificationSubscriberHandler().addSubscriber(subscriber);
@@ -191,7 +191,7 @@ void PCBServer::registerNotifier(const ProtonetCommandPtr &protoCmd)
 void PCBServer::unregisterNotifier(const ProtonetCommandPtr &protoCmd)
 {
     cSCPICommand cmd = protoCmd->m_sInput;
-    if(cmd.isCommand(1) && (cmd.getParam(0) == "") ) {
+    if (cmd.isCommand(1) && (cmd.getParam(0) == "") ) {
         doUnregisterNotifier(protoCmd->m_pPeer, protoCmd->m_clientId);
         protoCmd->m_sOutput = ZSCPI::scpiAnswer[ZSCPI::ack];
     }
@@ -202,14 +202,14 @@ void PCBServer::unregisterNotifier(const ProtonetCommandPtr &protoCmd)
 void PCBServer::doUnregisterNotifier(VeinTcp::TcpPeer* peer, const QByteArray &clientID)
 {
     emit removeSubscribers(peer, clientID);
-    if(m_notifierRegisterList.count() > 0) {
+    if (m_notifierRegisterList.count() > 0) {
         // we have to remove all notifiers for this client and or clientId
         // iterate backwards so removals do not confuse our loop
-        for(int i = m_notifierRegisterList.count()-1; i >= 0; i--) {
+        for (int i = m_notifierRegisterList.count()-1; i >= 0; i--) {
             NotificationStructWithValue notData = m_notifierRegisterList.at(i);
-            if(peer == notData.netPeer) {
+            if (peer == notData.netPeer) {
                 // we found the client
-                if(clientID.isEmpty() || notData.clientID.isEmpty() || (notData.clientID == clientID)) {
+                if (clientID.isEmpty() || notData.clientID.isEmpty() || (notData.clientID == clientID)) {
                     m_notifierRegisterList.removeAt(i);
                 }
             }

@@ -13,7 +13,7 @@ cDSPInterfacePrivate::cDSPInterfacePrivate(cDSPInterface *iface, int entityId) :
 
 cDSPInterfacePrivate::~cDSPInterfacePrivate()
 {
-    for(const auto dspMem : qAsConst(m_DspMemoryDataList))
+    for (const auto dspMem : qAsConst(m_DspMemoryDataList))
         delete dspMem;
 }
 
@@ -160,8 +160,8 @@ DspVarGroupClientInterface* cDSPInterfacePrivate::createVariableGroup(const QStr
 DspVarGroupClientInterface *cDSPInterfacePrivate::findVariableGroup(const QString &name) const
 {
     DspVarGroupClientInterface* varGroupFound = nullptr;
-    for(int i=0; i<m_DspMemoryDataList.count(); ++i) {
-        if(m_DspMemoryDataList[i]->getName() == name) {
+    for (int i=0; i<m_DspMemoryDataList.count(); ++i) {
+        if (m_DspMemoryDataList[i]->getName() == name) {
             varGroupFound = m_DspMemoryDataList[i];
             break;
         }

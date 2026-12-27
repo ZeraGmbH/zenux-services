@@ -21,7 +21,7 @@ Mt310s2SystemInterface::Mt310s2SystemInterface(PCBServer *server,
     m_hotPluggableControllerContainer(hotPluggableControllerContainer),
     m_delayedChangeTriggerForMissingAccuVersionTimer(TimerFactoryQt::createSingleShot(10000))
 {
-    if(m_hotPluggableControllerContainer)
+    if (m_hotPluggableControllerContainer)
         connect(m_hotPluggableControllerContainer.get(), &HotPluggableControllerContainer::sigControllersChanged, this, [=]() {
             qInfo("Hot plug controllers changed.");
             triggerVersionInfoChanges();
@@ -57,12 +57,12 @@ void Mt310s2SystemInterface::initSCPIConnection()
 void Mt310s2SystemInterface::onAccuStatusChanged(uint8_t status)
 {
     bool accuPlugged = status & (1<<bp_Battery_Present);
-    if(m_currAccuPlugged != accuPlugged) {
+    if (m_currAccuPlugged != accuPlugged) {
         m_currAccuPlugged = accuPlugged;
         QString pluggedString = m_currAccuPlugged ? "plugged" : "unplugged";
         qInfo("Accu was detected as %s.", qPrintable(pluggedString));
         triggerVersionInfoChanges();
-        if(!m_initialDelayTriggerDone) {
+        if (!m_initialDelayTriggerDone) {
             m_initialDelayTriggerDone = true;
             m_delayedChangeTriggerForMissingAccuVersionTimer->start();
         }
@@ -391,7 +391,7 @@ void Mt310s2SystemInterface::updateAllCtrlVersionsJson()
         if (channelSetting)
             object.insert(channelSetting->m_sAlias1, emobCtrlVersions);
     }
-    if(m_currAccuPlugged) {
+    if (m_currAccuPlugged) {
         I2cCtrlCommonInfoPtrUnique controller = m_ctrlFactory->getCommonInfoController(AbstractFactoryI2cCtrl::CTRL_TYPE_ACCU);
         QString version;
         controller->readCTRLVersion(version);
@@ -425,7 +425,7 @@ void Mt310s2SystemInterface::updateAllPCBsVersion()
         if (channelSetting)
             object.insert(channelSetting->m_sAlias1, emobCtrlVersions);
     }
-    if(m_currAccuPlugged) {
+    if (m_currAccuPlugged) {
         I2cCtrlCommonInfoPtrUnique controller = m_ctrlFactory->getCommonInfoController(AbstractFactoryI2cCtrl::CTRL_TYPE_ACCU);
         QString version;
         controller->readPCBInfo(version);
@@ -439,8 +439,8 @@ void Mt310s2SystemInterface::updateAllPCBsVersion()
 QString Mt310s2SystemInterface::readChannelsConnected()
 {
     QStringList channelAliasList;
-    for(auto channel: m_senseSettings->getChannelSettings()) {
-        if(channel->m_nPluggedBit != -1)
+    for (auto channel: m_senseSettings->getChannelSettings()) {
+        if (channel->m_nPluggedBit != -1)
             channelAliasList.append(channel->m_sAlias1);
     }
     return channelAliasList.join(",");

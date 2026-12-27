@@ -5,7 +5,7 @@
 bool TotalMemoryTracker::canGetValue()
 {
     MemoryValues memoryValues = ProcMeminfoDecoder::getCurrentMemoryValues();
-    if(memoryValues.freeMemory != 0)
+    if (memoryValues.freeMemory != 0)
         return true;
     return false;
 }

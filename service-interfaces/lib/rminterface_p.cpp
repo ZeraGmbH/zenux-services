@@ -118,7 +118,7 @@ quint32 cRMInterfacePrivate::freeResource(const QString &type, const QString &na
 void cRMInterfacePrivate::receiveAnswer(const std::shared_ptr<ProtobufMessage::NetMessage> &message)
 {
     TAnswerDecoded decodedAnswer;
-    if(decodeProtobuffAnswer(message, decodedAnswer)) {
+    if (decodeProtobuffAnswer(message, decodedAnswer)) {
         Q_Q(cRMInterface);
         switch (decodedAnswer.cmdSendEnumVal) {
         case rmident:

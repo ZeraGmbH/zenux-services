@@ -29,7 +29,7 @@ static SettingsContainerPtr getSettingsContainer(const QString &serviceName)
         dirName + config.xsdFileName,
         dirName + config.xmlFileName
     };
-    if(TESTMODE)
+    if (TESTMODE)
         defaultParams = MockServerParamGenerator::createParams(serviceName);
     return std::make_unique<SettingsContainer>(defaultParams);
 }
@@ -47,7 +47,7 @@ static AbstractFactoryI2cCtrlPtr getAndPrepareClampFactory(const QString &servic
 {
     std::unique_ptr<cSenseSettings> senseSettings = getSenseSettings(getSettingsContainer(serviceName)->getServerParams().getXmlFile());
     const QList<SenseSystem::cChannelSettings*>& channelSettings = senseSettings->getChannelSettings();
-    if(TESTMODE) {
+    if (TESTMODE) {
         AbstractFactoryI2cCtrlPtr ctrlFactory = std::make_shared<DemoFactoryI2cCtrl>(getSettingsContainer(serviceName));
         for (const SenseSystem::cChannelSettings* channelSetting : channelSettings) {
             if (channelSetting->m_nPluggedBit >= 0 && channelSetting->m_nMuxChannelNo >= 0)
@@ -77,7 +77,7 @@ static QStringList getI2cMuxerValues(const QString &serviceName)
             }
         }
     }
-    if(channelAliasStrings.isEmpty())
+    if (channelAliasStrings.isEmpty())
         printf("No hotplugged devices detected.\n");
     else
         printf("Hotplugged devices on channels %s detected.\n", qPrintable(channelAliasStrings.join(",")));
@@ -112,7 +112,7 @@ int main( int argc, char *argv[] )
 
     QStringList muxerStrings = getI2cMuxerValues(serviceName);
     QFile file("/tmp/hotplug-i2c-mux-info");
-    if(file.open(QFile::WriteOnly)) {
+    if (file.open(QFile::WriteOnly)) {
         file.write(muxerStrings.join(" ").toLocal8Bit());
         file.close();
     }

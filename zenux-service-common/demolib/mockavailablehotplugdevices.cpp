@@ -23,7 +23,7 @@ AbstractMockAllServices::hotplugI2cBus MockAvailableHotplugDevices::getHotDevice
 
 void MockAvailableHotplugDevices::initMap()
 {
-    if(!m_availableHotDeviceMap.isEmpty())
+    if (!m_availableHotDeviceMap.isEmpty())
         return;
 
     m_availableHotDeviceMap["--"] = AbstractMockAllServices::hotplugI2cBus();

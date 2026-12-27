@@ -5,7 +5,7 @@ namespace Zera {
 
 Proxy* Proxy::getInstance()
 {
-    if(ProxyPrivate::m_singletonInstance == nullptr)
+    if (ProxyPrivate::m_singletonInstance == nullptr)
         ProxyPrivate::m_singletonInstance = new Proxy;
     return ProxyPrivate::m_singletonInstance;
 }

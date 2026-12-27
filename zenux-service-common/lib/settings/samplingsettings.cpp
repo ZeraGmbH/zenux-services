@@ -18,7 +18,7 @@ SamplingSettings::SamplingSettings(Zera::XMLConfig::cReader *xmlread)
 
 SamplingSettings::~SamplingSettings()
 {
-    for(auto channel : qAsConst(m_ChannelSettingsList))
+    for (auto channel : qAsConst(m_ChannelSettingsList))
         delete channel;
 }
 

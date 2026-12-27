@@ -13,10 +13,10 @@ I2cCtlBootloaderStopper::I2cCtlBootloaderStopper(const AbstractFactoryI2cCtrlPtr
 
 void I2cCtlBootloaderStopper::stopBootloader(int msWaitForApplicationStart)
 {
-    if(!m_bootloaderStopped && !m_appStartTimer) {
+    if (!m_bootloaderStopped && !m_appStartTimer) {
         I2cCtrlBootloaderPtr bootloader = m_ctrlFactory->getBootloaderController(m_ctrlType, m_muxChannel);
         ZeraMControllerIoTemplate::atmelRM result = bootloader->bootloaderStartProgram();
-        if(result == ZeraMControllerIoTemplate::cmddone) {
+        if (result == ZeraMControllerIoTemplate::cmddone) {
             qInfo("Stopping bootloader succeeded - wait %fs for app startup...", float(msWaitForApplicationStart/1000));
             m_appStartTimer = TimerFactoryQt::createSingleShot(msWaitForApplicationStart);
             connect(m_appStartTimer.get(), &TimerTemplateQt::sigExpired,

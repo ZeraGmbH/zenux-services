@@ -18,7 +18,7 @@ ScInSettings::ScInSettings(Zera::XMLConfig::cReader *xmlread)
 
 ScInSettings::~ScInSettings()
 {
-    for(auto channel : qAsConst(m_ChannelSettingsList))
+    for (auto channel : qAsConst(m_ChannelSettingsList))
         delete channel;
 }
 

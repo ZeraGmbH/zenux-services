@@ -6,18 +6,18 @@ MemoryValues ProcMeminfoDecoder::getCurrentMemoryValues()
 {
     const QStringList procMeminfoLines = getProcMeminfo().split("\n");
     MemoryValues currentMemoryValues;
-    for(const QString &line : procMeminfoLines) {
-        if(line.startsWith("MemTotal"))
+    for (const QString &line : procMeminfoLines) {
+        if (line.startsWith("MemTotal"))
             currentMemoryValues.totalMemory = decodeSingleMemoryValue(line);
-        if(line.startsWith("MemFree"))
+        if (line.startsWith("MemFree"))
             currentMemoryValues.freeMemory = decodeSingleMemoryValue(line);
-        if(line.startsWith("Buffers"))
+        if (line.startsWith("Buffers"))
             currentMemoryValues.buffers = decodeSingleMemoryValue(line);
-        if(line.startsWith("Cached"))
+        if (line.startsWith("Cached"))
             currentMemoryValues.cached = decodeSingleMemoryValue(line);
-        if(line.startsWith("SReclaimable"))
+        if (line.startsWith("SReclaimable"))
             currentMemoryValues.sReclaimable = decodeSingleMemoryValue(line);
-        if(line.startsWith("Shmem"))
+        if (line.startsWith("Shmem"))
             currentMemoryValues.shmem = decodeSingleMemoryValue(line);
     }
     return currentMemoryValues;
@@ -27,7 +27,7 @@ QString ProcMeminfoDecoder::getProcMeminfo()
 {
     QFile file(SystemInfoFileLocator::getProcFileName("meminfo"));
     QString procMeminfo;
-    if(file.open(QFile::ReadOnly))
+    if (file.open(QFile::ReadOnly))
         procMeminfo = file.readAll();
     else
         qWarning("Cannot read meminfo file");

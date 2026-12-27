@@ -14,10 +14,10 @@ MockEepromDevice::MockEepromDevice(const I2cAddressParameter &i2cAddressParam, i
     m_muxChannelNo(muxChannelNo)
 {
     EepromWithMuxParams fullParams = getFullParams();
-    if(m_flashData.contains(fullParams))
+    if (m_flashData.contains(fullParams))
         return;
     // Internal memory is assumed plugged and can be 'unplugged' by setGlobalError
-    if(m_muxChannelNo == InvalidMux)
+    if (m_muxChannelNo == InvalidMux)
         doReset(byteCapacity);
 }
 
@@ -32,14 +32,14 @@ int MockEepromDevice::WriteData(char *data, ushort count, ushort adr)
 {
     if (m_globalError)
         return 0;
-    if(adr != 0)
+    if (adr != 0)
         qFatal("Address other than 0 is not yet supported!");
-    if(count > getByteSize())
+    if (count > getByteSize())
         qFatal("Cannot write data of length %i / max is %i", count, getByteSize());
 
     doReset(count);
     QByteArray &flashEntry = m_flashData[getFullParams()];
-    for(int i=0; i<count; i++)
+    for (int i=0; i<count; i++)
         flashEntry[i] = data[i];
     m_flashDataWriteCounts[getFullParams()]++;
     return count;
@@ -49,14 +49,14 @@ int MockEepromDevice::ReadData(char *data, ushort count, ushort adr)
 {
     if (m_globalError)
         return 0;
-    if(adr != 0)
+    if (adr != 0)
         qFatal("Address other than 0 is not yet supported!");
-    if(count > getByteSize())
+    if (count > getByteSize())
         qFatal("Cannot read data of length %i / max is %i", count, getByteSize());
 
     const QByteArray flashEntry = m_flashData[getFullParams()];
     ushort reducedCount = std::min(count, ushort(flashEntry.size()));
-    for(int i=0; i<reducedCount; i++)
+    for (int i=0; i<reducedCount; i++)
         data[i] = flashEntry[i];
     m_flashDataReadCounts[getFullParams()]++;
     return count;
@@ -93,7 +93,7 @@ QByteArray MockEepromDevice::getData(const I2cAddressParameter &i2cAddressParam,
 {
     EepromWithMuxParams params{i2cAddressParam, i2cAddressMux, muxChannelNo};
     QByteArray ret;
-    if(m_flashData.contains(params))
+    if (m_flashData.contains(params))
         ret = m_flashData[params];
     return ret;
 }

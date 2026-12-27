@@ -35,7 +35,7 @@ int main(int argc, char *argv[])
     int iterations = cmdLineParser.value(iterationCount).toInt();
     bool typeOk = false;
     const int dspTestType = cmdLineParser.value(testType).toInt(&typeOk);
-    if(!portOk || serverPort <= 0 || serverPort > 65535 ||
+    if (!portOk || serverPort <= 0 || serverPort > 65535 ||
        iterations <= 0 || iterations > MaxIterations ||
        !typeOk || dspTestType < 0 || dspTestType > 1)
         cmdLineParser.showHelp(-1);
@@ -46,7 +46,7 @@ int main(int argc, char *argv[])
     int exitCode = -1;
     QObject::connect(&testRunner, &DspTestRunner::onTestFinished, &app,
                      [&](bool ok, const QString &resultStr) {
-        if(ok) {
+        if (ok) {
             qInfo("%s", qPrintable(resultStr));
             exitCode = 0;
         }

@@ -14,7 +14,7 @@ ZeraMControllerIoTemplate::atmelRM TestI2cCtrlEepromPermission::getEEPROMAccessE
 
 void TestI2cCtrlEepromPermission::accessEnableAfter(int timeoutMs)
 {
-    if(timeoutMs == 0) {
+    if (timeoutMs == 0) {
         m_permission = true;
         return;
     }
@@ -27,7 +27,7 @@ void TestI2cCtrlEepromPermission::accessEnableAfter(int timeoutMs)
 
 void TestI2cCtrlEepromPermission::accessDisableAfter(int timeoutMs)
 {
-    if(timeoutMs == 0) {
+    if (timeoutMs == 0) {
         m_permission = false;
         return;
     }

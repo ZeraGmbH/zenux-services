@@ -6,7 +6,7 @@ int ProcStatDecoder::decodeCpuProcLine(const QString &procCpuLineIn, CpuTimingVa
 {
     QStringList entries = procCpuLineIn.split(" ", Qt::SkipEmptyParts);
     int cpuNum = 0;
-    if(entries[0] != "cpu")
+    if (entries[0] != "cpu")
         cpuNum = entries[0].replace("cpu", "").toULongLong()+1;
     cpuTimingsOut.m_userTime = entries[1].toULongLong();
     cpuTimingsOut.m_niceTime = entries[2].toULongLong();
@@ -23,7 +23,7 @@ QMap<int, CpuTimingValues> ProcStatDecoder::getCpuTimings()
 {
     const QStringList &procCpuLines = getCpuLines();
     QMap<int, CpuTimingValues> allTimings;
-    for(const QString &line : procCpuLines) {
+    for (const QString &line : procCpuLines) {
         CpuTimingValues cpuTimings;
         int cpuNum = decodeCpuProcLine(line, cpuTimings);
         allTimings[cpuNum] = cpuTimings;
@@ -34,7 +34,7 @@ QMap<int, CpuTimingValues> ProcStatDecoder::getCpuTimings()
 CpuTimingValues ProcStatDecoder::getCpuTimingsSingle(int cpuIdx)
 {
     const QStringList &procCpuLines = getCpuLines();
-    for(const QString &line : procCpuLines) {
+    for (const QString &line : procCpuLines) {
         CpuTimingValues cpuTimings;
         int cpuNum = decodeCpuProcLine(line, cpuTimings);
         if (cpuIdx == cpuNum)
@@ -45,8 +45,8 @@ CpuTimingValues ProcStatDecoder::getCpuTimingsSingle(int cpuIdx)
 
 bool ProcStatDecoder::procStatOk(int cpuIdx)
 {
-    if(QFile::exists(SystemInfoFileLocator::getProcFileName("stat")) && !getProcStat().isEmpty()) {
-        if(getCpuTimingsSingle(cpuIdx).isEmpty) {
+    if (QFile::exists(SystemInfoFileLocator::getProcFileName("stat")) && !getProcStat().isEmpty()) {
+        if (getCpuTimingsSingle(cpuIdx).isEmpty) {
             qWarning("ProcStatDecoder: Request non existant cpu core with Index %i", cpuIdx);
             return false;
         }
@@ -61,8 +61,8 @@ QStringList ProcStatDecoder::getCpuLines()
 {
     const QStringList procLines = getProcStat().split("\n", Qt::SkipEmptyParts);
     QStringList cpuLines;
-    for(const QString &line : procLines)
-        if(line.startsWith("cpu"))
+    for (const QString &line : procLines)
+        if (line.startsWith("cpu"))
             cpuLines.append(line);
     return cpuLines;
 }
@@ -72,7 +72,7 @@ QString ProcStatDecoder::getProcStat()
 {
     QFile file(SystemInfoFileLocator::getProcFileName("stat"));
     QString procStat;
-    if(file.open(QFile::ReadOnly))
+    if (file.open(QFile::ReadOnly))
         procStat = file.readAll();
     return procStat;
 }

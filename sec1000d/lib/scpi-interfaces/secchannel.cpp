@@ -349,7 +349,7 @@ void SecChannel::resetInt(const ProtonetCommandPtr &protoCmd)
             QString par = cmd.getParam(0);
             bool ok;
             quint32 interrupt = par.toULong(&ok);
-            if(ok)
+            if (ok)
                 resetInterrupt(interrupt);
             else
                 protoCmd->m_sOutput = ZSCPI::scpiAnswer[ZSCPI::nak];

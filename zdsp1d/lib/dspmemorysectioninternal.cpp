@@ -3,7 +3,7 @@
 DspMemorySectionInternal::DspMemorySectionInternal(long startAddress, int varCount, const DspVarInServer *dspVars) :
     m_startAddress(startAddress)
 {
-    for(int i=0; i<varCount; ++i)
+    for (int i=0; i<varCount; ++i)
         m_dspVarList.append(std::make_shared<DspVarInServer>(dspVars[i]));
 }
 

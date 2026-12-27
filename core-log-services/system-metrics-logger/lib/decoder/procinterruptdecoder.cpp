@@ -6,8 +6,8 @@ InterruptValues ProcInterruptDecoder::getCurrentInterrupts()
 {
     const QStringList procInterruptInfoLines = getInterruptInfo().split("\n");
     InterruptValues currentInterrupts;
-    for(const QString &line : procInterruptInfoLines) {
-        if(line.contains("zFPGA1dsp1")) {
+    for (const QString &line : procInterruptInfoLines) {
+        if (line.contains("zFPGA1dsp1")) {
             currentInterrupts.fpgaInterrupts = decodeSingleInterruptValue(line);
             currentInterrupts.isEmpty = false;
         }
@@ -19,7 +19,7 @@ QString ProcInterruptDecoder::getInterruptInfo()
 {
     QFile file(SystemInfoFileLocator::getProcFileName("interrupts"));
     QString procInterruptInfo;
-    if(file.open(QFile::ReadOnly))
+    if (file.open(QFile::ReadOnly))
         procInterruptInfo = file.readAll();
     else
         qWarning("Cannot read interrupt file");

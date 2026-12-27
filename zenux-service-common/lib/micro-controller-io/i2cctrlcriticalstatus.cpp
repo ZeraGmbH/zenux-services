@@ -29,7 +29,7 @@ ZeraMControllerIoTemplate::atmelRM I2cCtrlCriticalStatus::readIntMask(quint16 &m
     quint8 answ[3];
     hw_cmd CMD(hwGetIntMask, 0, nullptr, 0);
     m_ctrlIo.writeCommand(&CMD, answ, 3);
-    if(m_ctrlIo.getLastErrorMask() == 0) {
+    if (m_ctrlIo.getLastErrorMask() == 0) {
         mask = static_cast<quint16>(answ[0] << 8) + answ[1];
         ret = ZeraMControllerIo::cmddone;
     }
@@ -42,7 +42,7 @@ ZeraMControllerIoTemplate::atmelRM I2cCtrlCriticalStatus::readCriticalStatus(qui
     quint8 answ[3];
     hw_cmd CMD(hwGetCritStat, 0, nullptr, 0);
     m_ctrlIo.writeCommand(&CMD, answ, 3);
-    if(m_ctrlIo.getLastErrorMask() == 0) {
+    if (m_ctrlIo.getLastErrorMask() == 0) {
         stat = (static_cast<quint16>(answ[0]) << 8) + answ[1];
         ret = ZeraMControllerIo::cmddone;
     }

@@ -17,7 +17,7 @@ ZeraMControllerIoTemplate::atmelRM I2cCtrlEepromPermission::getEEPROMAccessEnabl
     hw_cmd CMD(hwGetFlashWriteAccess, 0, nullptr, 0);
     quint8 answ[2];
     m_ctrlIo.writeCommand(&CMD, answ, 2);
-    if(m_ctrlIo.getLastErrorMask() == 0) {
+    if (m_ctrlIo.getLastErrorMask() == 0) {
         enable = (answ[0] != 0);
         ret = ZeraMControllerIo::cmddone;
     }

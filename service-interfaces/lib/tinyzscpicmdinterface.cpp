@@ -38,9 +38,9 @@ quint32 TinyZScpiCmdInterface::scpiCommand(const QString &scpi)
     else
         cmd = scpiWork;
 
-    if(cmd.endsWith(";"))
+    if (cmd.endsWith(";"))
         cmd = cmd.left(cmd.length()-1);
-    if(param.endsWith(";"))
+    if (param.endsWith(";"))
         param = param.left(param.length()-1);
 
     ProtobufMessage::NetMessage envelope;

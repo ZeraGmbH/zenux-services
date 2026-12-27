@@ -8,7 +8,7 @@ SimulSystemStatus *SimulSystemStatus::getInstance(QQmlEngine *engine, QJSEngine 
 {
     Q_UNUSED(engine)
     Q_UNUSED(scriptEngine)
-    if(!m_instance)
+    if (!m_instance)
         m_instance = new SimulSystemStatus;
     return m_instance;
 }
@@ -34,15 +34,15 @@ quint8 SimulSystemStatus::getAccuStatusFromFlags()
     // done, acumulator is not supported.
     makeAccuSupported();
     quint8 accuFlagMask = 0;
-    if(m_accuPresent)
+    if (m_accuPresent)
         accuFlagMask |= (1<<bp_Battery_Present);
-    if(m_accuIsCharging)
+    if (m_accuIsCharging)
         accuFlagMask |= (1<<bp_Battery_is_Charging);
-    if(m_accuLowWarning)
+    if (m_accuLowWarning)
         accuFlagMask |= (1<<bp_Battery_Low_SoC_Warning);
-    if(m_accuLowShutdownAlert)
+    if (m_accuLowShutdownAlert)
         accuFlagMask |= (1<<bp_Battery_Low_SoC_Shutdown_Alert);
-    if(m_accuMainSupplyPresent)
+    if (m_accuMainSupplyPresent)
         accuFlagMask |= (1<<bp_Main_Supply_Present);
     return accuFlagMask;
 }
@@ -50,7 +50,7 @@ quint8 SimulSystemStatus::getAccuStatusFromFlags()
 quint8 SimulSystemStatus::getRange(quint8 channelOffset1)
 {
     quint8 idx = channelOffset1-1;
-    if(resizeChannelRanges(idx))
+    if (resizeChannelRanges(idx))
         emit channelRangesChanged();
     return m_channelRanges[idx];
 }
@@ -58,7 +58,7 @@ quint8 SimulSystemStatus::getRange(quint8 channelOffset1)
 void SimulSystemStatus::setRange(quint8 channelOffset1, quint8 range)
 {
     quint8 idx = channelOffset1-1;
-    if(resizeChannelRanges(idx) || m_channelRanges[idx] != range) {
+    if (resizeChannelRanges(idx) || m_channelRanges[idx] != range) {
         m_channelRanges[idx] = range;
         emit channelRangesChanged();
     }
@@ -104,7 +104,7 @@ const QVector<bool> &SimulSystemStatus::channelHotplugSupported() const
 
 void SimulSystemStatus::setChannelHotplugSupported(const QVector<bool> &channelsWithHotplugSupport)
 {
-    if(m_channelsWithHotplugSupport != channelsWithHotplugSupport) {
+    if (m_channelsWithHotplugSupport != channelsWithHotplugSupport) {
         m_channelsWithHotplugSupport = channelsWithHotplugSupport;
         emit channelHotplugSupportedChanged();
     }

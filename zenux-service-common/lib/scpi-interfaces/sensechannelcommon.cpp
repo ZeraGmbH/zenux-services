@@ -35,7 +35,7 @@ SenseChannelCommon::SenseChannelCommon(const std::shared_ptr<cSCPI> &scpiInterfa
 
 SenseChannelCommon::~SenseChannelCommon()
 {
-    for(auto range : qAsConst(m_RangeList))
+    for (auto range : qAsConst(m_RangeList))
         delete range;
 }
 
@@ -53,22 +53,22 @@ const QList<SenseRangeCommon *> &SenseChannelCommon::getRangeList()
 
 SenseRangeCommon *SenseChannelCommon::getRange(const QString &name)
 {
-    for(auto range : qAsConst(m_RangeList))
-        if(range->getRangeName() == name)
+    for (auto range : qAsConst(m_RangeList))
+        if (range->getRangeName() == name)
             return range;
     return nullptr;
 }
 
 void SenseChannelCommon::addRangeList(const QList<SenseRangeCommon *> &list)
 {
-    for(auto range : list)
+    for (auto range : list)
         m_RangeList.append(range);
     setNotifierSenseChannelRangeCat();
 }
 
 void SenseChannelCommon::removeRangeList(const QList<SenseRangeCommon *> &list)
 {
-    for(auto range : list)
+    for (auto range : list)
         m_RangeList.removeOne(range);
     setNotifierSenseChannelRangeCat();
 }
@@ -76,7 +76,7 @@ void SenseChannelCommon::removeRangeList(const QList<SenseRangeCommon *> &list)
 quint8 SenseChannelCommon::getAdjustmentStatus80Mask()
 {
     quint8 adj = 255;
-    for(auto range : qAsConst(m_RangeList))
+    for (auto range : qAsConst(m_RangeList))
         adj &= range->getAdjustmentStatus80Mask();
     return adj;
 }
@@ -106,7 +106,7 @@ void SenseChannelCommon::initSCPIConnection(const QString &leadingNodes)
     addDelegate(QString("%1%2").arg(adjLeadNodes, m_settings.m_nameMx),"RANGE", SCPI::isQuery | SCPI::isCmdwP, m_scpiInterface, cmdRange, &notifierSenseChannelRange);
     addDelegate(QString("%1%2").arg(adjLeadNodes, m_settings.m_nameMx),"URVALUE", SCPI::isQuery, m_scpiInterface, cmdUrvalue);
     addDelegate(QString("%1%2:RANGE").arg(adjLeadNodes, m_settings.m_nameMx),"CATALOG", SCPI::isQuery, m_scpiInterface, cmdRangeCat, &notifierSenseChannelRangeCat);
-    for(auto range : qAsConst(m_RangeList)) {
+    for (auto range : qAsConst(m_RangeList)) {
         connect(range, &ScpiConnection::cmdExecutionDone, this, &ScpiConnection::cmdExecutionDone);
         range->initSCPIConnection(QString("%1%2").arg(adjLeadNodes, m_settings.m_nameMx));
     }
@@ -121,7 +121,7 @@ void SenseChannelCommon::initSCPIConnection(const QString &leadingNodes)
 void SenseChannelCommon::setMMode(int mode)
 {
     m_nMMode = mode;
-    for(auto range : qAsConst(m_RangeList))
+    for (auto range : qAsConst(m_RangeList))
         range->setMModeToUpdateAvailability(mode);
     notifierSenseChannelRangeCat.forceTrigger(); // better we would ask for changed avail ranges and then trigger !!!
     // but we can do this later
@@ -195,8 +195,8 @@ void SenseChannelCommon::executeProtoScpi(int cmdCode, const ProtonetCommandPtr 
 bool SenseChannelCommon::initJustData()
 {
     bool atLeastOneComputed = false;
-    for(auto range : qAsConst(m_RangeList)) {
-        if(range->initJustData())
+    for (auto range : qAsConst(m_RangeList)) {
+        if (range->initJustData())
             atLeastOneComputed = true;
     }
     return atLeastOneComputed;
@@ -205,8 +205,8 @@ bool SenseChannelCommon::initJustData()
 bool SenseChannelCommon::computeJustData()
 {
     bool atLeastOneComputed = false;
-    for(auto range : qAsConst(m_RangeList)) {
-        if(range->computeJustData())
+    for (auto range : qAsConst(m_RangeList)) {
+        if (range->computeJustData())
             atLeastOneComputed = true;
     }
     return atLeastOneComputed;
@@ -301,7 +301,7 @@ QString SenseChannelCommon::scpiReadUrvalue(const QString &scpi)
 {
     cSCPICommand cmd = scpi;
     if (cmd.isQuery()) {
-        for(auto range : qAsConst(m_RangeList))
+        for (auto range : qAsConst(m_RangeList))
             if (range->getRangeName() == notifierSenseChannelRange.getString())
                 return QString("%1").arg(range->getUpperRangevalue());
     }

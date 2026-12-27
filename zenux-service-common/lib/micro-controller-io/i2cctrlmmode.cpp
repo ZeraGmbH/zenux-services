@@ -37,7 +37,7 @@ ZeraMControllerIoTemplate::atmelRM I2cCtrlMMode::readMeasMode(quint8 &mmode)
     hw_cmd CMD(hwGetMode, 0, nullptr, 0);
     quint8 answ[2];
     m_ctrlIo.writeCommand(&CMD, answ, 2);
-    if(m_ctrlIo.getLastErrorMask() == 0) {
+    if (m_ctrlIo.getLastErrorMask() == 0) {
         mmode = answ[0];
         ret = ZeraMControllerIo::cmddone;
     }

@@ -26,7 +26,7 @@ bool Com5003SenseInterface::setSenseMode(const QString &modeStr)
     if (m_availSenseModesHash.contains(modeStr)) {
         m_currSenseMode = modeStr;
         quint8 mode = m_availSenseModesHash[modeStr];
-        for(auto channel : qAsConst(m_channelList))
+        for (auto channel : qAsConst(m_channelList))
             channel->setMMode(mode);
         changeSense();
         setNotifierSenseMMode();

@@ -35,7 +35,7 @@ quint32 TaskGeneratorInternalCapabilitiesGet::sendToServer()
 
 void TaskGeneratorInternalCapabilitiesGet::onServerAnswer(quint32 msgnr, quint8 reply, QVariant answer)
 {
-    if(m_msgnr == msgnr) {
+    if (m_msgnr == msgnr) {
         if (reply == ack)
             *m_jsonCapabilities = QJsonDocument::fromJson(answer.toString().toUtf8()).object();
         finishTask(true);

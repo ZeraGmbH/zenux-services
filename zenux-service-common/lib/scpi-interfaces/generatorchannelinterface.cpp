@@ -64,7 +64,7 @@ QString GeneratorChannelInterface::scpiChangeRangeByAmplitude(const QString &scp
         bool ok;
         float amplitude = cmd.getParam(0).toFloat(&ok);
         if (ok) {
-            if(controller->setRangeByAmplitude(m_mName, amplitude) == ZeraMControllerIo::cmddone) {
+            if (controller->setRangeByAmplitude(m_mName, amplitude) == ZeraMControllerIo::cmddone) {
                 emit sigMeasRangeProbablyChanged(m_mName);
                 return ZSCPI::scpiAnswer[ZSCPI::ack];
             }
@@ -82,16 +82,16 @@ QString GeneratorChannelInterface::scpiChangeRangeByEnum(const QString &scpi)
         bool ok;
         quint8 range = cmd.getParam(0).toUInt(&ok);
         if (ok) {
-            if(controller->setRangeByEnum(m_mName, range) == ZeraMControllerIo::cmddone) {
+            if (controller->setRangeByEnum(m_mName, range) == ZeraMControllerIo::cmddone) {
                 emit sigMeasRangeProbablyChanged(m_mName);
                 return  ZSCPI::scpiAnswer[ZSCPI::ack];
             }
             return ZSCPI::scpiAnswer[ZSCPI::errexec];
         }
     }
-    else if(cmd.isQuery()) {
+    else if (cmd.isQuery()) {
         quint8 range;
-        if(controller->readRangeByEnum(m_mName, range) == ZeraMControllerIo::cmddone)
+        if (controller->readRangeByEnum(m_mName, range) == ZeraMControllerIo::cmddone)
             return QString::number(range);
     }
     return ZSCPI::scpiAnswer[ZSCPI::nak];
@@ -105,14 +105,14 @@ QString GeneratorChannelInterface::scpiDspAmplitude(const QString &scpi)
         bool ok;
         float amplitude = cmd.getParam(0).toFloat(&ok);
         if (ok) {
-            if(controller->setDspAmplitude(m_mName, amplitude) == ZeraMControllerIo::cmddone)
+            if (controller->setDspAmplitude(m_mName, amplitude) == ZeraMControllerIo::cmddone)
                 return  ZSCPI::scpiAnswer[ZSCPI::ack];
             return ZSCPI::scpiAnswer[ZSCPI::errexec];
         }
     }
-    else if(cmd.isQuery()) {
+    else if (cmd.isQuery()) {
         float amplitude;
-        if(controller->getDspAmplitude(m_mName, amplitude) == ZeraMControllerIo::cmddone)
+        if (controller->getDspAmplitude(m_mName, amplitude) == ZeraMControllerIo::cmddone)
             return QString::number(amplitude);
     }
     return ZSCPI::scpiAnswer[ZSCPI::nak];
@@ -126,14 +126,14 @@ QString GeneratorChannelInterface::scpiDspFrequency(const QString &scpi)
         bool ok;
         float frequency = cmd.getParam(0).toFloat(&ok);
         if (ok) {
-            if(controller->setDspFrequency(m_mName, frequency) == ZeraMControllerIo::cmddone)
+            if (controller->setDspFrequency(m_mName, frequency) == ZeraMControllerIo::cmddone)
                 return  ZSCPI::scpiAnswer[ZSCPI::ack];
             return ZSCPI::scpiAnswer[ZSCPI::errexec];
         }
     }
-    else if(cmd.isQuery()) {
+    else if (cmd.isQuery()) {
         float frequency;
-        if(controller->getDspFrequency(m_mName, frequency) == ZeraMControllerIo::cmddone)
+        if (controller->getDspFrequency(m_mName, frequency) == ZeraMControllerIo::cmddone)
             return QString::number(frequency);
     }
     return ZSCPI::scpiAnswer[ZSCPI::nak];
@@ -147,14 +147,14 @@ QString GeneratorChannelInterface::scpiDspAngle(const QString &scpi)
         bool ok;
         float angleDeg = cmd.getParam(0).toFloat(&ok);
         if (ok) {
-            if(controller->setDspAngle(m_mName, angleDeg) == ZeraMControllerIo::cmddone)
+            if (controller->setDspAngle(m_mName, angleDeg) == ZeraMControllerIo::cmddone)
                 return  ZSCPI::scpiAnswer[ZSCPI::ack];
             return ZSCPI::scpiAnswer[ZSCPI::errexec];
         }
     }
-    else if(cmd.isQuery()) {
+    else if (cmd.isQuery()) {
         float angleDeg;
-        if(controller->getDspAngle(m_mName, angleDeg) == ZeraMControllerIo::cmddone)
+        if (controller->getDspAngle(m_mName, angleDeg) == ZeraMControllerIo::cmddone)
             return QString::number(angleDeg);
     }
     return ZSCPI::scpiAnswer[ZSCPI::nak];

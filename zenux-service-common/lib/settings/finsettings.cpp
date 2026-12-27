@@ -24,7 +24,7 @@ FInSettings::FInSettings(Zera::XMLConfig::cReader *xmlread)
 
 FInSettings::~FInSettings()
 {
-    for(auto channel : qAsConst(m_ChannelSettingsList)) {
+    for (auto channel : qAsConst(m_ChannelSettingsList)) {
         delete channel;
     }
 }

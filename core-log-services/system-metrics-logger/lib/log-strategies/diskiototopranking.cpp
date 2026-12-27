@@ -22,16 +22,16 @@ void DiskIoToTopRanking::sortAndCalcTotals(const DiskValuesProcesses &procDiskVa
 {
     quint64 totalBytesRead = 0;
     quint64 totalBytesWritten = 0;
-    for(auto iter=procDiskValues.cbegin(); iter!=procDiskValues.cend(); ++iter) {
+    for (auto iter=procDiskValues.cbegin(); iter!=procDiskValues.cend(); ++iter) {
         QString processName = ProcPidDetails::getProcesName(iter.key());
-        if(!processName.isEmpty()) {
+        if (!processName.isEmpty()) {
             quint64 bytesRead = iter.value().bytesRead;
-            if(bytesRead) {
+            if (bytesRead) {
                 totalBytesRead += bytesRead;
                 sortedProcessesRead[bytesRead].prepend(processName);
             }
             quint64 bytesWritten = iter.value().bytesWritten;
-            if(bytesWritten) {
+            if (bytesWritten) {
                 totalBytesWritten += bytesWritten;
                 sortedProcessesWritten[bytesWritten].prepend(processName);
             }
@@ -43,16 +43,16 @@ void DiskIoToTopRanking::sortAndCalcTotals(const DiskValuesProcesses &procDiskVa
 
 void DiskIoToTopRanking::fillRankingLists(DiskReadWriteRanking &ranking, QMap<quint64, QStringList> &sortedProcessesRead, QMap<quint64, QStringList> &sortedProcessesWritten)
 {
-    for(auto iter=sortedProcessesRead.cbegin(); iter!=sortedProcessesRead.cend(); ++iter) {
+    for (auto iter=sortedProcessesRead.cbegin(); iter!=sortedProcessesRead.cend(); ++iter) {
         const QStringList processNames = iter.value();
-        for(const QString &processName : processNames) {
+        for (const QString &processName : processNames) {
             DiskIoRankingEntry entry = { processName, iter.key() };
             ranking.readRanking.prepend(entry);
         }
     }
-    for(auto iter=sortedProcessesWritten.cbegin(); iter!=sortedProcessesWritten.cend(); ++iter) {
+    for (auto iter=sortedProcessesWritten.cbegin(); iter!=sortedProcessesWritten.cend(); ++iter) {
         const QStringList processNames = iter.value();
-        for(const QString &processName : processNames) {
+        for (const QString &processName : processNames) {
             DiskIoRankingEntry entry = { processName, iter.key() };
             ranking.writeRanking.prepend(entry);
         }

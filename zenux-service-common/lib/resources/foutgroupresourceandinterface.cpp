@@ -27,7 +27,7 @@ FOutGroupResourceAndInterface::FOutGroupResourceAndInterface(const std::shared_p
 
 FOutGroupResourceAndInterface::~FOutGroupResourceAndInterface()
 {
-    for(auto channel : qAsConst(m_ChannelList))
+    for (auto channel : qAsConst(m_ChannelList))
         delete channel;
 }
 
@@ -35,7 +35,7 @@ void FOutGroupResourceAndInterface::initSCPIConnection()
 {
     addDelegate("SOURCE", "VERSION",SCPI::isQuery, m_scpiInterface, cmdVersion);
     addDelegate("SOURCE:CHANNEL", "CATALOG", SCPI::isQuery, m_scpiInterface, cmdChannelCat);
-    for(auto channel : qAsConst(m_ChannelList)) {
+    for (auto channel : qAsConst(m_ChannelList)) {
         connect(channel, &ScpiConnection::sigNotifySubcriber, this, &ScpiConnection::sigNotifySubcriber);
         connect(channel, &ScpiConnection::cmdExecutionDone, this, &ScpiConnection::cmdExecutionDone);
         connect(this, &ScpiConnection::removingSubscribers, channel, &ScpiConnection::onRemoveSubscribers);
@@ -45,7 +45,7 @@ void FOutGroupResourceAndInterface::initSCPIConnection()
 
 void FOutGroupResourceAndInterface::registerResource(RMConnection *rmConnection, quint16 port)
 {
-    for(auto channel : qAsConst(m_ChannelList))
+    for (auto channel : qAsConst(m_ChannelList))
         register1Resource(rmConnection,
                           NotZeroNumGen::getMsgNr(),
                           QString("SOURCE;%1;1;%2;%3;").arg(channel->getName(), channel->getDescription()).arg(port));
@@ -80,7 +80,7 @@ QString FOutGroupResourceAndInterface::readSourceChannelCatalog(const QString &s
     cSCPICommand cmd = scpi;
     if (cmd.isQuery()) {
         QStringList channelList;
-        for(const auto &channel : qAsConst(m_ChannelList))
+        for (const auto &channel : qAsConst(m_ChannelList))
             channelList.append(channel->getName());
         return channelList.join(";");
     }

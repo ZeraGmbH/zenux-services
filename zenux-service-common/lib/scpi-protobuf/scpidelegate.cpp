@@ -54,6 +54,6 @@ ScpiNotificationSubscriberHandler &ScpiDelegate::getScpiNotificationSubscriberHa
 
 void ScpiDelegate::notifyAllSubscribers(const QString &newValue)
 {
-    for(int i = 0; i < m_notificationsHandler.getTotalSubscribers(); i++)
+    for (int i = 0; i < m_notificationsHandler.getTotalSubscribers(); i++)
         emit sigNotifySubcriber(m_notificationsHandler.getSubscriber(i), newValue);
 }

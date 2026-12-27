@@ -90,8 +90,8 @@ const QList<SecChannel *> &SecMainAndChannelInterface::getECalcChannelList() con
 
 bool SecMainAndChannelInterface::freeChannelsForThisPeer(VeinTcp::TcpPeer *peer)
 {
-    for(const QByteArray &client : qAsConst(m_peerClientsHash[peer]))
-        if(!freeChannelsFromAClient(client))
+    for (const QByteArray &client : qAsConst(m_peerClientsHash[peer]))
+        if (!freeChannelsFromAClient(client))
             return false;
     return true;
 }
@@ -146,7 +146,7 @@ void SecMainAndChannelInterface::scpiSetChannels(const ProtonetCommandPtr &proto
                protoCmd->m_sOutput = s;
                QByteArray id = protoCmd->m_clientId;
                m_ClientECalcHash[id] = s;
-               if(!m_peerClientsHash[protoCmd->m_pPeer].contains(id))
+               if (!m_peerClientsHash[protoCmd->m_pPeer].contains(id))
                    m_peerClientsHash[protoCmd->m_pPeer].append(id);
                for (int i = 0; i < selEChannels.count(); i++)
                    selEChannels.at(i)->set(id);

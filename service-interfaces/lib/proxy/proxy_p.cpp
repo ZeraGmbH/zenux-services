@@ -36,8 +36,8 @@ void ProxyPrivate::startConnectionSmart(ProxyClientPtr client)
     ProxyClientPrivate* castHackClient = static_cast<ProxyClientPrivate*>(client.get());
     ProxyConnection *connection = m_ConnectionHash[castHackClient];
     ProxyNetPeer *peer = connection->m_pNetClient;
-    if(peer->isStarted()) {
-        if(peer->isConnected())
+    if (peer->isStarted()) {
+        if (peer->isConnected())
             castHackClient->transmitConnection();
     }
     else
@@ -46,7 +46,7 @@ void ProxyPrivate::startConnectionSmart(ProxyClientPtr client)
 
 bool ProxyPrivate::releaseConnection(ProxyClientPrivate *client)
 {
-    if(m_ConnectionHash.contains(client)) {
+    if (m_ConnectionHash.contains(client)) {
         ProxyConnection *connection = m_ConnectionHash.take(client);
         QByteArray binUUid = m_ClientHash.key(client);
         m_ClientHash.remove(binUUid);
@@ -86,7 +86,7 @@ quint32 ProxyPrivate::transmitCommand(ProxyClientPrivate* client, ProtobufMessag
 void ProxyPrivate::handleReceiveMessage(const std::shared_ptr<google::protobuf::Message> &message)
 {
     std::shared_ptr<ProtobufMessage::NetMessage> netMessage = std::static_pointer_cast<ProtobufMessage::NetMessage>(message);
-    if(netMessage->has_clientid()) {
+    if (netMessage->has_clientid()) {
         QByteArray key(netMessage->clientid().data(), netMessage->clientid().size());
         auto iter = m_ClientHash.constFind(key);
         if (iter != m_ClientHash.constEnd())
@@ -128,7 +128,7 @@ ProxyNetPeer *ProxyPrivate::getProxyNetPeer(const QString &ipadress, quint16 por
                                             const VeinTcp::AbstractTcpNetworkFactoryPtr &tcpNetworkFactory)
 {
     ProxyNetPeer* netClient = searchConnection(ipadress, port);
-    if(!netClient)  {// look for existing connection
+    if (!netClient)  {// look for existing connection
         netClient = new ProxyNetPeer(tcpNetworkFactory, this);
         connect(netClient, &ProxyNetPeer::sigMessageReceived, this, &ProxyPrivate::onMessageReceived);
         connect(netClient, &ProxyNetPeer::sigSocketError, this, &ProxyPrivate::receiveTcpError);

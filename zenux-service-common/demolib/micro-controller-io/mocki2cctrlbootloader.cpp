@@ -20,7 +20,7 @@ ZeraMControllerIoTemplate::atmelRM MockI2cCtrlBootloader::bootloaderLoadFlash(cI
 
 ZeraMControllerIoTemplate::atmelRM MockI2cCtrlBootloader::genResponse()
 {
-    if(ControllerPersitentData::isHotControllerAvailable(m_muxChannel) && m_replyOnBootloaderCommands)
+    if (ControllerPersitentData::isHotControllerAvailable(m_muxChannel) && m_replyOnBootloaderCommands)
         return ZeraMControllerIo::atmelRM::cmddone;
     return ZeraMControllerIo::atmelRM::cmdexecfault;
 }

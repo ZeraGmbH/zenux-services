@@ -101,7 +101,7 @@ void MT310s2ChannelRangeFactory::tryAddRange(QList<SenseRangeCommon *> &rngList,
                                              quint8 controllerSelectionNum,
                                              quint16 supportedMeasModeMask)
 {
-    if(isInvalidAdjDataOrChannelRangeAvail(adjData, channelName, rangeName)) {
+    if (isInvalidAdjDataOrChannelRangeAvail(adjData, channelName, rangeName)) {
         const SenseRangeCommonConfig config {
             rangeName,
             nominalValue,
@@ -120,7 +120,7 @@ void MT310s2ChannelRangeFactory::tryAddRange(QList<SenseRangeCommon *> &rngList,
 
 bool MT310s2ChannelRangeFactory::isInvalidAdjDataOrChannelRangeAvail(const AdjDataPtr &adjData, const QString &channelName, const QString &rangeName)
 {
-    if(adjData->isEmpty())
+    if (adjData->isEmpty())
         return true;
     return adjData->isChannelRangeAvailable(channelName, rangeName);
 }

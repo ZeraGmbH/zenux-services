@@ -13,14 +13,14 @@ QString SystemInfoFileLocator::getSysTempRootPath()
 
 QList<QString> SystemInfoFileLocator::getSysFreqPaths()
 {
-    if(m_sysFreqPaths.isEmpty()) {
+    if (m_sysFreqPaths.isEmpty()) {
         QDir cpuDir(m_sysCpuPath);
         cpuDir.setNameFilters(QStringList("policy*"));
         QFileInfoList infoList = cpuDir.entryInfoList(QDir::Dirs | QDir::NoDotAndDotDot);
 
-        for(auto &entry : infoList) {
+        for (auto &entry : infoList) {
             QString freqPath = entry.absoluteFilePath() + "/scaling_cur_freq";
-            if(QFile::exists(freqPath))
+            if (QFile::exists(freqPath))
                 m_sysFreqPaths.append(freqPath);
             else
                 qWarning("Frequency file can not be found at %s", qPrintable(freqPath));
@@ -38,7 +38,7 @@ QString SystemInfoFileLocator::getProcBasePath()
 const QString SystemInfoFileLocator::getProcFileName(const QString &fileName)
 {
     QString procDir = SystemInfoFileLocator::getProcBasePath();
-    if(!procDir.endsWith("/"))
+    if (!procDir.endsWith("/"))
         procDir += "/";
     return QString("%1%2").arg(procDir, fileName);
 }
@@ -46,7 +46,7 @@ const QString SystemInfoFileLocator::getProcFileName(const QString &fileName)
 const QString SystemInfoFileLocator::getProcFileName(int pid, const QString &fileName)
 {
     QString procDir = SystemInfoFileLocator::getProcBasePath();
-    if(!procDir.endsWith("/"))
+    if (!procDir.endsWith("/"))
         procDir += "/";
     return QString("%1%2/%3").arg(procDir).arg(pid).arg(fileName);
 }

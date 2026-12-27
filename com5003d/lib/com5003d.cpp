@@ -203,7 +203,7 @@ void cCOM5003dServer::programAtmelFlash()
                     if (bootloader->bootloaderStartProgram() == ZeraMControllerIo::cmddone) {
                         qInfo("Restart atmel after programming done");
                         // once the job is done, we remove the file
-                        if(!atmelFile.remove())
+                        if (!atmelFile.remove())
                             qCritical("Error deleting %s", atmelFlashfilePath);
 
                         emit atmelProgrammed();
@@ -364,7 +364,7 @@ void cCOM5003dServer::onResourceReady()
     Q_ASSERT(m_pendingResources > 0);
     m_pendingResources--;
     disconnect(static_cast<cResource*>(sender()), &cResource::registerRdy, this, &cCOM5003dServer::onResourceReady);
-    if(m_pendingResources == 0) {
+    if (m_pendingResources == 0) {
         EthSettingsPtr ethSettings = m_settings->getEthSettings();
         m_protoBufServer.startServer(ethSettings->getPort(EthSettings::protobufserver));
         if (ethSettings->isSCPIactive())
@@ -377,6 +377,6 @@ void cCOM5003dServer::onNewSchnubbelState(bool permissionGranted)
     EthSettingsPtr ethSettings = m_settings->getEthSettings();
     if (permissionGranted)
         openTelnetScpi();
-    else if(!ethSettings->isSCPIactive())
+    else if (!ethSettings->isSCPIactive())
         closeTelnetScpi();
 }

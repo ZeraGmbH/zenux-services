@@ -100,11 +100,11 @@ AdjDataRange AdjRangeScpi::getAdjGroupData()
 
 AdjDataItemScpi *AdjRangeScpi::getAdjInterface(const QString &name)
 {
-    if(name == "Gain")
+    if (name == "Gain")
         return &m_gainCorrection;
-    if(name == "Phase")
+    if (name == "Phase")
         return &m_phaseCorrection;
-    if(name == "Offset")
+    if (name == "Offset")
         return &m_offsetCorrection;
     return nullptr;
 }
@@ -243,8 +243,8 @@ QString AdjRangeScpi::scpiQueryStatus(const QString &scpiInput)
 QString AdjRangeScpi::scpiCmdComputeJustData(const QString &scpiInput)
 {
     cSCPICommand cmd = scpiInput;
-    if(cmd.isCommand(1) && (cmd.getParam(0) == "")) {
-        if(computeJustData())
+    if (cmd.isCommand(1) && (cmd.getParam(0) == "")) {
+        if (computeJustData())
             return ZSCPI::scpiAnswer[ZSCPI::ack];
         return ZSCPI::scpiAnswer[ZSCPI::erraut];
     }
@@ -255,7 +255,7 @@ QString AdjRangeScpi::scpiCmdInitJustData(const QString &scpiInput)
 {
     cSCPICommand cmd = scpiInput;
     if (cmd.isCommand(1) && (cmd.getParam(0) == "")) {
-        if(initJustData())
+        if (initJustData())
             return ZSCPI::scpiAnswer[ZSCPI::ack];
         return ZSCPI::scpiAnswer[ZSCPI::erraut];
     }

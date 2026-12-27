@@ -17,7 +17,7 @@ const QString &NotificationString::getString() const
 
 void NotificationString::operator =(const QString &str)
 {
-    if(m_sValue != str) {
+    if (m_sValue != str) {
         m_sValue = str;
         emit valueChanged(m_sValue);
     }

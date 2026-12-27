@@ -54,7 +54,7 @@ void test_accumulatorinterface::readAccuStatus()
     ScpiObjectPtr scpiObject = m_scpiInterface->getSCPIObject(systemAccumulatorStatus);
     ScpiDelegate* scpiDelegate = static_cast<ScpiDelegate*>(scpiObject.get());
     scpiDelegate->executeSCPI(protoCmd);
-    if(m_accuSettings->isAvailable())
+    if (m_accuSettings->isAvailable())
         QCOMPARE(protoCmd->m_sOutput, "0");
     else
         QCOMPARE(protoCmd->m_sOutput, "");
@@ -67,7 +67,7 @@ void test_accumulatorinterface::readAccuStateOfCharge()
     ScpiObjectPtr scpiObject = m_scpiInterface->getSCPIObject(systemAccumulatorSoc);
     ScpiDelegate* scpiDelegate = static_cast<ScpiDelegate*>(scpiObject.get());
     scpiDelegate->executeSCPI(protoCmd);
-    if(m_accuSettings->isAvailable())
+    if (m_accuSettings->isAvailable())
         QCOMPARE(protoCmd->m_sOutput, "37");
     else
         QCOMPARE(protoCmd->m_sOutput, "");

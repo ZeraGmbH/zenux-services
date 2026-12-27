@@ -27,7 +27,7 @@ int main(int argc, char *argv[])
     bool portOk = false;
     const int serverPort = cmdLineParser.value(serverPortOption).toInt(&portOk);
     int iterations = cmdLineParser.value(iterationCount).toInt();
-    if(!portOk || serverPort <= 0 || serverPort > 65535 ||
+    if (!portOk || serverPort <= 0 || serverPort > 65535 ||
        iterations <= 0 || iterations > SecTestInterface::MaxIterations)
         cmdLineParser.showHelp(-1);
 
@@ -37,7 +37,7 @@ int main(int argc, char *argv[])
     int exitCode = -1;
     QObject::connect(&testRunner, &SecTestRunner::onTestFinished, &app,
                      [&](bool ok, const QString &resultStr) {
-        if(ok) {
+        if (ok) {
             qInfo("%s", qPrintable(resultStr));
             exitCode = 0;
         }

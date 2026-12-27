@@ -23,9 +23,9 @@ void ProxyClientForTest::setAnswers(const ServerTestAnswers &answers)
 quint32 ProxyClientForTest::transmitCommand(ProtobufMessage::NetMessage *message)
 {
     storeMessage(message);
-    if(!m_answers.isEmpty()) {
+    if (!m_answers.isEmpty()) {
         ServerTestAnswer answer = m_answers.take();
-        if(answer.answerType !=ServerTestAnswer::TCP_ERROR) {
+        if (answer.answerType !=ServerTestAnswer::TCP_ERROR) {
             quint32 msgId = pushAnswer(message, answer);
             emit sigQueueAnswer();
             return msgId;
@@ -67,10 +67,10 @@ quint32 ProxyClientForTest::pushAnswer(ProtobufMessage::NetMessage *message, Ser
 
 void ProxyClientForTest::storeMessage(ProtobufMessage::NetMessage *message)
 {
-    if(message->has_reply() &&
+    if (message->has_reply() &&
            message->reply().rtype() == ProtobufMessage::NetMessage::NetReply::IDENT)
         m_receivedIdents.append(QString::fromStdString(message->reply().body()));
-    if(message->has_scpi())
+    if (message->has_scpi())
         storeScpi(message);
 }
 
@@ -79,7 +79,7 @@ void ProxyClientForTest::storeScpi(ProtobufMessage::NetMessage *message)
     ProtobufMessage::NetMessage::ScpiCommand scpiCmd = message->scpi();
     QString strCmd = QString::fromStdString(scpiCmd.command());
     QString param = QString::fromStdString(scpiCmd.parameter());
-    if(!param.isEmpty())
+    if (!param.isEmpty())
         strCmd += " " + param;
     m_receivedCommands.append(strCmd);
 }

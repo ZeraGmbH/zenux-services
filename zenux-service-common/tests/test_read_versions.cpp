@@ -241,9 +241,9 @@ void test_read_versions::catchInterfaceAnswer(quint32 msgnr, quint8 reply, const
     Q_UNUSED(reply)
     if (msgnr == 0) { // 0 was reserved for async. messages
         int notifierID = answer.toString().split(':').last().toInt();
-        if(notifierID == ctrlVersionNotifierId)
+        if (notifierID == ctrlVersionNotifierId)
             m_notificationsReceivedCtrl.append(notifierID);
-        else if(notifierID == pcbVersionNotifierId)
+        else if (notifierID == pcbVersionNotifierId)
             m_notificationsReceivedPcb.append(notifierID);
     }
 }

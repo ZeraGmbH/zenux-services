@@ -33,12 +33,12 @@ void DspVarGroupClientInterface::setVarData(const QString &datalist)
     for (const QString &dspVarEntry : dataEntryList) {
         QString varName = dspVarEntry.section(":",0,0);
         DspVarClientInterface* dspVar = findVar(varName);
-        if(dspVar) {
+        if (dspVar) {
             QString varValues = dspVarEntry.section(":",1,1);
             float *val = dspVar->data();
             int datatype = dspVar->datatype();
             QStringList valueList = varValues.split(",");
-            for(QStringList::Iterator it2 = valueList.begin(); it2 != valueList.end(); ++it2,val++ ) {
+            for (QStringList::Iterator it2 = valueList.begin(); it2 != valueList.end(); ++it2,val++ ) {
                 QString strValue = *it2;
                 strValue.remove(';');
                 if (datatype == dspDataTypeInt) {
@@ -68,7 +68,7 @@ QString DspVarGroupClientInterface::getName()
 quint32 DspVarGroupClientInterface::getUserMemSize()
 {
     quint32 size = 0;
-    for(int i = 0; i < DspVarList.size(); ++i)
+    for (int i = 0; i < DspVarList.size(); ++i)
         if (DspVarList.at(i)->m_dspSegmentType == moduleLocalSegment)
             size += DspVarList.at(i)->size();
     return size;
@@ -77,7 +77,7 @@ quint32 DspVarGroupClientInterface::getUserMemSize()
 quint32 DspVarGroupClientInterface::getUserMemSizeAligned()
 {
     quint32 size = 0;
-    for(int i = 0; i < DspVarList.size(); ++i)
+    for (int i = 0; i < DspVarList.size(); ++i)
         if (DspVarList.at(i)->m_dspSegmentType == moduleAlignedMemorySegment)
             size += DspVarList.at(i)->size();
     return size;
@@ -87,7 +87,7 @@ QString DspVarGroupClientInterface::VarListLong()
 {
     QString sReturn;
     QTextStream ts(&sReturn, QIODevice::WriteOnly);
-    for(int i=0; i<DspVarList.size(); ++i) {
+    for (int i=0; i<DspVarList.size(); ++i) {
         const DspVarClientInterface *pDspVar = DspVarList.at(i);
         ts << QString("%1,%2,%3,%4,%5;").arg(m_groupName, pDspVar->Name()).arg(pDspVar->size()).arg(pDspVar->datatype()).arg(pDspVar->m_dspSegmentType);
     }
@@ -99,7 +99,7 @@ QString DspVarGroupClientInterface::VarListShort(int limitValueCount)
     QString sReturn;
     QTextStream ts(&sReturn, QIODevice::WriteOnly);
     int sizeRequestedSum = 0;
-    for(int i=0; i<DspVarList.size(); ++i) {
+    for (int i=0; i<DspVarList.size(); ++i) {
         const DspVarClientInterface *pDspVar = DspVarList.at(i);
         int varSize = pDspVar->size();
         if (limitValueCount > 0) {
@@ -119,7 +119,7 @@ QString DspVarGroupClientInterface::writeCommand()
 {
     QString sReturn;
     QTextStream ts(&sReturn, QIODevice::WriteOnly );
-    for(int i=0; i<DspVarList.count(); i++) {
+    for (int i=0; i<DspVarList.count(); i++) {
         DspVarClientInterface* pVar = DspVarList.at(i);
         ts << pVar->Name();
 
@@ -165,7 +165,7 @@ const QList<DspVarClientInterface *> DspVarGroupClientInterface::getVars() const
 
 DspVarClientInterface *DspVarGroupClientInterface::findVar(const QString &varName)
 {
-    for(int i=0; i<DspVarList.size(); ++i) {
+    for (int i=0; i<DspVarList.size(); ++i) {
         DspVarClientInterface* pDspVar = DspVarList.at(i);
         if (pDspVar->Name().toUpper() == varName)
             return pDspVar;
@@ -176,9 +176,9 @@ DspVarClientInterface *DspVarGroupClientInterface::findVar(const QString &varNam
 void DspVarGroupClientInterface::setData(const QVector<float> &data)
 {
     int valueCount = 0;
-    for(DspVarClientInterface* dspVar : qAsConst(DspVarList)) {
+    for (DspVarClientInterface* dspVar : qAsConst(DspVarList)) {
         QVector<float> varData;
-        for(int singleVal=0; singleVal<dspVar->size(); singleVal++) {
+        for (int singleVal=0; singleVal<dspVar->size(); singleVal++) {
             varData.append(data[valueCount]);
             valueCount++;
             if (valueCount >= data.size())

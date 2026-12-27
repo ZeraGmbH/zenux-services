@@ -534,7 +534,7 @@ QByteArray test_hotplug_scpi_cmd::createTestEmobExchangeData()
 {
     QByteArray emobExchangeData;
     emobExchangeData.resize(256);
-    for(int i=0; i<emobExchangeData.size(); ++i)
+    for (int i=0; i<emobExchangeData.size(); ++i)
         emobExchangeData[i] = i;
     return emobExchangeData;
 }

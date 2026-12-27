@@ -27,7 +27,7 @@ ZeraMControllerIoTemplate::atmelRM I2cCtrlGenerator::readSourceModeOn(QStringLis
     quint8 answ[2];
     m_ctrlIo.writeCommand(&CMD, answ, 2);
     ZeraMControllerIo::atmelRM ret = ZeraMControllerIo::cmdexecfault;
-    if(m_ctrlIo.getLastErrorMask() == 0) {
+    if (m_ctrlIo.getLastErrorMask() == 0) {
         quint8 mask = answ[0];
         channelMNamesModeOnRead = getChannelMNamesFromMask(m_senseSettings, mask);
         ret = ZeraMControllerIo::cmddone;
@@ -50,7 +50,7 @@ ZeraMControllerIoTemplate::atmelRM I2cCtrlGenerator::readSourceOn(QStringList &c
     quint8 answ[2];
     m_ctrlIo.writeCommand(&CMD, answ, 2);
     ZeraMControllerIo::atmelRM ret = ZeraMControllerIo::cmdexecfault;
-    if(m_ctrlIo.getLastErrorMask() == 0) {
+    if (m_ctrlIo.getLastErrorMask() == 0) {
         quint8 mask = answ[0];
         channelMNamesOnRead = getChannelMNamesFromMask(m_senseSettings, mask);
         ret = ZeraMControllerIo::cmddone;
@@ -93,7 +93,7 @@ ZeraMControllerIoTemplate::atmelRM I2cCtrlGenerator::readRangeByEnum(const QStri
     quint8 answ[2];
     m_ctrlIo.writeCommand(&CMD, answ, 2);
     ZeraMControllerIo::atmelRM ret = m_ctrlIo.getLastErrorMask() == 0 ? ZeraMControllerIo::cmddone : ZeraMControllerIo::cmdexecfault;
-    if(ret == ZeraMControllerIo::cmddone)
+    if (ret == ZeraMControllerIo::cmddone)
         range = answ[0];
     return ret;
 }
@@ -103,7 +103,7 @@ ZeraMControllerIoTemplate::atmelRM I2cCtrlGenerator::getDspAmplitude(const QStri
     QByteArray binCmd = I2cDspGenerator::getCmdGetAmplitude();
     QByteArray binAmplitude;
     ZeraMControllerIo::atmelRM ret = tunnelToDsp(channelMName, binCmd, binAmplitude);
-    if(ret == ZeraMControllerIo::cmddone)
+    if (ret == ZeraMControllerIo::cmddone)
         amplitude = I2cUtilities::unconvertFloat(binAmplitude);
     return ret;
 }
@@ -120,7 +120,7 @@ ZeraMControllerIoTemplate::atmelRM I2cCtrlGenerator::getDspFrequency(const QStri
     QByteArray binCmd = I2cDspGenerator::getCmdGetFrequency();
     QByteArray binFrequency;
     ZeraMControllerIo::atmelRM ret = tunnelToDsp(channelMName, binCmd, binFrequency);
-    if(ret == ZeraMControllerIo::cmddone)
+    if (ret == ZeraMControllerIo::cmddone)
         frequency = I2cUtilities::unconvertFloat(binFrequency);
     return ret;
 }
@@ -137,7 +137,7 @@ ZeraMControllerIoTemplate::atmelRM I2cCtrlGenerator::getDspAngle(const QString &
     QByteArray binCmd = I2cDspGenerator::getCmdGetAngle();
     QByteArray binAngle;
     ZeraMControllerIo::atmelRM ret = tunnelToDsp(channelMName, binCmd, binAngle);
-    if(ret == ZeraMControllerIo::cmddone)
+    if (ret == ZeraMControllerIo::cmddone)
         angleDeg = I2cUtilities::unconvertFloat(binAngle);
     return ret;
 }

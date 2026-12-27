@@ -120,7 +120,7 @@ bool TestDspCompilerSupport::syntaxCheck(const QString &dspCmdLine)
     int openPos = dspCmdLine.indexOf('(');
     int closePos = dspCmdLine.indexOf(')');
     bool ok = openPos > 0 && closePos>openPos;
-    if(!ok)
+    if (!ok)
         qCritical("Invalid command syntax: '%s'", qPrintable(dspCmdLine));
     return ok;
 }

@@ -40,22 +40,22 @@ int EepromI2c24LCxxx::WriteData(char* data, ushort count, ushort memAddress)
         int r;
         for (int i = 0; i < 100; i++) {
             r = I2CTransfer(m_i2cAddressParam.devNodeFileName, m_i2cAddressParam.i2cAddr, &EEPromData, true);
-            if(r == I2C_IO_OK)
+            if (r == I2C_IO_OK)
                 break;
             // NACKs are fine and signalling that chip is still busy with previous page
             // see ACKNOWLEDGE POLLING in
             // https://ww1.microchip.com/downloads/en/devicedoc/21203r.pdf
-            else if(r == I2C_IO_ERR_TRANSACTION)
+            else if (r == I2C_IO_ERR_TRANSACTION)
                 usleep(100);
             else
                 break;
         }
-        if(r)
+        if (r)
             break; // // device node ok , but eeprom is busy or i2c nak because write protection
         memAddress += l; // set adress where to go on
         toWrite -= l; // actualize byte to write
     }
-    if(toWrite == 0)
+    if (toWrite == 0)
         qInfo("EEPROM write complete.");
     else
         qWarning("EEPROM write incomplete: %i bytes were not written!", toWrite);
@@ -67,10 +67,10 @@ int EepromI2c24LCxxx::Reset()
     qInfo("Start EEPROM reset on i2c %s / 0x%02X...",
           qPrintable(m_i2cAddressParam.devNodeFileName), m_i2cAddressParam.i2cAddr);
     char freshBuff[getByteSize()];
-    for(int i=0; i<getByteSize(); ++i)
+    for (int i=0; i<getByteSize(); ++i)
         freshBuff[i] = 0xFF;
     int bytesReset = WriteData(freshBuff, getByteSize(), 0);
-    if(bytesReset == getByteSize())
+    if (bytesReset == getByteSize())
         qInfo("EEPROM reset completed.");
     else
         qInfo("EEPROM reset failed: %i bytes were not written!", getByteSize()-bytesReset);
@@ -108,7 +108,7 @@ int EepromI2c24LCxxx::ReadData(char* data, ushort count, ushort memAddress)
         else
             break;
     }
-    if(toRead == 0)
+    if (toRead == 0)
         qInfo("EEPROM read complete.");
     else
         qWarning("EEPROM read incomplete: %i bytes were not written!", toRead);

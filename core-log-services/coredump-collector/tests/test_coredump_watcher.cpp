@@ -125,9 +125,9 @@ void test_coredump_watcher::test_coredump_before_watcher_active()
 bool test_coredump_watcher::writeTestCoreDump(int userId, QString programName)
 {
     QFile file(QString(testCoreDumpSourceDir) + "/core." + programName + "." + QString::number(userId) + ".ignore.ignore.ignore.xz");
-    if(!file.open(QFile::WriteOnly))
+    if (!file.open(QFile::WriteOnly))
         return false;
-    if(!file.write("123"))
+    if (!file.write("123"))
         return false;
     file.close();
     return true;

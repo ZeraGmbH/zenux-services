@@ -91,11 +91,11 @@ ZeraMControllerIoTemplate::atmelRM I2cCtrlEMOB::writeExchangeData(QByteArray &da
     I2cMuxerScopedOnOff i2cMuxerEnabled(m_i2cMuxer);
     data.prepend(senderId);;
     quint16 len = data.size();
-    if(len < 1)
+    if (len < 1)
         return ZeraMControllerIo::cmdfault;
     hw_cmd CMD(hwWriteDataForExchange, 0, reinterpret_cast<quint8*>(data.data()), len);
     m_ctrlIo.writeCommand(&CMD);
-    if(m_ctrlIo.getLastErrorMask() != 0)
+    if (m_ctrlIo.getLastErrorMask() != 0)
         return ZeraMControllerIo::cmdexecfault;
     return ZeraMControllerIo::cmddone;
 }
@@ -113,7 +113,7 @@ ZeraMControllerIoTemplate::atmelRM I2cCtrlEMOB::switchDischargeOnOff(bool on)
     quint8 param = on ? (1 << bp_Quellensystem_set_Entladewiderstand) : 0;
     hw_cmd CMD(hwSendSwitchDischargeOnOff, 0, &param, 1);
     m_ctrlIo.writeCommand(&CMD);
-    if(m_ctrlIo.getLastErrorMask() != 0)
+    if (m_ctrlIo.getLastErrorMask() != 0)
         return ZeraMControllerIo::cmdexecfault;
     return ZeraMControllerIo::cmddone;
 }

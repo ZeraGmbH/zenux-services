@@ -10,7 +10,7 @@ bool FpgaInterrupts::canGetValue()
 float FpgaInterrupts::getValue()
 {
     InterruptValues interruptValues = ProcInterruptDecoder::getCurrentInterrupts();
-    if(!interruptValues.isEmpty) {
+    if (!interruptValues.isEmpty) {
         quint32 interruptsSinceLast = interruptValues.fpgaInterrupts - m_previousInterrupts.fpgaInterrupts;
         m_previousInterrupts.fpgaInterrupts = interruptValues.fpgaInterrupts;
         return interruptsSinceLast;

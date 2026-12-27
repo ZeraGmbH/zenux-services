@@ -4,7 +4,7 @@
 
 ClampTypeBasics::ClampTypes ClampTypeBasics::readClampType(AdjustmentEepromReadWrite &eepromReadWrite)
 {
-    if(eepromReadWrite.readData()) {
+    if (eepromReadWrite.readData()) {
         QByteArray ba = eepromReadWrite.getData();
         quint8 type;
         QDataStream stream(&ba, QIODevice::ReadWrite);

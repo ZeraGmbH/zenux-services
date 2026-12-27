@@ -21,12 +21,12 @@ bool AdjustmentXmlImportExportTemplate::importAdjXMLFile(const QString &file)
 {
     QString filename = file + ".xml";
     QFile adjfile(filename);
-    if(!adjfile.open(QIODevice::ReadOnly)) {
+    if (!adjfile.open(QIODevice::ReadOnly)) {
         qCritical("ImportAdjXMLFile: could not open xml file: %s", qPrintable(filename));
         return false;
     }
     QDomDocument justqdom("TheDocument");
-    if(!justqdom.setContent(&adjfile)) {
+    if (!justqdom.setContent(&adjfile)) {
         qCritical("importAdjXMLFile: format error in xml file: %s", qPrintable(filename));
         return false;
     }

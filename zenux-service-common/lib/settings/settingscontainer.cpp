@@ -61,7 +61,7 @@ SettingsContainer::SettingsContainer(ServerParams params) :
     connect(&m_xmlConfigReader, &Zera::XMLConfig::cReader::valueChanged,
             m_samplingSettings.get(), &SamplingSettings::configXMLInfo);
 
-    if(!m_xmlConfigReader.loadXMLFile(m_params.getXmlFile()))
+    if (!m_xmlConfigReader.loadXMLFile(m_params.getXmlFile()))
         qFatal("Abort: Could not open xml file '%s", qPrintable(m_params.getXmlFile()));
 }
 
@@ -102,9 +102,9 @@ AbstractChannelRangeFactoryPtr SettingsContainer::createChannelRangeFactory(cons
         { "mt310s2d", []() { return std::make_shared<MT310s2ChannelRangeFactory>(); }},
         { "mt581s2d", []() { return std::make_shared<MT581s2ChannelRangeFactory>(); }}
     };
-    if(supportedChannelRangeFactories.contains(serviceOrDeviceName))
+    if (supportedChannelRangeFactories.contains(serviceOrDeviceName))
         return supportedChannelRangeFactories[serviceOrDeviceName]();
-    if(supportedChannelRangeFactories.contains(serviceOrDeviceName + "d"))
+    if (supportedChannelRangeFactories.contains(serviceOrDeviceName + "d"))
         return supportedChannelRangeFactories[serviceOrDeviceName + "d"]();
     qFatal("Unsupported service: %s", qPrintable(serviceOrDeviceName));
     return nullptr;
@@ -120,9 +120,9 @@ const SettingsContainer::TServiceConfig SettingsContainer::getServiceConfig(cons
         { "sec1000d", {"sec1000d.xsd", "sec1000d.xml"}},
         { "zdsp1d",   {"zdsp1d.xsd",   "zdsp1d.xml"  }},
     };
-    if(supportedServiceConfigs.contains(serviceOrDeviceName))
+    if (supportedServiceConfigs.contains(serviceOrDeviceName))
         return supportedServiceConfigs[serviceOrDeviceName];
-    if(supportedServiceConfigs.contains(serviceOrDeviceName + "d"))
+    if (supportedServiceConfigs.contains(serviceOrDeviceName + "d"))
         return supportedServiceConfigs[serviceOrDeviceName + "d"];
     qFatal("Unsupported service: %s", qPrintable(serviceOrDeviceName));
     return supportedServiceConfigs[serviceOrDeviceName];

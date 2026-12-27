@@ -12,7 +12,7 @@ ScpiConnection::~ScpiConnection()
 
 void ScpiConnection::removeSCPIConnections()
 {
-    if(m_scpiInterface) {
+    if (m_scpiInterface) {
         for (int i = 0; i < m_DelegateList.count(); i++) {
             ScpiDelegatePtr ptr = m_DelegateList.at(i);
             m_scpiInterface->delSCPICmds(ptr->getCommand());
@@ -24,7 +24,7 @@ void ScpiConnection::removeSCPIConnections()
 QString ScpiConnection::appendTrailingColonOnNonEmptyParentNodes(const QString &leadingNodes)
 {
     QString adjLeadNodes = leadingNodes;
-    if(!adjLeadNodes.isEmpty() && !adjLeadNodes.endsWith(":"))
+    if (!adjLeadNodes.isEmpty() && !adjLeadNodes.endsWith(":"))
         adjLeadNodes.append(":");
     return adjLeadNodes;
 }

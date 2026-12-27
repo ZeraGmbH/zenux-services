@@ -105,7 +105,7 @@ ZDspServer::~ZDspServer()
 
 void ZDspServer::doConfiguration()
 {
-    if(pipe(pipeFileDescriptorZdsp1) == -1)
+    if (pipe(pipeFileDescriptorZdsp1) == -1)
         qCritical("Abort, could not open pipe");
     else {
         fcntl( pipeFileDescriptorZdsp1[1], F_SETFL, O_NONBLOCK);
@@ -115,7 +115,7 @@ void ZDspServer::doConfiguration()
         ServerParams params = m_settings->getServerParams();
         connect(&m_xmlConfigReader, &Zera::XMLConfig::cReader::valueChanged,
                 &m_dspSettings, &cDSPSettings::configXMLInfo);
-        if(!m_xmlConfigReader.loadXMLFile(params.getXmlFile()))
+        if (!m_xmlConfigReader.loadXMLFile(params.getXmlFile()))
             qCritical("Abort: Could not open xml file '%s", qPrintable(params.getXmlFile()));
     }
 }
@@ -180,7 +180,7 @@ void ZDspServer::warnOnDspNotRunning()
 {
     QString dspStatus = getDspStatus();
     QString message = QString("DSP is %1").arg(dspStatus);
-    if(dspStatus != dsprunning)
+    if (dspStatus != dsprunning)
         qWarning("%s", qPrintable(message));
 }
 
@@ -280,7 +280,7 @@ void ZDspServer::executeProtoScpi(int cmdCode, const ProtonetCommandPtr &protoCm
         protoCmd->m_sOutput = getServerVersion();
         break;
     case scpiSamplingSystemGetSet:
-        if(cmd.isQuery())
+        if (cmd.isQuery())
             protoCmd->m_sOutput = getSamplingSystemSetup();
         else
             protoCmd->m_sOutput = sendCommand2Dsp(QString("DSPCMDPAR,2,%1;").arg(cmd.getParam()));
@@ -292,7 +292,7 @@ void ZDspServer::executeProtoScpi(int cmdCode, const ProtonetCommandPtr &protoCm
         protoCmd->m_sOutput = handleSetDspSuperClient(client);
         break;
     case scpiDspCommandStatGetSet:
-        if(cmd.isQuery())
+        if (cmd.isQuery())
             protoCmd->m_sOutput = getDspCommandStat();
         else
             protoCmd->m_sOutput = setDspCommandStat(cmd.getParam());
@@ -301,13 +301,13 @@ void ZDspServer::executeProtoScpi(int cmdCode, const ProtonetCommandPtr &protoCm
         protoCmd->m_sOutput = m_dspInOut.readDspVarList(cmd.getParam(), &client->m_dspVarResolver);
         break;
     case scpiDspMemoryWrite:
-        if(m_dspInOut.writeDspVars(cmd.getParam(), &client->m_dspVarResolver))
+        if (m_dspInOut.writeDspVars(cmd.getParam(), &client->m_dspVarResolver))
             protoCmd->m_sOutput = ZSCPI::scpiAnswer[ZSCPI::ack];
         else
             protoCmd->m_sOutput = ZSCPI::scpiAnswer[ZSCPI::errexec];
         break;
     case scpiVarListSet:
-        if(client->setVarList(cmd.getParam()))
+        if (client->setVarList(cmd.getParam()))
             protoCmd->m_sOutput = ZSCPI::scpiAnswer[ZSCPI::ack];
         else
             protoCmd->m_sOutput = ZSCPI::scpiAnswer[ZSCPI::errexec];
@@ -346,7 +346,7 @@ void ZDspServer::executeProtoScpi(int cmdCode, const ProtonetCommandPtr &protoCm
         protoCmd->m_sOutput = m_dspInOut.readDspVarList("BUSYMAX,1;", &client->m_dspVarResolver);
         break;
     case scpiResetDeviceLoadMax:
-        if(m_dspInOut.writeDspVars("BUSYMAX,0.0", &client->m_dspVarResolver))
+        if (m_dspInOut.writeDspVars("BUSYMAX,0.0", &client->m_dspVarResolver))
             protoCmd->m_sOutput = ZSCPI::scpiAnswer[ZSCPI::ack];
         else
             protoCmd->m_sOutput = ZSCPI::scpiAnswer[ZSCPI::errexec];
@@ -435,13 +435,13 @@ QString ZDspServer::sendCommand2Dsp(const QString &dspCmdParLine)
 {
     DspVarResolver dspSystemVarResolver;
     int ack;
-    if(!m_dspInOut.readOneDspVarInt("DSPACK", ack, &dspSystemVarResolver))
+    if (!m_dspInOut.readOneDspVarInt("DSPACK", ack, &dspSystemVarResolver))
         return ZSCPI::scpiAnswer[ZSCPI::errexec];
-    if(ack == InProgress)
+    if (ack == InProgress)
         return ZSCPI::scpiAnswer[ZSCPI::busy];
-    if(!m_dspInOut.writeDspVars("DSPACK,0;", &dspSystemVarResolver) )
+    if (!m_dspInOut.writeDspVars("DSPACK,0;", &dspSystemVarResolver) )
         return ZSCPI::scpiAnswer[ZSCPI::errexec]; // reset acknowledge
-    if(!m_dspInOut.writeDspVars(dspCmdParLine, &dspSystemVarResolver))
+    if (!m_dspInOut.writeDspVars(dspCmdParLine, &dspSystemVarResolver))
         return ZSCPI::scpiAnswer[ZSCPI::errexec];
 
     AbstractDspDeviceNodePtr deviceNode = m_zdspSupportFactory->getDspDeviceNode();
@@ -468,7 +468,7 @@ QString ZDspServer::getDspCommandStat()
 {
     int stat;
     DspVarResolver dspSystemVarResolver;
-    if(!m_dspInOut.readOneDspVarInt("DSPACK", stat, &dspSystemVarResolver))
+    if (!m_dspInOut.readOneDspVarInt("DSPACK", stat, &dspSystemVarResolver))
         return ZSCPI::scpiAnswer[ZSCPI::errexec];
     return QString("%1").arg(stat);
 }
@@ -476,7 +476,7 @@ QString ZDspServer::getDspCommandStat()
 QString ZDspServer::setDspCommandStat(const QString &scpiParam)
 {
     DspVarResolver dspSystemVarResolver;
-    if(!m_dspInOut.writeDspVars(QString("DSPACK,%1;").arg(scpiParam), &dspSystemVarResolver) )
+    if (!m_dspInOut.writeDspVars(QString("DSPACK,%1;").arg(scpiParam), &dspSystemVarResolver) )
         return ZSCPI::scpiAnswer[ZSCPI::errexec];
     return ZSCPI::scpiAnswer[ZSCPI::ack];
 }
@@ -487,7 +487,7 @@ QString ZDspServer::runDspTest(const QString &scpiParam)
     QString scpiParamNoSemicolon = scpiParam;
     scpiParamNoSemicolon.remove(";");
     const QStringList params = scpiParamNoSemicolon.split(" ", Qt::SkipEmptyParts);
-    if(params.count() != 2)
+    if (params.count() != 2)
         return ZSCPI::scpiAnswer[ZSCPI::errval];
     bool ok;
     int tmode = params[0].toInt(&ok);
@@ -542,7 +542,7 @@ QString ZDspServer::runDspTest(const QString &scpiParam)
             ulong adr = dspSystemVarResolver.getVarAddress("UWSPACE") ;
             AbstractDspDeviceNodePtr deviceNode = m_zdspSupportFactory->getDspDeviceNode();
             for (i=0; i< nr; i++) {
-                if(!deviceNode->write(adr, ba.data(), n*4 )) {
+                if (!deviceNode->write(adr, ba.data(), n*4 )) {
                     ret = QString("Test write/read dsp data, dev write fault");
                     break; // fehler beim schreiben
                 }
@@ -624,7 +624,7 @@ int ZDspServer::getVarMemAvailable() const
 {
     for (int i=0; i<dm32UserWorkSpace.getVarCount(); i++) {
         const DspVarServerPtr dspVar = dm32UserWorkSpace.getDspVar(i);
-        if(dspVar->Name == "UWSPACE")
+        if (dspVar->Name == "UWSPACE")
             return m_userWorkSpaceAlignedSegmentStartAdr - dspVar->m_absoluteAddress;
     }
     return 0;
@@ -634,7 +634,7 @@ int ZDspServer::getVarMemAlignedAvailable() const
 {
     for (int i=0; i<dm32UserWorkSpace.getVarCount(); i++) {
         const DspVarServerPtr dspVar = dm32UserWorkSpace.getDspVar(i);
-        if(dspVar->Name == "UWSPACE") {
+        if (dspVar->Name == "UWSPACE") {
             ulong afterUserWorSpaceAdr = dspVar->m_absoluteAddress + dspVar->size;
             return afterUserWorSpaceAdr - m_userWorkSpaceAlignedSegmentStartAdr;
         }
@@ -658,7 +658,7 @@ int ZDspServer::getProgMemCyclicAvailable() const
 {
     for (int i=0; i<dm32CmdList.getVarCount(); i++) {
         const DspVarServerPtr dspVar = dm32CmdList.getDspVar(i);
-        if(dspVar->Name == "CMDLIST")
+        if (dspVar->Name == "CMDLIST")
             return dspVar->size;
     }
     return 0;
@@ -673,7 +673,7 @@ int ZDspServer::getProgMemInterruptAvailable() const
 {
     for (int i=0; i<dm32CmdList.getVarCount(); i++) {
         const DspVarServerPtr dspVar = dm32CmdList.getDspVar(i);
-        if(dspVar->Name == "INTCMDLIST")
+        if (dspVar->Name == "INTCMDLIST")
             return dspVar->size;
     }
     return 0;
@@ -777,7 +777,7 @@ bool ZDspServer::compileCmdListsForAllClientsToCompileLists(QString &errs,
                                                                                 AbstractDspCompilerSupport::CYCLIC);
                 compiledCyclicOut.append(genClientStartAddressCmd(currModuleLocalStartAdr, client, client->getCurrCyclicCommandsCompilerSupport(), ok));
             }
-            if(client->hasInterruptCmds()) {
+            if (client->hasInterruptCmds()) {
                 client->getCurrInterruptCommandsCompilerSupport()->startClientArea(client->getEntityId(), "Interrupt mem offset",
                                                                                    AbstractDspCompilerSupport::INTERRUPT);
                 compiledInterruptOut.append(genClientStartAddressCmd(currModuleLocalStartAdr, client, client->getCurrInterruptCommandsCompilerSupport(), ok));
@@ -830,7 +830,7 @@ bool ZDspServer::writeDspCmdListsToDevNode()
 
     const QString varNameCmdList = m_currentCmdListSelector == 0 ? "CMDLIST" : "ALTCMDLIST";
     ulong offsetCmdList = dspSystemVarResolver.getVarAddress(varNameCmdList) ;
-    if(!deviceNode->write(offsetCmdList, m_rawCyclicCmdMem.data(), m_rawCyclicCmdMem.size()))
+    if (!deviceNode->write(offsetCmdList, m_rawCyclicCmdMem.data(), m_rawCyclicCmdMem.size()))
         return false;
 
     const QString varNameIntCmdList = m_currentCmdListSelector == 0 ? "INTCMDLIST" : "ALTINTCMDLIST";
@@ -923,7 +923,7 @@ void ZDspServer::executeCommandProto(VeinTcp::TcpPeer *peer, const std::shared_p
             // Stolen from PCBServer::executeCommandProto ---
             QString scpiInput = QString::fromStdString(scpiCmd.command()) +  " " + QString::fromStdString(scpiCmd.parameter());
             ScpiObjectPtr scpiObject = m_scpiInterface->getSCPIObject(scpiInput);
-            if(scpiObject) {
+            if (scpiObject) {
                 ScpiDelegate* scpiDelegate = static_cast<ScpiDelegate*>(scpiObject.get());
                 ProtonetCommandPtr protoCmd = std::make_shared<ProtonetCommand>(peer,
                                                                                 true,
@@ -956,7 +956,7 @@ void ZDspServer::executeCommandProto(VeinTcp::TcpPeer *peer, const std::shared_p
 void ZDspServer::onTelnetReceived(const QString &input)
 {
     ScpiObjectPtr scpiObject = m_scpiInterface->getSCPIObject(input);
-    if(scpiObject) {
+    if (scpiObject) {
         static const char* telnetClientId = "telnet_client";
         m_zdspClientContainer.addClient(nullptr, telnetClientId);
         ProtonetCommandPtr protoCmd = std::make_shared<ProtonetCommand>(nullptr, false, true, telnetClientId, 0, input);

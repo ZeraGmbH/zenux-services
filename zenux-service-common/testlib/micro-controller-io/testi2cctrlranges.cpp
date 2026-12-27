@@ -5,7 +5,7 @@ TestI2cCtrlRanges::TestI2cCtrlRanges(int delayedResponse) :
     m_delayedResponse(delayedResponse),
     m_delayTimer(TimerFactoryQt::createPeriodic(delayedResponse))
 {
-    if(delayedResponse != 0)
+    if (delayedResponse != 0)
         connect(m_delayTimer.get(), &TimerTemplateQt::sigExpired,
                 this, [this]() {
             emit sigCmdDone(ZeraMControllerIo::atmelRM::cmddone);

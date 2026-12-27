@@ -212,7 +212,7 @@ DspCmdDecodingDetails *DspStaticData::findDspCmd(const QString &cmdName)
 {
     fillCmdHashOn1stCall();
     QHash<QString, DspCmdDecodingDetails*>::const_iterator iter = m_dspAvailableCmds.constFind(cmdName);
-    if(iter != m_dspAvailableCmds.cend())
+    if (iter != m_dspAvailableCmds.cend())
         return iter.value();
     return nullptr;
 }
@@ -231,21 +231,21 @@ void DspStaticData::clearFor1stCall()
 
 void DspStaticData::fillCmdHashOn1stCall()
 {
-    if(m_dspAvailableCmds.isEmpty())
-        for(int i=0; i<sizeof(DspCmd)/sizeof(DspCmdDecodingDetails); i++)
+    if (m_dspAvailableCmds.isEmpty())
+        for (int i=0; i<sizeof(DspCmd)/sizeof(DspCmdDecodingDetails); i++)
             m_dspAvailableCmds[DspCmd[i].Name] = &DspCmd[i];
 }
 
 void DspStaticData::fillMemSectionHashOn1stCall()
 {
-    if(m_varHash.isEmpty()) {
+    if (m_varHash.isEmpty()) {
         QList<DspMemorySectionInternal*> fixedSectionList;
         fixedSectionList.append(&dm32DspWorkspace);
         fixedSectionList.append(&dm32DialogWorkSpace);
         fixedSectionList.append(&dm32UserWorkSpace);
         fixedSectionList.append(&dm32CmdList);
         fixedSectionList.append(&symbConsts1);
-        for(const DspMemorySectionInternal* memSection : qAsConst(fixedSectionList)) {
+        for (const DspMemorySectionInternal* memSection : qAsConst(fixedSectionList)) {
             // Adjust dialog workspace offset to make it accessible to COPYDU / COPYUD
             if (memSection->m_startAddress == dm32DialogWorkSpace.m_startAddress)
                 initDspInternalMemsection(memSection, dm32DialogWorkSpace.m_startAddress - dm32DspWorkspace.m_startAddress);

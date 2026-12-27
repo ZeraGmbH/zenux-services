@@ -129,7 +129,7 @@ void cSEC1000dServer::doConfiguration(int ecUnitCount)
         m_pInputSettings = new SecInputSettings(&m_xmlConfigReader);
         connect(&m_xmlConfigReader,&Zera::XMLConfig::cReader::valueChanged,m_pInputSettings,&SecInputSettings::configXMLInfo);
 
-        if(!m_xmlConfigReader.loadXMLFile(params.getXmlFile()))
+        if (!m_xmlConfigReader.loadXMLFile(params.getXmlFile()))
             qCritical("Abort: Could not open xml file '%s", qPrintable(params.getXmlFile()));
     }
 }
@@ -186,7 +186,7 @@ void cSEC1000dServer::doCloseServer()
 
 void cSEC1000dServer::onProtobufDisconnect(VeinTcp::TcpPeer* peer)
 {
-    if(!m_pECalculatorInterface->freeChannelsForThisPeer(peer))
+    if (!m_pECalculatorInterface->freeChannelsForThisPeer(peer))
         qWarning("Client disconnected. But SEC resources could not be freed!");
 }
 
@@ -223,7 +223,7 @@ void cSEC1000dServer::SECIntHandler(int)
     for (int channel = 0; channel < ecChannelCount; channel++) {
         quint8 irqMaskByteVal = interruptREGS[channel/2];
         quint8 irqRegVal;
-        if((channel & 0b1) == 0)
+        if ((channel & 0b1) == 0)
             irqRegVal = irqMaskByteVal & 0x0F;
         else
             irqRegVal = (irqMaskByteVal & 0xF0) >> 4;

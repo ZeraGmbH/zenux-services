@@ -42,7 +42,7 @@ SenseInterfaceCommon::SenseInterfaceCommon(const std::shared_ptr<cSCPI> &scpiInt
 
 SenseInterfaceCommon::~SenseInterfaceCommon()
 {
-    for(auto channel : qAsConst(m_channelList))
+    for (auto channel : qAsConst(m_channelList))
         delete channel;
     m_channelList.clear();
 }
@@ -51,10 +51,10 @@ quint8 SenseInterfaceCommon::getAdjustmentStatus() const
 {
     quint8 adjustmentStatusMask = Adjustment::adjusted;
     // Loop adjustment state for all channels
-    for(auto channel : qAsConst(m_channelList)) {
+    for (auto channel : qAsConst(m_channelList)) {
         quint8 channelFlags = channel->getAdjustmentStatus80Mask();
         // Currently there is one flag in channel flags only
-        if((channelFlags & Adjustment::AdjustedMask)== 0) {
+        if ((channelFlags & Adjustment::AdjustedMask)== 0) {
             adjustmentStatusMask = Adjustment::notAdjusted;
             break;
         }
@@ -70,16 +70,16 @@ quint8 SenseInterfaceCommon::getAdjustmentStatus() const
 
 SenseChannelCommon *SenseInterfaceCommon::getChannel(const QString &name)
 {
-    for(auto channel : qAsConst(m_channelList))
-        if(channel->getName() == name)
+    for (auto channel : qAsConst(m_channelList))
+        if (channel->getName() == name)
             return channel;
     return nullptr;
 }
 
 QString SenseInterfaceCommon::getChannelByCtrlChannelNo(quint16 ctrlChannel)
 {
-    for(auto channel : qAsConst(m_channelList))
-        if(channel->getCtrlChannel() == ctrlChannel)
+    for (auto channel : qAsConst(m_channelList))
+        if (channel->getCtrlChannel() == ctrlChannel)
             return channel->getName();
     return QString();
 }
@@ -87,7 +87,7 @@ QString SenseInterfaceCommon::getChannelByCtrlChannelNo(quint16 ctrlChannel)
 SenseRangeCommon *SenseInterfaceCommon::getRange(const QString &channelName, const QString &rangeName)
 {
     SenseChannelCommon *channelFound = getChannel(channelName);
-    if(channelFound)
+    if (channelFound)
         return channelFound->getRange(rangeName);
     return nullptr;
 }
@@ -95,8 +95,8 @@ SenseRangeCommon *SenseInterfaceCommon::getRange(const QString &channelName, con
 bool SenseInterfaceCommon::computeSenseAdjData()
 {
     bool atLeastOneComputed = false;
-    for(auto channel : qAsConst(m_channelList)) {
-        if(channel->computeJustData())
+    for (auto channel : qAsConst(m_channelList)) {
+        if (channel->computeJustData())
             atLeastOneComputed = true;
     }
     return atLeastOneComputed;
@@ -111,7 +111,7 @@ void SenseInterfaceCommon::initSCPIConnection()
     addDelegate("SENSE:GROUP", "CATALOG", SCPI::isQuery, m_scpiInterface, cmdGroupCat);
     addDelegate("SENSE:CORRECTION", "INIT", SCPI::isCmd, m_scpiInterface, initAdjData);
     addDelegate("SENSE:CORRECTION", "COMPUTE", SCPI::isCmd, m_scpiInterface, computeAdjData);
-    for(auto channel : qAsConst(m_channelList)) {
+    for (auto channel : qAsConst(m_channelList)) {
         // we also must connect the signals for notification and for output
         connect(channel, &ScpiConnection::sigNotifySubcriber, this, &ScpiConnection::sigNotifySubcriber);
         connect(channel, &ScpiConnection::cmdExecutionDone, this, &ScpiConnection::cmdExecutionDone);
@@ -125,12 +125,12 @@ void SenseInterfaceCommon::initSCPIConnection()
 
 void SenseInterfaceCommon::injectAdjToChannelRanges()
 {
-    for(auto &channel : m_channelList) {
+    for (auto &channel : m_channelList) {
         QString channelName = channel->getName();
         const QList<SenseRangeCommon*>& rangeList = channel->getRangeList();
-        for(const auto &range : rangeList) {
+        for (const auto &range : rangeList) {
             QString rangeName = range->getRangeName();
-            if(m_adjData->isChannelRangeAvailable(channelName, rangeName)) {
+            if (m_adjData->isChannelRangeAvailable(channelName, rangeName)) {
                 AdjDataRange rangeAdjData = m_adjData->getRangeAdjData(channelName, rangeName);
                 AdjRangeScpi *adjInterface = range->getJustData();
                 adjInterface->setAdjGroupData(rangeAdjData);
@@ -144,10 +144,10 @@ bool SenseInterfaceCommon::importAdjData()
     // Init with bad defaults (bad value was decided decades ago)
     m_nSerialStatus = Adjustment::wrongSNR;
     m_adjData = std::make_shared<AdjDataCompleteIntern>(); // default object
-    if(m_adjReadWrite.readDataCached(cacheFileName)) {
+    if (m_adjReadWrite.readDataCached(cacheFileName)) {
         AdjDataCompleteInternStream adjustmentDecoder(m_adjReadWrite.getMaxSize());
         m_adjData = adjustmentDecoder.decodeAdjBytes(m_adjReadWrite.getData());
-        if(m_adjData->isEmpty()) {
+        if (m_adjData->isEmpty()) {
             qWarning("No range information in adjustment data!");
             return false;
         }
@@ -178,11 +178,11 @@ bool SenseInterfaceCommon::importAdjData()
 bool SenseInterfaceCommon::resetAdjValues()
 {
     bool ok = false;
-    for(auto channel : qAsConst(m_channelList))  {
-        if(channel->initJustData())
+    for (auto channel : qAsConst(m_channelList))  {
+        if (channel->initJustData())
             ok = true;
     }
-    if(ok)
+    if (ok)
         return exportAdjData(QDateTime::currentDateTime());
     return ok;
 }
@@ -210,8 +210,8 @@ bool SenseInterfaceCommon::exportAdjData(QDateTime dateTimeWrite)
     stream << m_systemInfo->getDeviceVersion().toStdString().c_str(); // geräte name versionsnummern ...
     stream << m_systemInfo->getSerialNumber().toStdString().c_str(); // seriennummer
     stream << dateTimeWrite.toString(Qt::TextDate).toStdString().c_str(); // datum,uhrzeit
-    for(auto channel : qAsConst(m_channelList)) {
-        for(auto range : channel->getRangeList()) {
+    for (auto channel : qAsConst(m_channelList)) {
+        for (auto range : channel->getRangeList()) {
             if (isRangePartOfAdjXmlExport(range)) {
                 QString spec = QString("%1:%2:%3").arg("SENSE", channel->getName(), range->getRangeName());
                 stream << spec.toLatin1();
@@ -226,7 +226,7 @@ bool SenseInterfaceCommon::exportAdjData(QDateTime dateTimeWrite)
 bool SenseInterfaceCommon::importXMLDocument(QDomDocument* qdomdoc)
 {
     QDomDocumentType TheDocType = qdomdoc->doctype ();
-    if(TheDocType.name() != getXmlType()) {
+    if (TheDocType.name() != getXmlType()) {
         qCritical("Justdata import: wrong xml documentype");
         return false;
     }
@@ -392,7 +392,7 @@ QString SenseInterfaceCommon::exportXMLString(int indent)
     QDomElement typeTag = justqdom.createElement("Sense");
     adjtag.appendChild(typeTag);
 
-    for(auto channel : qAsConst(m_channelList)) {
+    for (auto channel : qAsConst(m_channelList)) {
         QDomText t;
         QDomElement chtag = justqdom.createElement("Channel");
         typeTag.appendChild( chtag );
@@ -401,7 +401,7 @@ QString SenseInterfaceCommon::exportXMLString(int indent)
         t = justqdom.createTextNode(channel->getName());
         nametag.appendChild( t );
 
-        for(auto range : qAsConst(channel->getRangeList())) {
+        for (auto range : qAsConst(channel->getRangeList())) {
             if (isRangePartOfAdjXmlExport(range)) {
                 QDomElement rtag = justqdom.createElement("Range");
                 chtag.appendChild( rtag );
@@ -414,7 +414,7 @@ QString SenseInterfaceCommon::exportXMLString(int indent)
 
                 QDomElement gpotag;
                 const QStringList listAdjTypes = QStringList() << "Gain" << "Phase" << "Offset";
-                for(const auto &adjType : listAdjTypes) {
+                for (const auto &adjType : listAdjTypes) {
                     gpotag = justqdom.createElement(adjType);
                     rtag.appendChild(gpotag);
                     AdjDataItemScpi* adjDataInterface = range->getJustData()->getAdjInterface(adjType);
@@ -455,7 +455,7 @@ void SenseInterfaceCommon::handleScpiReadWriteMMode(const ProtonetCommandPtr &pr
     else {
         if (cmd.isCommand(1)) {
             QString mode = cmd.getParam(0);
-            if(setSenseMode(mode))
+            if (setSenseMode(mode))
                 protoCmd->m_sOutput = ZSCPI::scpiAnswer[ZSCPI::ack];
             else
                 protoCmd->m_sOutput = ZSCPI::scpiAnswer[ZSCPI::nak];
@@ -535,7 +535,7 @@ QString SenseInterfaceCommon::scpiInitSenseAdjDataAllChannelRanges(const QString
         bool enable;
         if (m_ctrlFactory->getPermissionCheckController()->hasPermission(enable)) {
             if (enable) {
-                for(auto channel : qAsConst(m_channelList))
+                for (auto channel : qAsConst(m_channelList))
                     channel->initJustData();
                 return ZSCPI::scpiAnswer[ZSCPI::ack];
             }
@@ -571,7 +571,7 @@ QString SenseInterfaceCommon::scpiResetAdjValues(const QString &scpi)
 {
     cSCPICommand cmd = scpi;
     if (cmd.isCommand(1) && (cmd.getParam(0) == ""))
-        if(resetAdjValues()) {
+        if (resetAdjValues()) {
             m_notifierAdjStatus = QString("%1").arg(getAdjustmentStatus());
             return ZSCPI::scpiAnswer[ZSCPI::ack];
         }
@@ -598,7 +598,7 @@ QStringList SenseInterfaceCommon::getSenseModesSortedById()
 {
     const QStringList modeNames = m_availSenseModesHash.keys();
     QMap<int, QString> sortedModes; // original COM implementation was sorted (MT hash random)
-    for(const auto &modeName : modeNames)
+    for (const auto &modeName : modeNames)
         sortedModes[m_availSenseModesHash[modeName]] = modeName;
     return sortedModes.values();
 }

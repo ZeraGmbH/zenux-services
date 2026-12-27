@@ -194,9 +194,9 @@ QString HotplugControllerInterface::findEmobConnected(const QString &channelMNam
 {
     HotControllerMap emobControllers = m_hotPluggableControllerContainer->getCurrentControllers();
     if (emobControllers.size() >= 1) {
-        if(channelMNameScpiParam.isEmpty() && emobControllers.size() == 1)
+        if (channelMNameScpiParam.isEmpty() && emobControllers.size() == 1)
             return emobControllers.firstKey();
-        if(emobControllers.contains(channelMNameScpiParam))
+        if (emobControllers.contains(channelMNameScpiParam))
             return channelMNameScpiParam;
     }
     return QString();

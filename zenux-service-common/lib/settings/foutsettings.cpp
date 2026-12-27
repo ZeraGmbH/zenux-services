@@ -34,7 +34,7 @@ FOutSettings::FOutSettings(Zera::XMLConfig::cReader *xmlread)
 
 FOutSettings::~FOutSettings()
 {
-    for(auto channel : qAsConst(m_ChannelSettingsList))
+    for (auto channel : qAsConst(m_ChannelSettingsList))
         delete channel;
 }
 

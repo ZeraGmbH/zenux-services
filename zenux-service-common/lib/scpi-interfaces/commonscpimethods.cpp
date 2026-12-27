@@ -7,7 +7,7 @@
 void CommonScpiMethods::sendProtoAnswer(QTcpSocket *telnetSocket,
                                         const ProtonetCommandPtr &protoCmd)
 {
-    if(protoCmd->m_pPeer == nullptr) {
+    if (protoCmd->m_pPeer == nullptr) {
         // we worked on a command comming from scpi socket connection
         QString answer = protoCmd->m_sOutput+"\n";
         QByteArray ba = answer.toLatin1();
@@ -15,7 +15,7 @@ void CommonScpiMethods::sendProtoAnswer(QTcpSocket *telnetSocket,
         qInfo("External SCPI response: %s", qPrintable(answer));
     }
     else {
-        if(protoCmd->m_bhasClientId) {
+        if (protoCmd->m_bhasClientId) {
             ProtobufMessage::NetMessage protobufAnswer;
             ProtobufMessage::NetMessage::NetReply *netReply = protobufAnswer.mutable_reply();
             // dependent on rtype caller can see ack, nak, error

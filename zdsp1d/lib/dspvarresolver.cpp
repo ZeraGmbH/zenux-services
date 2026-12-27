@@ -15,7 +15,7 @@ void DspVarResolver::addSection(DspMemorySectionInternal* section)
 void DspVarResolver::actualizeVarHash()
 {
     m_varHash = DspStaticData::getVarHash();
-    for(const DspMemorySectionInternal* memSection : qAsConst(m_memSectionList)) {
+    for (const DspMemorySectionInternal* memSection : qAsConst(m_memSectionList)) {
         for (int i=0; i<memSection->getVarCount(); i++) {
             DspVarServerPtr var = memSection->getDspVar(i);
             m_varHash[var->Name] = var;
@@ -34,7 +34,7 @@ DspVarServerPtr DspVarResolver::getDspVar(const QString &varNameWithOffset)
 
     const QString &baseVarName = summands[0];
     auto iter = m_varHash.constFind(baseVarName);
-    if(iter != m_varHash.constEnd())
+    if (iter != m_varHash.constEnd())
         return iter.value();
     return nullptr;
 }
@@ -42,7 +42,7 @@ DspVarServerPtr DspVarResolver::getDspVar(const QString &varNameWithOffset)
 long DspVarResolver::getVarOffset(const QString& varNameWithOffset)
 {
     DspVarServerPtr dspVar = getDspVar(varNameWithOffset);
-    if(dspVar) {
+    if (dspVar) {
         int offsetToVar = 0; // varNameWithOffset: "<varname>+offset"
         if (!DspVarOffsetCalc::calcVarOffset(dspVar->Name, varNameWithOffset, offsetToVar))
             return -1;
@@ -72,7 +72,7 @@ long DspVarResolver::getVarAddress(const QString &varNameWithOffset)
 int DspVarResolver::getVarType(const QString &varNameWithOffset)
 {
     DspVarServerPtr var = getDspVar(varNameWithOffset);
-    if(var)
+    if (var)
         return var->type;
     return dspDataTypeUnknown;
 }

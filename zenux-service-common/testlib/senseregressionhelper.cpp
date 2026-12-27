@@ -65,23 +65,23 @@ QByteArray SenseRegressionHelper::genJsonConstantValuesAllRanges(const QList<Sen
                                                                  Zera::cPCBInterface* pcbIFace)
 {
     QJsonObject jsonAll;
-    for(const auto &channelSetting : channelSettings) {
+    for (const auto &channelSetting : channelSettings) {
         QSignalSpy responseSpy(pcbIFace, &AbstractServerInterface::serverAnswer);
         pcbIFace->getRangeList(channelSetting->m_nameMx);
         TimeMachineObject::feedEventLoop();
 
         QJsonArray jsonRanges;
         const QStringList ranges = responseSpy[0][2].toStringList();
-        for(const QString &range : ranges) {
+        for (const QString &range : ranges) {
             QJsonObject jsonRange;
             SenseRegressionHelper::addRangeConstantDataToJson(range, channelSetting, jsonRange);
             jsonRanges.append(jsonRange);
         }
 
         QString channelName = channelSetting->m_nameMx;
-        if(!channelSetting->m_sAlias1.isEmpty())
+        if (!channelSetting->m_sAlias1.isEmpty())
             channelName += "/" + channelSetting->m_sAlias1;
-        if(!channelSetting->m_sAlias2.isEmpty())
+        if (!channelSetting->m_sAlias2.isEmpty())
             channelName += "/" + channelSetting->m_sAlias2;
         jsonAll.insert(channelName, jsonRanges);
     }
@@ -118,9 +118,9 @@ void SenseRegressionHelper::addCoefficientPermissionDataToJson(const QString &ra
 static QString coefficientPermissionChannelKey(const SenseSystem::cChannelSettings *channelSetting)
 {
     QString channelName = channelSetting->m_nameMx;
-    if(!channelSetting->m_sAlias1.isEmpty())
+    if (!channelSetting->m_sAlias1.isEmpty())
         channelName += "/" + channelSetting->m_sAlias1;
-    if(!channelSetting->m_sAlias2.isEmpty())
+    if (!channelSetting->m_sAlias2.isEmpty())
         channelName += "/" + channelSetting->m_sAlias2;
     return channelName;
 }
@@ -138,11 +138,11 @@ static QJsonObject genJsonCoefficientPermissionsForChannelSettings(const QList<S
                                                                    const QSet<QString> &skipRanges = {})
 {
     QJsonObject jsonAll;
-    for(const auto &channelSetting : channelSettings) {
+    for (const auto &channelSetting : channelSettings) {
         QJsonArray jsonRanges;
         const QStringList rangeList = getCoefficientPermissionRangeList(pcbIFace, qAsConst(channelSetting->m_nameMx));
-        for(const QString &range : rangeList) {
-            if(skipRanges.contains(range))
+        for (const QString &range : rangeList) {
+            if (skipRanges.contains(range))
                 continue;
             QJsonObject jsonRange;
             SenseRegressionHelper::addCoefficientPermissionDataToJson(range, channelSetting, jsonRange);
@@ -172,7 +172,7 @@ QByteArray SenseRegressionHelper::genJsonCoefficientPermissionsForAllClamps(Sens
             skipRanges.insert(range);
 
     QJsonObject jsonByClamp;
-    for(int clampTypeNo = ClampTypeBasics::undefined+1; clampTypeNo<ClampTypeBasics::anzCL; clampTypeNo++) { // all clamp types
+    for (int clampTypeNo = ClampTypeBasics::undefined+1; clampTypeNo<ClampTypeBasics::anzCL; clampTypeNo++) { // all clamp types
         addClampFunction(clampTypeNo, channelAlias);
         jsonByClamp.insert(ClampTypeBasics::getClampTypeName(clampTypeNo),
                            genJsonCoefficientPermissionsForChannelSettings(QList<SenseSystem::cChannelSettings*>{channelSetting}, pcbIFace, skipRanges));

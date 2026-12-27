@@ -527,7 +527,7 @@ quint32 cPCBInterfacePrivate::writeSerialNr(const QString &serNr)
 void cPCBInterfacePrivate::receiveAnswer(const std::shared_ptr<ProtobufMessage::NetMessage> &message)
 {
     TAnswerDecoded decodedAnswer;
-    if(decodeProtobuffAnswer(message, decodedAnswer, pcbinterrupt)) {
+    if (decodeProtobuffAnswer(message, decodedAnswer, pcbinterrupt)) {
         Q_Q(cPCBInterface);
         switch (decodedAnswer.cmdSendEnumVal)
         {

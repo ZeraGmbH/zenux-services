@@ -18,7 +18,7 @@ ZeraMControllerIoTemplate::atmelRM I2cCtrlAccu::readAccuStatus(quint8 &stat)
     quint8 answ[2];
     hw_cmd CMD(hwGetAccumulatorStatus, 0, nullptr, 0);
     m_ctrlIo.writeCommand(&CMD, answ, 2);
-    if(m_ctrlIo.getLastErrorMask() == 0) {
+    if (m_ctrlIo.getLastErrorMask() == 0) {
         stat = answ[0];
         ret = ZeraMControllerIo::cmddone;
     }
@@ -31,7 +31,7 @@ ZeraMControllerIoTemplate::atmelRM I2cCtrlAccu::readAccuStateOfCharge(quint8 &ch
     quint8 answ[2];
     hw_cmd CMD(hwGetAccuStateOfCharge, 0, nullptr, 0);
     m_ctrlIo.writeCommand(&CMD, answ, 2);
-    if(m_ctrlIo.getLastErrorMask() == 0) {
+    if (m_ctrlIo.getLastErrorMask() == 0) {
         charge = answ[0];
         ret = ZeraMControllerIo::cmddone;
     }

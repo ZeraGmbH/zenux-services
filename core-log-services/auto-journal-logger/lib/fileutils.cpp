@@ -9,7 +9,7 @@ bool FileUtils::dirExistsForFileName(QString fullFileName)
     QString dirName = fi.absolutePath();
     QDir dir(dirName);
     QString canonicalDirPath = dir.canonicalPath();
-    if(!canonicalDirPath.isEmpty()) {
+    if (!canonicalDirPath.isEmpty()) {
         QFileInfo dirFi(canonicalDirPath);
         return dirFi.isDir();
     }
@@ -18,23 +18,23 @@ bool FileUtils::dirExistsForFileName(QString fullFileName)
 
 QString FileUtils::getExistingParentNonRootPath(const QString &path)
 {
-    if(!path.startsWith("/"))
+    if (!path.startsWith("/"))
         return QString();
 
     QDir dir(path);
-    if(dir.exists())
+    if (dir.exists())
         return dir.canonicalPath();
 
-    if(!dir.makeAbsolute())
+    if (!dir.makeAbsolute())
         return QString();
-    if(dir.exists() && !dir.isRoot())
+    if (dir.exists() && !dir.isRoot())
         return dir.canonicalPath();
 
     do
         dir.setPath(QDir::cleanPath(dir.filePath(QStringLiteral(".."))));
     while(!dir.exists() && !dir.isRoot());
 
-    if(!dir.exists() || dir.isRoot())
+    if (!dir.exists() || dir.isRoot())
         return QString();
 
     return dir.canonicalPath();
@@ -43,7 +43,7 @@ QString FileUtils::getExistingParentNonRootPath(const QString &path)
 QString FileUtils::getLocalHostname()
 {
     QFile file("/etc/hostname");
-    if(!file.open(QFile::ReadOnly))
+    if (!file.open(QFile::ReadOnly))
         return QString();
     return file.readAll().replace("\n", "");
 }

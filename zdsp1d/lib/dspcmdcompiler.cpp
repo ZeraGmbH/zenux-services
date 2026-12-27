@@ -134,12 +134,12 @@ bool DspCmdCompiler::compileCmds(const QString &cmdsSemicolonSeparated,
     bool ok = true;
     genCmdList.clear();
     const QStringList cmds = cmdsSemicolonSeparated.split(';', Qt::SkipEmptyParts);
-    for(const QString &cmd : cmds) {
+    for (const QString &cmd : cmds) {
         const QString cmdTrimmed = cmd.trimmed();
         if (isComment(cmdTrimmed))
             continue;
         genCmdList.append(compileOneCmdLine(cmdTrimmed, compilerSupport, ok));
-        if(!ok) {
+        if (!ok) {
             err = cmd;
             break;
         }

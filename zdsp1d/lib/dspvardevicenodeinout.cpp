@@ -15,7 +15,7 @@ DspVarServerPtr DspVarDeviceNodeInOut::readOneDspVar(const QString &nameCommaLen
                                                      DspVarResolver *dspVarResolver)
 {
     const QStringList listNameLen = nameCommaLen.split(",", Qt::SkipEmptyParts);
-    if(listNameLen.count() < 2)
+    if (listNameLen.count() < 2)
         return nullptr; // wrong parameter format
     QString name = listNameLen[0];
     DspVarServerPtr dspVar = dspVarResolver->getDspVar(name);
@@ -29,7 +29,7 @@ DspVarServerPtr DspVarDeviceNodeInOut::readOneDspVar(const QString &nameCommaLen
         return nullptr; // fehler in der anzahl der elemente
 
     DspVarDeviceNodeInOut dspInOut(m_zdspSupportFactory);
-    if(dspInOut.readVarFromDsp(dspVar, memSize, varRead))
+    if (dspInOut.readVarFromDsp(dspVar, memSize, varRead))
         return dspVar;
     return nullptr;
 }
@@ -40,7 +40,7 @@ bool DspVarDeviceNodeInOut::readOneDspVarInt(const QString &varName, int &intval
     QByteArray ba;
     QString ss = QString("%1,1").arg(varName);
     DspVarDeviceNodeInOut dspInOut(m_zdspSupportFactory);
-    if(dspInOut.readOneDspVar(ss, &ba, dspVarResolver)) {
+    if (dspInOut.readOneDspVar(ss, &ba, dspVarResolver)) {
         // 1 wort ab name (s) lesen
         intval = *((int*) (ba.data()));
         ret = true;
@@ -55,10 +55,10 @@ QString DspVarDeviceNodeInOut::readDspVarList(const QString &variablesString, Ds
     ts.setRealNumberPrecision(8);
     QByteArray ba;
     const QStringList varEntries = variablesString.split(";", Qt::SkipEmptyParts);
-    for(int i=0; i<varEntries.count(); i++) {
+    for (int i=0; i<varEntries.count(); i++) {
         QString nameCommaLen = varEntries[i]; // format '<name>,<count>'
         DspVarServerPtr dspVar = readOneDspVar(nameCommaLen, &ba, dspVarResolver);
-        if(!dspVar)
+        if (!dspVar)
             return ZSCPI::scpiAnswer[ZSCPI::errexec];
 
         int n = ba.size() / 4;
@@ -100,32 +100,32 @@ bool DspVarDeviceNodeInOut::readVarFromDsp(DspVarServerPtr DspVar, int memSize, 
 bool DspVarDeviceNodeInOut::writeDspVars(const QString &varsSemicolonSeparated, DspVarResolver *dspVarResolver)
 {
     const QStringList varEntries = varsSemicolonSeparated.split(";", Qt::SkipEmptyParts);
-    for(const QString &varString : varEntries) {
+    for (const QString &varString : varEntries) {
         QByteArray byteArr;
         QDataStream stream(&byteArr, QIODevice::Unbuffered | QIODevice::ReadWrite);
         stream.setByteOrder(QDataStream::LittleEndian);
         stream.setFloatingPointPrecision(QDataStream::SinglePrecision);
 
         const QStringList varNameVals = varString.split(",", Qt::SkipEmptyParts);
-        if(varNameVals.count() < 2)
+        if (varNameVals.count() < 2)
             return false;
         const QString &varName = varNameVals[0];
 
         int wordCount = 0;
         int type = dspVarResolver->getVarType(varName);
-        for(int valIdx=1; valIdx<varNameVals.count(); valIdx++) {
+        for (int valIdx=1; valIdx<varNameVals.count(); valIdx++) {
             const QString &valueStr = varNameVals[valIdx];
-            if(type == dspDataTypeUnknown) {
-                if(!tryStreamIntegerValue(valueStr, stream) &&
+            if (type == dspDataTypeUnknown) {
+                if (!tryStreamIntegerValue(valueStr, stream) &&
                     !tryStreamFloatValue(valueStr, stream))
                     return false;
             }
-            else if(type == dspDataTypeInt) {
-                if(!tryStreamIntegerValue(valueStr, stream))
+            else if (type == dspDataTypeInt) {
+                if (!tryStreamIntegerValue(valueStr, stream))
                     return false;
             }
             else
-                if(!tryStreamFloatValue(valueStr, stream))
+                if (!tryStreamFloatValue(valueStr, stream))
                     return false;
             wordCount++;
         }
@@ -133,7 +133,7 @@ bool DspVarDeviceNodeInOut::writeDspVars(const QString &varsSemicolonSeparated, 
         if (adr == -1)
             return false;
         AbstractDspDeviceNodePtr deviceNode = m_zdspSupportFactory->getDspDeviceNode();
-        if(wordCount>0 && !deviceNode->write(adr, byteArr.data(), wordCount*4))
+        if (wordCount>0 && !deviceNode->write(adr, byteArr.data(), wordCount*4))
             return false;
     }
     return true;
@@ -143,12 +143,12 @@ bool DspVarDeviceNodeInOut::tryStreamIntegerValue(const QString &strValue, QData
 {
     bool ok;
     qint32 lValue = strValue.toLong(&ok);
-    if(ok) {
+    if (ok) {
         stream << lValue;
         return true;
     }
     quint32 uValue = strValue.toULong(&ok);
-    if(ok) {
+    if (ok) {
         stream << uValue;
         return true;
     }
@@ -159,7 +159,7 @@ bool DspVarDeviceNodeInOut::tryStreamFloatValue(const QString &strValue, QDataSt
 {
     bool ok;
     float value = strValue.toFloat(&ok);
-    if(ok)
+    if (ok)
         stream << value;
     return ok;
 }

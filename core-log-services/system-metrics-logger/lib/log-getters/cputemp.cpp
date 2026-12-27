@@ -5,7 +5,7 @@
 float CpuTemp::getValue()
 {
     QString tempFileLocation = findTempFileLocation();
-    if(!tempFileLocation.isEmpty()) {
+    if (!tempFileLocation.isEmpty()) {
         QFile temperatureFile(tempFileLocation);
         if (temperatureFile.open(QIODevice::ReadOnly)) {
             float temperature = temperatureFile.readAll().trimmed().toInt();
@@ -27,7 +27,7 @@ QString CpuTemp::findTempFileLocation()
     thermalDir.setNameFilters(QStringList("thermal_zone*"));
     QFileInfoList infoList = thermalDir.entryInfoList(QDir::Dirs | QDir::NoDotAndDotDot);
 
-    for(auto &entry : infoList) {
+    for (auto &entry : infoList) {
         QFile thermalFile(entry.absoluteFilePath() + "/type");
         if (thermalFile.open(QIODevice::ReadOnly)) {
             QString typeContent = thermalFile.readAll();

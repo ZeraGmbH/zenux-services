@@ -47,7 +47,7 @@ bool ZdspClient::setVarList(const QString &varsSemicolonSeparated)
 {
     m_userMemSection.clear();
     const QStringList varEntries = varsSemicolonSeparated.split(";", Qt::SkipEmptyParts);
-    for(int i=0; i<varEntries.count(); i++) {
+    for (int i=0; i<varEntries.count(); i++) {
         DspVarInServer dspVar;
         if (!dspVar.setupFromCommaSeparatedString(varEntries[i]))
             return false;
@@ -143,7 +143,7 @@ void ZdspClient::calcVarAdressesAndSizes(ulong &currLocalAbsAdr,
             dspVar->m_offsetToModuleBase = currAlignedAbsAdr - clientStartAbsAdr;
             currAlignedAbsAdr += varSize;
         }
-        else if(dspVar->segment == moduleGlobalSegment) {
+        else if (dspVar->segment == moduleGlobalSegment) {
             const QString &varName = dspVar->Name;
             auto iter = m_globalVariables.constFind(varName);
             if (iter == m_globalVariables.constEnd()) {
@@ -171,12 +171,12 @@ bool ZdspClient::compileCmdLists(QString& errs)
 
     if (!m_sCmdListDef.isEmpty()) {
         getCurrCyclicCommandsCompilerSupport()->startClientArea(getEntityId(), "Cyclic sequence", AbstractDspCompilerSupport::CYCLIC);
-        if(!compiler.compileCmds(m_sCmdListDef, m_DspCmdList, errs, m_cyclicCommandsCompilerSupport))
+        if (!compiler.compileCmds(m_sCmdListDef, m_DspCmdList, errs, m_cyclicCommandsCompilerSupport))
             return false;
     }
     if (!m_sIntCmdListDef.isEmpty()) {
         getCurrCyclicCommandsCompilerSupport()->startClientArea(getEntityId(), "Interrupt sequence", AbstractDspCompilerSupport::INTERRUPT);
-        if(!compiler.compileCmds(m_sIntCmdListDef, m_DspIntCmdList, errs, m_interruptCommandsCompilerSupport))
+        if (!compiler.compileCmds(m_sIntCmdListDef, m_DspIntCmdList, errs, m_interruptCommandsCompilerSupport))
             return false;
     }
     return true;

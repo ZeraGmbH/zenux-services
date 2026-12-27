@@ -24,23 +24,23 @@ const QString CmdParser::PlausiCheck(SimpleCmdData *pCmd, const QVariantList &pa
     {
     case CMD_SAVE_LOG_AND_DUMPS:
         QString path = params[0].toString();
-        if(path.isEmpty())
+        if (path.isEmpty())
             errInfo.append(QStringLiteral("Parameter DestDir cannot be empty!").arg(params[0].toString()));
         else {
             QString parentPath = FileUtils::getExistingParentNonRootPath(params[0].toString());
-            if(path != parentPath)
+            if (path != parentPath)
                 errInfo.append(QStringLiteral("Parameter DestDir '%1' invalid!").arg(params[0].toString()));
         }
         QString versionFilePath = params[1].toString();
-        if(!versionFilePath.isEmpty()) {
+        if (!versionFilePath.isEmpty()) {
             QFile versionFile(versionFilePath);
-            if(!versionFile.exists())
+            if (!versionFile.exists())
                 errInfo.append(QStringLiteral("VersionInfoFilePath: File '%1' does not exist!").arg(versionFilePath));
         }
         break;
     }
     QString strRet;
-    if(!errInfo.isEmpty())
+    if (!errInfo.isEmpty())
         strRet = FormatErrorMsg(pCmd->GetDisplayStr(), errInfo.join("\n"));
     return strRet;
 }

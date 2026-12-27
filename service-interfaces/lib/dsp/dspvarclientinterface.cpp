@@ -18,7 +18,7 @@ DspVarClientInterface::~DspVarClientInterface()
 
 void DspVarClientInterface::setValue(int idx, float value)
 {
-    if(idx < 0 || idx>=m_dspVarData.size()) {
+    if (idx < 0 || idx>=m_dspVarData.size()) {
         qCritical("DspVar %s setValue %i out of limit", qPrintable(m_sName), idx);
         return;
     }

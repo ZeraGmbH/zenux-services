@@ -147,7 +147,7 @@ void cMT310S2dServer::onNewSchnubbelState(bool permissionGranted)
     EthSettingsPtr ethSettings = m_settings->getEthSettings();
     if (permissionGranted)
         openTelnetScpi();
-    else if(!ethSettings->isSCPIactive())
+    else if (!ethSettings->isSCPIactive())
         closeTelnetScpi();
 }
 
@@ -314,7 +314,7 @@ void cMT310S2dServer::onResourceReady()
     Q_ASSERT(m_pendingResources > 0);
     m_pendingResources--;
     disconnect(static_cast<cResource*>(sender()), &cResource::registerRdy, this, &cMT310S2dServer::onResourceReady);
-    if(m_pendingResources == 0) {
+    if (m_pendingResources == 0) {
         EthSettingsPtr ethSettings = m_settings->getEthSettings();
         m_protoBufServer.startServer(ethSettings->getPort(EthSettings::protobufserver));
         if (ethSettings->isSCPIactive())
@@ -335,7 +335,7 @@ void cMT310S2dServer::SetFASync()
 void cMT310S2dServer::enableClampInterrupt()
 {
     quint16 maskToAdd = (1 << clampstatusInterrupt);
-    if(m_ctrlFactory->getCriticalStatusController()->writeIntMask(m_atmelInterruptMask | maskToAdd) == ZeraMControllerIo::cmddone) {
+    if (m_ctrlFactory->getCriticalStatusController()->writeIntMask(m_atmelInterruptMask | maskToAdd) == ZeraMControllerIo::cmddone) {
         m_atmelInterruptMask |= maskToAdd;
     }
     else {
@@ -377,7 +377,7 @@ void cMT310S2dServer::MTIntHandler()
             updateI2cDevicesConnected();
         }
         quint16 knownMaskBits = (1 << clampstatusInterrupt);
-        if((stat & ~knownMaskBits) > 0) {
+        if ((stat & ~knownMaskBits) > 0) {
             qWarning("cMT310S2dServer::MTIntHandler: unknown bits in critical status mask: %04x!", stat);
         }
     }

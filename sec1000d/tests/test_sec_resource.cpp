@@ -55,8 +55,8 @@ void test_sec_resource::setSecChannelsForAClient()
     QStringList channelsSet = returnString.split(";");
 
     QList<SecChannel*> secChannels = m_secResource->getECalcChannelList();
-    for(SecChannel *secCh : secChannels) {
-        if(channelsSet.contains(secCh->getName()))
+    for (SecChannel *secCh : secChannels) {
+        if (channelsSet.contains(secCh->getName()))
             QVERIFY(!secCh->isfree());
         else
             QVERIFY(secCh->isfree());
@@ -70,7 +70,7 @@ void test_sec_resource::setAndFreeSecChannelsForAClient()
     QCOMPARE(returnString, ZSCPI::scpiAnswer[ZSCPI::ack]);
 
     QList<SecChannel*> secChannels = m_secResource->getECalcChannelList();
-    for(SecChannel *secCh : secChannels)
+    for (SecChannel *secCh : secChannels)
         QVERIFY(secCh->isfree());
 }
 
@@ -89,8 +89,8 @@ void test_sec_resource::setSecChannelsForMultipleClientsFreeOneClient()
     sendScpiCommand(nullptr, QByteArray(1, '3'), freeResourcesCommand);
 
     QList<SecChannel*> secChannels = m_secResource->getECalcChannelList();
-    for(SecChannel *secCh : secChannels) {
-        if(channelsToBeFreed.contains(secCh->getName()))
+    for (SecChannel *secCh : secChannels) {
+        if (channelsToBeFreed.contains(secCh->getName()))
             QVERIFY(secCh->isfree());
         else
             QVERIFY(!secCh->isfree());
@@ -104,7 +104,7 @@ void test_sec_resource::setSecChannelsForMultipleClientsOnePeerFreePeer()
     sendScpiCommand(&peer, QByteArray(1, '2'), setFourResourcesCommand);
     QVERIFY(m_secResource->freeChannelsForThisPeer(&peer));
     QList<SecChannel*> secChannels = m_secResource->getECalcChannelList();
-    for(SecChannel *secCh : secChannels)
+    for (SecChannel *secCh : secChannels)
         QVERIFY(secCh->isfree());
 }
 
@@ -122,8 +122,8 @@ void test_sec_resource::setSecChannelsForMultipleClientsMultiplePeersFreeOnePeer
 
     QStringList channelsToBeFreed = channelsSet.split(";");
     QList<SecChannel*> secChannels = m_secResource->getECalcChannelList();
-    for(SecChannel *secCh : secChannels) {
-        if(channelsToBeFreed.contains(secCh->getName()))
+    for (SecChannel *secCh : secChannels) {
+        if (channelsToBeFreed.contains(secCh->getName()))
             QVERIFY(secCh->isfree());
         else
             QVERIFY(!secCh->isfree());

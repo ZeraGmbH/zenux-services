@@ -7,7 +7,7 @@ QString XmlHelperForTest::loadXml(QString xmlFile)
 {
     QFile file(xmlFile);
     QDomDocument doc;
-    if(!file.open(QFile::ReadOnly))
+    if (!file.open(QFile::ReadOnly))
         return QString();
     doc.setContent(&file);
     return doc.toString(-1).replace("\n", "");
@@ -19,7 +19,7 @@ QString XmlHelperForTest::prettify(QString xml)
     const QStringList listXmlQuickAndDirty = xml.split(multiDocSeparator, Qt::SkipEmptyParts);
 
     QMap<QString, QString> sorted;
-    for(QString xmlSingle : listXmlQuickAndDirty) {
+    for (QString xmlSingle : listXmlQuickAndDirty) {
         xmlSingle = multiDocSeparator + xmlSingle;
         QDomDocument doc;
         doc.setContent(xmlSingle);
@@ -30,7 +30,7 @@ QString XmlHelperForTest::prettify(QString xml)
     }
 
     QString prettyTotal;
-    for(auto iter=sorted.cbegin(); iter!=sorted.cend(); iter++) {
+    for (auto iter=sorted.cbegin(); iter!=sorted.cend(); iter++) {
         QDomDocument doc;
         doc.setContent(iter.value());
         prettyTotal += doc.toString(4);
@@ -58,9 +58,9 @@ QString XmlHelperForTest::removeChecksumDependentEntriesFromXml(QString xml)
 {
     static QRegularExpression regexDate("<Chksum>.*<\\/Chksum>");
     QString emptyChksum = "<Chksum/>";
-    if(xml.contains(regexDate))
+    if (xml.contains(regexDate))
         xml = xml.replace(regexDate, "<Chksum>nochksum</Chksum>");
-    else if(xml.contains(emptyChksum))
+    else if (xml.contains(emptyChksum))
         xml = xml.replace(emptyChksum, "<Chksum>nochksum</Chksum>");
     return xml;
 }

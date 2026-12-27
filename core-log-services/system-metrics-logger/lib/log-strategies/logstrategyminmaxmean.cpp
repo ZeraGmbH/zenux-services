@@ -11,12 +11,12 @@ LogStrategyMinMaxMean::LogStrategyMinMaxMean(int valuesTillLog, QString valueLab
 void LogStrategyMinMaxMean::addValue(float newValue)
 {
     QList<float> valuesForLog = m_logCollector.addValueAndReturnIfFull(newValue);
-    if(valuesForLog.size()) {
+    if (valuesForLog.size()) {
         float min = *std::min_element(valuesForLog.begin(), valuesForLog.end());
         float max = *std::max_element(valuesForLog.begin(), valuesForLog.end());
         float mean = std::accumulate(valuesForLog.begin(), valuesForLog.end(), 0.0)/valuesForLog.size();
         QString unitString;
-        if(!m_unitLabel.isEmpty())
+        if (!m_unitLabel.isEmpty())
             unitString = QString(" (%1)").arg(m_unitLabel);
         QString logString = QString("%1%2 min: %3, max: %4, mean: %5").
                             arg(m_valueLabel, unitString).

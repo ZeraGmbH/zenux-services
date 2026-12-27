@@ -131,11 +131,11 @@ bool cClamp::exportClampAdjData(QDateTime dateTimeWrite)
     stream << m_sVersion; // version
     stream << m_sSerial; //  serial
     stream << m_AdjDateTime.toString(Qt::TextDate); // date, time
-    for(auto range : qAsConst(m_ranges.m_rangeList)) {
+    for (auto range : qAsConst(m_ranges.m_rangeList)) {
         stream << range->getRangeName();
         range->getJustData()->getAdjGroupData().toStream(stream);
     }
-    for(auto range : qAsConst(m_ranges.m_rangeListSecondary)) {
+    for (auto range : qAsConst(m_ranges.m_rangeListSecondary)) {
         stream << range->getRangeName();
         range->getJustData()->getAdjGroupData().toStream(stream);
     }
@@ -145,7 +145,7 @@ bool cClamp::exportClampAdjData(QDateTime dateTimeWrite)
 
 bool cClamp::importClampAdjData()
 {
-    if(m_adjReadWrite.readData()) {
+    if (m_adjReadWrite.readData()) {
         QByteArray ba = m_adjReadWrite.getData();
         QDataStream stream(&ba, QIODevice::ReadOnly);
         stream.setVersion(QDataStream::Qt_5_4);
@@ -184,7 +184,7 @@ bool cClamp::importClampAdjData()
 
 QString cClamp::exportXMLString(int indent)
 {
-    if(!isValidType()) // Hmm: Why other than ClampTypeStatics::isValidClampType???
+    if (!isValidType()) // Hmm: Why other than ClampTypeStatics::isValidClampType???
         return QString();
 
     QDomDocument justqdom (QString("ClampAdjustmentData"));
@@ -231,10 +231,10 @@ QString cClamp::exportXMLString(int indent)
     QDomElement typeTag = justqdom.createElement( "Sense");
     adjtag.appendChild(typeTag);
 
-    for(auto range : qAsConst(m_ranges.m_rangeList)) {
+    for (auto range : qAsConst(m_ranges.m_rangeList)) {
         exportRangeXml(justqdom, typeTag, range);
     }
-    for(auto range : qAsConst(m_ranges.m_rangeListSecondary)) {
+    for (auto range : qAsConst(m_ranges.m_rangeListSecondary)) {
         exportRangeXml(justqdom, typeTag, range);
     }
     return justqdom.toString(indent);
@@ -257,7 +257,7 @@ bool cClamp::importXMLDocumentStatic(QDomDocument *qdomdoc, bool ignoreType,
 {
     QDateTime DateTime; // useless - TBD
     QDomDocumentType TheDocType = qdomdoc->doctype ();
-    if(TheDocType.name() != QString("ClampAdjustmentData")) {
+    if (TheDocType.name() != QString("ClampAdjustmentData")) {
         qCritical("justdata import, wrong xml documentype");
         return false;
     }
@@ -403,14 +403,14 @@ quint8 cClamp::getAdjStatus()
     // have an empty range list. To avoid reporting them
     // hey I can't do anything for you but I am adjusted,
     // bail out early
-    if(m_ranges.m_rangeList.count() == 0) {
+    if (m_ranges.m_rangeList.count() == 0) {
         return Adjustment::notAdjusted;
     }
 
     quint8 stat = 255;
-    for(auto range : qAsConst(m_ranges.m_rangeList))
+    for (auto range : qAsConst(m_ranges.m_rangeList))
         stat &= range->getAdjustmentStatus80Mask();
-    for(auto range : qAsConst(m_ranges.m_rangeListSecondary))
+    for (auto range : qAsConst(m_ranges.m_rangeListSecondary))
         stat &= range->getAdjustmentStatus80Mask();
     if ((stat & Adjustment::AdjustedMask)== 0)
         return Adjustment::notAdjusted;
@@ -423,7 +423,7 @@ void cClamp::initClamp(quint8 type)
     m_nType = type;
     m_ranges = ClampRangeFactory::createRanges(type, m_scpiInterface, m_pSenseInterface, getChannelName(), m_nCtrlChannelSecondary);
 
-    if(!m_ranges.m_rangeList.isEmpty() || !m_ranges.m_rangeListSecondary.isEmpty())
+    if (!m_ranges.m_rangeList.isEmpty() || !m_ranges.m_rangeListSecondary.isEmpty())
         qInfo("Clamp type: %s", qPrintable(ClampTypeBasics::getClampTypeName(type)));
     else
         qCritical("Unkown clamp type %u - no ranges set!", type);
@@ -433,17 +433,17 @@ void cClamp::initClamp(quint8 type)
 void cClamp::addSense()
 {
     m_pSenseInterface->getChannel(getChannelName())->addRangeList(m_ranges.m_rangeList);
-    if(!m_ranges.m_channelNameSecondary.isEmpty())
+    if (!m_ranges.m_channelNameSecondary.isEmpty())
         m_pSenseInterface->getChannel(m_ranges.m_channelNameSecondary)->addRangeList(m_ranges.m_rangeListSecondary);
 }
 
 void cClamp::addSenseInterface()
 {
-    for(SenseRangeCommon *range : qAsConst(m_ranges.m_rangeList)) {
+    for (SenseRangeCommon *range : qAsConst(m_ranges.m_rangeList)) {
         range->initSCPIConnection(QString("SENSE:%1").arg(getChannelName()));
         connect(range, &SenseRangeCommon::cmdExecutionDone, this, &cClamp::cmdExecutionDone);
     }
-    for(SenseRangeCommon *range : qAsConst(m_ranges.m_rangeListSecondary)) {
+    for (SenseRangeCommon *range : qAsConst(m_ranges.m_rangeListSecondary)) {
         range->initSCPIConnection(QString("SENSE:%1").arg(m_ranges.m_channelNameSecondary));
         connect(range, &SenseRangeCommon::cmdExecutionDone, this, &cClamp::cmdExecutionDone);
     }
@@ -452,7 +452,7 @@ void cClamp::addSenseInterface()
 void cClamp::addSystAdjInterface()
 {
     addSystAdjInterfaceChannel(getChannelName());
-    if(!m_ranges.m_channelNameSecondary.isEmpty()) {
+    if (!m_ranges.m_channelNameSecondary.isEmpty()) {
         addSystAdjInterfaceChannel(m_ranges.m_channelNameSecondary);
     }
 }
@@ -487,10 +487,10 @@ SenseRangeCommon *cClamp::getRange(const QString &name)
 
 SenseRangeCommon *cClamp::getRangeStatic(const QString &name, const ClampRangeSet &ranges)
 {
-    for(SenseRangeCommon *range : ranges.m_rangeList)
+    for (SenseRangeCommon *range : ranges.m_rangeList)
         if (range->getRangeName() == name)
             return range;
-    for(SenseRangeCommon *range : ranges.m_rangeListSecondary)
+    for (SenseRangeCommon *range : ranges.m_rangeListSecondary)
         if (range->getRangeName() == name)
             return range;
     return nullptr;
@@ -498,19 +498,19 @@ SenseRangeCommon *cClamp::getRangeStatic(const QString &name, const ClampRangeSe
 
 void cClamp::removeAllRanges()
 {
-    if(m_pSenseInterface) {
+    if (m_pSenseInterface) {
         // first we remove the already set ranges
         m_pSenseInterface->getChannel(getChannelName())->removeRangeList(m_ranges.m_rangeList);
-        if(!m_ranges.m_channelNameSecondary.isEmpty()) {
+        if (!m_ranges.m_channelNameSecondary.isEmpty()) {
             m_pSenseInterface->getChannel(m_ranges.m_channelNameSecondary)->removeRangeList(m_ranges.m_rangeListSecondary);
         }
     }
     // then we delete them what automatically destroys their interfaces
-    for(auto* range : qAsConst(m_ranges.m_rangeList)) {
+    for (auto* range : qAsConst(m_ranges.m_rangeList)) {
         delete range; // the ClampSenseRange objects will also remove their interfaces including that for adjustment data
     }
     m_ranges.m_rangeList.clear();
-    for(auto* range : qAsConst(m_ranges.m_rangeListSecondary)) {
+    for (auto* range : qAsConst(m_ranges.m_rangeListSecondary)) {
         delete range;
     }
     m_ranges.m_rangeListSecondary.clear();
@@ -529,7 +529,7 @@ void cClamp::exportRangeXml(QDomDocument &justqdom, QDomElement &typeTag, SenseR
 
     QDomElement gpotag;
     const QStringList listAdjTypes = QStringList() << "Gain" << "Phase" << "Offset";
-    for(const auto &adjType : listAdjTypes) {
+    for (const auto &adjType : listAdjTypes) {
         gpotag = justqdom.createElement(adjType);
         rtag.appendChild(gpotag);
         AdjDataItemScpi* adjDataInterface = range->getJustData()->getAdjInterface(adjType);

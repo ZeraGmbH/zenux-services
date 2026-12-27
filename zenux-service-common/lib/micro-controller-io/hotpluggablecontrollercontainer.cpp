@@ -12,26 +12,26 @@ void HotPluggableControllerContainer::startActualizeEmobControllers(quint16 bitm
                                                                     int msWaitForApplicationStart)
 {
     const auto channelsSettings = senseSettings->getChannelSettings();
-    for(const auto channelSettings : channelsSettings) {
+    for (const auto channelSettings : channelsSettings) {
         int ctrlChannel = channelSettings->m_nCtrlChannel;
         qint8 plugBitNo = channelSettings->m_nPluggedBit;
-        if(plugBitNo < 0)
+        if (plugBitNo < 0)
             continue;
         quint16 bmask = (1 << plugBitNo);
         if (bitmaskAvailable & bmask) {
-            if(!isChannelKnown(ctrlChannel))
+            if (!isChannelKnown(ctrlChannel))
                 startAddingController(ctrlChannel, channelSettings, msWaitForApplicationStart);
         }
         else {
-            if(m_ChannelsWithoutController.contains(ctrlChannel)) {
+            if (m_ChannelsWithoutController.contains(ctrlChannel)) {
                 qInfo("Remove no-controller (clamp) on channel %i", ctrlChannel);
                 m_ChannelsWithoutController.remove(ctrlChannel);
             }
-            if(m_pendingBootloaderStoppers.contains(ctrlChannel)) {
+            if (m_pendingBootloaderStoppers.contains(ctrlChannel)) {
                 qInfo("Remove pending/not yet booted controller on channel %i", ctrlChannel);
                 m_pendingBootloaderStoppers.remove(ctrlChannel);
             }
-            if(m_controllers.contains(ctrlChannel)) {
+            if (m_controllers.contains(ctrlChannel)) {
                 qInfo("Remove controller on channel %i", ctrlChannel);
                 m_controllers.remove(ctrlChannel);
                 emit sigControllersChanged();
@@ -73,7 +73,7 @@ bool HotPluggableControllerContainer::isChannelKnown(int ctrlChannel)
 void HotPluggableControllerContainer::onBootloaderStopAssumed(int ctrlChannel)
 {
     qInfo("Bootloader assumed inactive now on channel %i.", ctrlChannel);
-    if(m_pendingBootloaderStoppers.contains(ctrlChannel)) {
+    if (m_pendingBootloaderStoppers.contains(ctrlChannel)) {
         qint8 muxChannelNo = m_pendingBootloaderStoppers[ctrlChannel].m_nMuxChannelNo;
         qInfo("Read controller version on channel %i / mux channel %i...", ctrlChannel, muxChannelNo);
         I2cCtrlCommonInfoPtrShared commonCtrl = m_ctrlFactory->getCommonInfoController(
@@ -82,14 +82,14 @@ void HotPluggableControllerContainer::onBootloaderStopAssumed(int ctrlChannel)
         PendingChannelInfo channelInfo = m_pendingBootloaderStoppers.take(ctrlChannel);
         QString version;
         ZeraMControllerIo::atmelRM result = commonCtrl->readCTRLVersion(version);
-        if(result == ZeraMControllerIo::cmddone && !version.isEmpty()) {
+        if (result == ZeraMControllerIo::cmddone && !version.isEmpty()) {
             qInfo("Version %s read for controller channel %i / mux channel %i",
                   qPrintable(version), ctrlChannel, muxChannelNo);
             I2cCtrlEMOBPtr emobCtrl = m_ctrlFactory->getEmobController(muxChannelNo);
             if (emobCtrl) {
                 QString instrumentSubType;
                 result = emobCtrl->readEmobInstrumentSubType(instrumentSubType);
-                if(result == ZeraMControllerIo::cmddone && !instrumentSubType.isEmpty()) {
+                if (result == ZeraMControllerIo::cmddone && !instrumentSubType.isEmpty()) {
                     qInfo("Instrument type read: '%s'. Add controller on channel %i / mux channel %i",
                           qPrintable(instrumentSubType), ctrlChannel, muxChannelNo);
                     HotControllers controllers{commonCtrl, emobCtrl};

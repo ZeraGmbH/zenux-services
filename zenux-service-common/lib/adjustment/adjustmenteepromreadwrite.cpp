@@ -31,7 +31,7 @@ bool AdjustmentEepromReadWrite::readData()
 bool AdjustmentEepromReadWrite::readDataCached(const QString &cacheFileName)
 {
     qInfo("Read adjustment data...");
-    if(m_adjDataReadIsValid) {
+    if (m_adjDataReadIsValid) {
         qInfo("Adjustment data was not changed since last valid read. No read necessary.");
         return true;
     }
@@ -39,15 +39,15 @@ bool AdjustmentEepromReadWrite::readDataCached(const QString &cacheFileName)
     QByteArray ba;
     quint32 sizeRead;
     bool readOk = false;
-    if(readSizeAndChecksum(sizeRead)) {
-        if(readAllAndValidateFromCache(ba, sizeRead, cacheFileName))
+    if (readSizeAndChecksum(sizeRead)) {
+        if (readAllAndValidateFromCache(ba, sizeRead, cacheFileName))
             readOk = true;
-        else if(readAllAndValidateFromChip(ba, sizeRead)) {
+        else if (readAllAndValidateFromChip(ba, sizeRead)) {
             readOk = true;
             writeRawDataToCache(ba, cacheFileName);
         }
     }
-    if(readOk) {
+    if (readOk) {
         m_adjData = ba;
         m_adjDataReadIsValid = true;
     }
@@ -98,7 +98,7 @@ bool AdjustmentEepromReadWrite::readSizeAndChecksum(quint32 &sizeRead)
     QByteArray ba;
     ba.resize(headerLen);
     int bytesRead = m_adjMemory->ReadData(ba.data(), headerLen, 0);
-    if(bytesRead != headerLen) {
+    if (bytesRead != headerLen) {
         qCritical("Error on flash read: expected: %i / read %i", headerLen, bytesRead);
         return false;
     }
@@ -106,7 +106,7 @@ bool AdjustmentEepromReadWrite::readSizeAndChecksum(quint32 &sizeRead)
     bastream.setVersion(QDataStream::Qt_5_4);
     bastream >> sizeRead >> m_checksum;
     quint32 memSize = m_adjMemory->getByteSize();
-    if(sizeRead > memSize) {
+    if (sizeRead > memSize) {
         qWarning("EEPROM size wanted: %u is larger than available %u - fresh EEPROM?", sizeRead, memSize);
         return false;
     }
@@ -129,7 +129,7 @@ bool AdjustmentEepromReadWrite::readAllAndValidateFromChip(QByteArray &ba, quint
     // * after write: checksum as calculated...
     setChecksumInBuffer(ba, 0);
     quint16 checksum = qChecksum(ba.data(), ba.size());
-    if(checksum != m_checksum) {
+    if (checksum != m_checksum) {
         qWarning("Chip adjustment data has incorrect checksum: expected 0x%04X / found 0x%04X", m_checksum, checksum);
         return false;
     }
@@ -139,16 +139,16 @@ bool AdjustmentEepromReadWrite::readAllAndValidateFromChip(QByteArray &ba, quint
 
 bool AdjustmentEepromReadWrite::readAllAndValidateFromCache(QByteArray &ba, quint32 size, const QString &cacheFileName)
 {
-    if(cacheFileName.isEmpty())
+    if (cacheFileName.isEmpty())
         return false;
     qInfo("Try read adjustment data from cache...");
     QFile cacheFile(getCacheFullFileName(cacheFileName));
-    if(cacheFile.open(QIODevice::ReadOnly)) {
+    if (cacheFile.open(QIODevice::ReadOnly)) {
         QByteArray cacheData = cacheFile.readAll();
-        if(size == (quint32)cacheData.size()) {
+        if (size == (quint32)cacheData.size()) {
             setChecksumInBuffer(cacheData, 0);
             quint16 checksum = qChecksum(cacheData.data(), cacheData.size());
-            if(checksum == m_checksum) {
+            if (checksum == m_checksum) {
                 qInfo("Read adjustment data from cache passed.");
                 setChecksumInBuffer(cacheData, checksum);
                 ba = cacheData;
@@ -174,20 +174,20 @@ bool AdjustmentEepromReadWrite::writeRawDataToChip(QByteArray &ba)
 
 void AdjustmentEepromReadWrite::writeRawDataToCache(QByteArray ba, const QString &cacheFileName)
 {
-    if(cacheFileName.isEmpty())
+    if (cacheFileName.isEmpty())
         return;
     qInfo("Write adjustment cache file...");
     QDir dir;
-    if(!dir.mkpath(m_cachePath)) {
+    if (!dir.mkpath(m_cachePath)) {
         qWarning("Could not create cache path %s!", qPrintable(m_cachePath));
         return;
     }
     QString fullFileName = getCacheFullFileName(cacheFileName);
     QFile::remove(fullFileName); // cache files are read-only
     QFile file(fullFileName);
-    if(file.open(QIODevice::WriteOnly)) {
+    if (file.open(QIODevice::WriteOnly)) {
         setCountAndChecksum(ba);
-        if(file.write(ba) == ba.size())
+        if (file.write(ba) == ba.size())
             qInfo("Adjustment cache file written sucessfully.");
         else
             qWarning("Adjustment cache was not written completely!");

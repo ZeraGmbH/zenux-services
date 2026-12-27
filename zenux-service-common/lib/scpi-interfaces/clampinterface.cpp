@@ -44,7 +44,7 @@ cClamp *cClampInterface::addClamp(const SenseSystem::cChannelSettings *chSetting
     m_clampHash[chSettings->m_nameMx] = clamp;
     qInfo("Add clamp ranges for \"%s\"", qPrintable(chSettings->m_sAlias1));
     const QString channelMNameSecondary = clamp->getChannelNameSecondary();
-    if(!channelMNameSecondary.isEmpty()) {
+    if (!channelMNameSecondary.isEmpty()) {
         m_clampSecondarySet.insert(channelMNameSecondary);
         qInfo("Add secondary clamp ranges for \"%s\"", qPrintable(m_senseSettings->findChannelSettingByMxName(channelMNameSecondary)->m_sAlias1));
     }
@@ -55,7 +55,7 @@ cClamp *cClampInterface::addClamp(const SenseSystem::cChannelSettings *chSetting
 QString cClampInterface::exportXMLString(int indent)
 {
     QString xmlTotal;
-    for(auto clamp : qAsConst(m_clampHash)) {
+    for (auto clamp : qAsConst(m_clampHash)) {
         QString xmlClamp = clamp->exportXMLString(indent);
         xmlTotal.append(xmlClamp);
     }
@@ -70,7 +70,7 @@ cClamp *cClampInterface::tryAddClamp(const SenseSystem::cChannelSettings *chSett
         {m_i2cSettings->getDeviceNode(), m_i2cSettings->getI2CAdress(i2cSettings::muxerI2cAddress)},
         chSettings->m_nMuxChannelNo);
 
-    if(adjMemory->isMemoryPlugged()) // ignore other than flash
+    if (adjMemory->isMemoryPlugged()) // ignore other than flash
         return addClamp(chSettings, std::move(adjMemory));
 
     qInfo("Not a clamp on %s", qPrintable(chSettings->m_sAlias1));
@@ -85,7 +85,7 @@ void cClampInterface::handleClampDisconnected(const QString &channelName, const 
         cClamp* clamp = m_clampHash.take(channelName);
         qInfo("Remove clamp channel \"%s\"/%i", qPrintable(channelName), ctrlChannel);
         QString channelNameSecondary = clamp->getChannelNameSecondary();
-        if(!channelNameSecondary.isEmpty())
+        if (!channelNameSecondary.isEmpty())
             m_clampSecondarySet.remove(channelNameSecondary);
         generateAndNotifyClampChannelList();
         delete clamp;
@@ -98,15 +98,15 @@ void cClampInterface::actualizeClampStatus(quint16 devConnectedMask)
 {
     quint16 clChange = devConnectedMask ^ m_nClampStatus; // now we know which clamps changed
     const auto channelsSettings = m_senseSettings->getChannelSettings();
-    for(const auto channelSettings : channelsSettings) {
+    for (const auto channelSettings : channelsSettings) {
         int ctrlChannel = channelSettings->m_nCtrlChannel;
 
         QString channelName = m_pSenseInterface->getChannelByCtrlChannelNo(ctrlChannel); // sense interface can change name (REF)!
-        if(channelName.isEmpty())
+        if (channelName.isEmpty())
             continue;
 
         qint8 plugBitNo = channelSettings->m_nPluggedBit;
-        if(plugBitNo < 0)
+        if (plugBitNo < 0)
             continue;
 
         quint16 bmask = (1 << plugBitNo);
@@ -165,7 +165,7 @@ QString cClampInterface::writeAllClamps(const QString &scpi)
                 if (enable) {
                     bool done = true;
                     QDateTime now = QDateTime::currentDateTime();
-                    for(auto clamp : qAsConst(m_clampHash))
+                    for (auto clamp : qAsConst(m_clampHash))
                         done = done && clamp->exportClampAdjData(now);
                     if (!done)
                         return ZSCPI::scpiAnswer[ZSCPI::errexec];
@@ -227,7 +227,7 @@ QString cClampInterface::importClampXmls(const QString &allXML, bool computeAndE
                 }
                 else
                     pClamp4Use->importXMLDocument(&justqdom, false); // otherwise clamp type cannot be changed
-                if(computeAndExport) {
+                if (computeAndExport) {
                     m_pSenseInterface->computeSenseAdjData();
                     // then we let it compute its new adjustment coefficients... we simply call senseinterface's compute
                     // command. we compute a little bit to much but this doesn't matter at all

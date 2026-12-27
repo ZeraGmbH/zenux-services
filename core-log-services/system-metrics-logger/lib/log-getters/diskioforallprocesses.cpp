@@ -12,14 +12,14 @@ DiskValuesProcesses DiskIoForAllProcesses::getValue()
     QVector<int> pids = ProcPidDecoder::getPids();
     const DiskValuesProcesses currentValues = ProcPidIoDecoder::getPidGroupReadWrites(pids);
     DiskValuesProcesses diffValues;
-    for(auto iter=currentValues.cbegin(); iter!=currentValues.cend(); ++iter) {
+    for (auto iter=currentValues.cbegin(); iter!=currentValues.cend(); ++iter) {
         const int pid = iter.key();
         const auto values = iter.value();
-        if(m_lastValues.contains(pid)) {
+        if (m_lastValues.contains(pid)) {
             DiskValues setVal;
-            if(values.bytesRead > m_lastValues[pid].bytesRead)
+            if (values.bytesRead > m_lastValues[pid].bytesRead)
                 setVal.bytesRead = values.bytesRead - m_lastValues[pid].bytesRead;
-            if(values.bytesWritten > m_lastValues[pid].bytesWritten)
+            if (values.bytesWritten > m_lastValues[pid].bytesWritten)
                 setVal.bytesWritten = values.bytesWritten - m_lastValues[pid].bytesWritten;
             diffValues[pid] = setVal;
         }

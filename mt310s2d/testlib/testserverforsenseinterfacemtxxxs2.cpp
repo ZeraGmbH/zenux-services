@@ -16,7 +16,7 @@ TestServerForSenseInterfaceMtxxxs2::TestServerForSenseInterfaceMtxxxs2(const Abs
 {
     Q_INIT_RESOURCE(regression_data_adj_calc);
     PermissionFunctions::setPermissionCtrlFactory(ctrlFactory);
-    if(systemInfoMock)
+    if (systemInfoMock)
         m_systemInfo = std::make_unique<Mt310s2SystemInfoMock>(ctrlFactory);
     else
         m_systemInfo = std::make_unique<Mt310s2SystemInfo>(ctrlFactory);

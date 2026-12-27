@@ -22,7 +22,7 @@ void MtXXXs2SenseChannel::refreshNotifierForActualRange()
 {
     quint8 rSelCode;
     if (m_ctrlFactory->getRangesController()->readRange(m_settings.m_nCtrlChannel, rSelCode) == ZeraMControllerIo::cmddone ) {
-        for(auto range : qAsConst(m_RangeList)) {
+        for (auto range : qAsConst(m_RangeList)) {
             if ( (range->getSelCode() == rSelCode) && (range->getAvail())) {
                 notifierSenseChannelRange = range->getRangeName();
                 return;

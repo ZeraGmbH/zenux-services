@@ -10,7 +10,7 @@ TestServerForSenseInterfaceCom5003::TestServerForSenseInterfaceCom5003(const Abs
     TestPcbServer(serviceNameForAlternateDevice, tcpNetworkFactory)
 {
     PermissionFunctions::setPermissionCtrlFactory(ctrlFactory);
-    if(systemInfoMock)
+    if (systemInfoMock)
         m_systemInfo = std::make_unique<TestSystemInfo>(ctrlFactory);
     else
         m_systemInfo = std::make_unique<SystemInfo>(ctrlFactory);

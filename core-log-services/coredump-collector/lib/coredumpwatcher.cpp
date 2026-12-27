@@ -20,9 +20,9 @@ void CoreDumpWatcher::startWatching()
                         QFileDevice::ReadGroup | QFileDevice::ExeGroup);
     file.close();
     QDir coreDumpDir(m_coreDumpDir);
-    if(!coreDumpDir.exists())
+    if (!coreDumpDir.exists())
         qWarning("Input coredump dir %s, does not exist!", qPrintable(m_coreDumpDir));
-    if(m_watcher.addPath(m_coreDumpDir)) {
+    if (m_watcher.addPath(m_coreDumpDir)) {
         connect(&m_watcher, &QFileSystemWatcher::directoryChanged, this, &CoreDumpWatcher::newCoreDumpFound);
         qInfo("Watching dir %s", qPrintable(m_coreDumpDir));
         newCoreDumpFound(m_coreDumpDir);
@@ -35,13 +35,13 @@ void CoreDumpWatcher::newCoreDumpFound(const QString &path)
 {
     QDir coreDumpDir(path);
     QFileInfoList filesInDir(coreDumpDir.entryInfoList(QDir::NoDotAndDotDot | QDir::Files));
-    for(auto &entry:filesInDir) {
+    for (auto &entry:filesInDir) {
         int userId = extractUserId(entry.fileName());
-        if(m_userIdsToWatch.contains(userId)) {
+        if (m_userIdsToWatch.contains(userId)) {
             QString absoluteFilePath = entry.absoluteFilePath();
             QString cmd = QString("mv %1 %2").arg(absoluteFilePath, m_outputDir + "/");
-            if(system(qPrintable(cmd)) == 0) {
-                if(fixPermissions(m_outputDir + "/" + entry.fileName())) {
+            if (system(qPrintable(cmd)) == 0) {
+                if (fixPermissions(m_outputDir + "/" + entry.fileName())) {
                     qInfo("Successfully moved core file from %s to %s",
                           qPrintable(absoluteFilePath),qPrintable(m_outputDir));
                     QMetaObject::invokeMethod(this,
@@ -59,7 +59,7 @@ void CoreDumpWatcher::newCoreDumpFound(const QString &path)
 bool CoreDumpWatcher::fixPermissions(const QString &filePath)
 {
     QFile file(filePath);
-    if(file.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner |
+    if (file.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner |
                             QFileDevice::ReadOther | QFileDevice::WriteOther |
                             QFileDevice::ReadGroup))
         return true;
@@ -70,7 +70,7 @@ bool CoreDumpWatcher::fixPermissions(const QString &filePath)
 int CoreDumpWatcher::extractUserId(const QString &fileName)
 {
     QStringList splitString = fileName.split(".");
-    if(splitString.count() > 3)
+    if (splitString.count() > 3)
         return splitString[2].toInt();
     qWarning("Cannot extractUserId from %s", qPrintable(fileName));
     return -1;

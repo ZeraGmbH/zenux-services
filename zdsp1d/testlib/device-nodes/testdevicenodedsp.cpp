@@ -79,7 +79,7 @@ bool TestDeviceNodeDsp::write(ulong adr, const char *buf, int len)
 int TestDeviceNodeDsp::read(char *buf, int len)
 {
     // make results at least reproducable
-    for(int i=0; i<len; i++) {
+    for (int i=0; i<len; i++) {
         char value = 0;
         if (!m_nextResponses.isEmpty())
             value = m_nextResponses.takeFirst();

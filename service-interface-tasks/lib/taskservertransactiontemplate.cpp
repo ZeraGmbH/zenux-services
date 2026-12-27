@@ -17,7 +17,7 @@ void TaskServerTransactionTemplate::start()
 
 void TaskServerTransactionTemplate::onServerAnswer(quint32 msgnr, quint8 reply, const QVariant &answer)
 {
-    if(m_msgnr == msgnr) {
+    if (m_msgnr == msgnr) {
         bool ok = (reply == ack);
         if (ok)
             ok = handleCheckedServerAnswer(answer);

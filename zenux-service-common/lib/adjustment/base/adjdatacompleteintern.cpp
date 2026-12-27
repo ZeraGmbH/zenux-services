@@ -18,7 +18,7 @@ bool AdjDataCompleteIntern::isChannelRangeAvailable(const QString &channelName, 
 AdjDataRange AdjDataCompleteIntern::getRangeAdjData(const QString &channelName, const QString &rangeName)
 {
     AdjDataRange adjGroup;
-    if(isChannelRangeAvailable(channelName, rangeName))
+    if (isChannelRangeAvailable(channelName, rangeName))
         adjGroup = m_rangeInfosMap[channelName][rangeName];
     return adjGroup;
 }

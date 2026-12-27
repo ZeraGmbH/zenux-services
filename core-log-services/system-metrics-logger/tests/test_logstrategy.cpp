@@ -29,7 +29,7 @@ void test_logstrategy::test_allNaNInput()
         logOutput = log;
     });
     QList<float> values;
-    for(int i=0; i<10;i++)
+    for (int i=0; i<10;i++)
         strat.addValue(qQNaN());
 
     QCOMPARE(logOutput, "foo");
@@ -43,7 +43,7 @@ void test_logstrategy::test_allZeroInput()
         logOutput = log;
     });
     QList<float> values;
-    for(int i=0; i<10;i++)
+    for (int i=0; i<10;i++)
         strat.addValue(0.0);
 
     QCOMPARE(logOutput, "foo (bar) min: 0.0, max: 0.0, mean: 0.0");

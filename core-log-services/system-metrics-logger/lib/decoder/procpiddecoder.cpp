@@ -10,7 +10,7 @@ QVector<int> ProcPidDecoder::getPids()
     for (const QString &entry : entries) {
         bool ok;
         int pid = entry.toInt(&ok);
-        if(ok)
+        if (ok)
             pids.append(pid);
     }
     return pids;

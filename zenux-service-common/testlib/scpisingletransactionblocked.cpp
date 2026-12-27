@@ -48,7 +48,7 @@ QString ScpiSingleTransactionBlocked::sendBlocked(ProtobufMessage::NetMessage &e
                                                   const VeinTcp::AbstractTcpNetworkFactoryPtr &tcpNetworkFactory,
                                                   Zera::ProxyClientPtr proxyClient)
 {
-    if(!proxyClient)
+    if (!proxyClient)
         proxyClient = Zera::Proxy::getInstance()->getConnectionSmart("127.0.0.1", port, tcpNetworkFactory);
     QString bareScpiAnswer;
     QObject::connect(proxyClient.get(), &Zera::ProxyClient::answerAvailable, [&](std::shared_ptr<ProtobufMessage::NetMessage> message) {

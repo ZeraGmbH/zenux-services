@@ -18,7 +18,7 @@ ZeraMControllerIoTemplate::atmelRM I2cCtrlRanges::readRange(quint8 channel, quin
     m_ctrlIo.writeCommand(&CMD, answ, 2);
     quint32 errorMask = m_ctrlIo.getLastErrorMask();
     ZeraMControllerIo::atmelRM ret = errorMask == 0 ? ZeraMControllerIo::cmddone : ZeraMControllerIo::cmdexecfault;
-    if(ret == ZeraMControllerIo::cmddone)
+    if (ret == ZeraMControllerIo::cmddone)
         range = answ[0];
     else
         qWarning("ReadRange failed with ch: %i / mask: %8X failed!",
@@ -32,7 +32,7 @@ ZeraMControllerIoTemplate::atmelRM I2cCtrlRanges::setRange(quint8 channel, quint
     m_ctrlIo.writeCommand(&CMD);
     quint32 errorMask = m_ctrlIo.getLastErrorMask();
     ZeraMControllerIo::atmelRM ret = errorMask == 0 ? ZeraMControllerIo::cmddone : ZeraMControllerIo::cmdexecfault;
-    if(ret != ZeraMControllerIo::cmddone)
+    if (ret != ZeraMControllerIo::cmddone)
         qWarning("SetRange failed with ch: %i / rng: %i / mask: %8X failed!",
                  channel, range, errorMask);
     return ret;

@@ -136,7 +136,7 @@ void test_regression_sec1000::collectServerSends(QList<ServerSendData> &serverSe
 
 void test_regression_sec1000::registerInterruptNotifiers(const QStringList &ecalChannels)
 {
-    for(const QString &ecChannel : ecalChannels) {
+    for (const QString &ecChannel : ecalChannels) {
         // This assembly language was stolen from secmodule (and friends)...
         QString scpi = QString("ECAL:%1:R%2?").arg(ecChannel).arg(ECALCREG::INTREG);
         m_secIFace->registerNotifier(scpi);
@@ -158,9 +158,9 @@ void test_regression_sec1000::prepareInterruptMaskValue(const QStringList &ecalC
     // Wow: In NotificationValue::setValue we learn that notifications are spawned on
     // rising edge of interrupt flags only (makes sense but is hidden to dump readers like
     // me). So hack some rising edges here...
-    for(int ecChannelNum = 0; ecChannelNum<ecalChannels.count(); ecChannelNum++) {
+    for (int ecChannelNum = 0; ecChannelNum<ecalChannels.count(); ecChannelNum++) {
         quint8 halfByteMaskLow = calcNonZeroTestMask(ecChannelNum);
-        if(ecChannelNum % 2 == 0)
+        if (ecChannelNum % 2 == 0)
             interruptResponseValues.append(halfByteMaskLow);
         else {
             quint8 mask = interruptResponseValues[interruptResponseValues.size()-1];
@@ -191,7 +191,7 @@ bool test_regression_sec1000::checkInterruptMasks(const QList<ServerSendData> &r
 quint8 test_regression_sec1000::calcNonZeroTestMask(int ecChannelNum)
 {
     quint8 mask = ecChannelNum & 0x0F;
-    if(mask == 0)
+    if (mask == 0)
         mask = 0x0F;
     return mask;
 }
