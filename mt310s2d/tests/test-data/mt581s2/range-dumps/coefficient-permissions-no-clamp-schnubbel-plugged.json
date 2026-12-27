@@ -1,0 +1,274 @@
+{
+    "m0/UL1": [
+        {
+            "gain": "ack",
+            "name": "250V",
+            "offset": "ack",
+            "phase": "ack"
+        },
+        {
+            "gain": "ack",
+            "name": "8V",
+            "offset": "ack",
+            "phase": "ack"
+        },
+        {
+            "gain": "ack",
+            "name": "100mV",
+            "offset": "ack",
+            "phase": "ack"
+        }
+    ],
+    "m3/IL1": [
+        {
+            "gain": "ack",
+            "name": "100A",
+            "offset": "ack",
+            "phase": "ack"
+        },
+        {
+            "gain": "ack",
+            "name": "50A",
+            "offset": "ack",
+            "phase": "ack"
+        },
+        {
+            "gain": "ack",
+            "name": "25A",
+            "offset": "ack",
+            "phase": "ack"
+        },
+        {
+            "gain": "ack",
+            "name": "10A",
+            "offset": "ack",
+            "phase": "ack"
+        },
+        {
+            "gain": "ack",
+            "name": "5A",
+            "offset": "ack",
+            "phase": "ack"
+        },
+        {
+            "gain": "ack",
+            "name": "2.5A",
+            "offset": "ack",
+            "phase": "ack"
+        },
+        {
+            "gain": "ack",
+            "name": "1.0A",
+            "offset": "ack",
+            "phase": "ack"
+        },
+        {
+            "gain": "ack",
+            "name": "500mA",
+            "offset": "ack",
+            "phase": "ack"
+        },
+        {
+            "gain": "ack",
+            "name": "250mA",
+            "offset": "ack",
+            "phase": "ack"
+        },
+        {
+            "gain": "ack",
+            "name": "100mA",
+            "offset": "ack",
+            "phase": "ack"
+        },
+        {
+            "gain": "ack",
+            "name": "50mA",
+            "offset": "ack",
+            "phase": "ack"
+        },
+        {
+            "gain": "ack",
+            "name": "25mA",
+            "offset": "ack",
+            "phase": "ack"
+        },
+        {
+            "gain": "ack",
+            "name": "10mA",
+            "offset": "ack",
+            "phase": "ack"
+        },
+        {
+            "gain": "ack",
+            "name": "8V",
+            "offset": "ack",
+            "phase": "ack"
+        },
+        {
+            "gain": "ack",
+            "name": "5V",
+            "offset": "ack",
+            "phase": "ack"
+        },
+        {
+            "gain": "ack",
+            "name": "2V",
+            "offset": "ack",
+            "phase": "ack"
+        },
+        {
+            "gain": "ack",
+            "name": "1V",
+            "offset": "ack",
+            "phase": "ack"
+        },
+        {
+            "gain": "ack",
+            "name": "500mV",
+            "offset": "ack",
+            "phase": "ack"
+        },
+        {
+            "gain": "ack",
+            "name": "200mV",
+            "offset": "ack",
+            "phase": "ack"
+        },
+        {
+            "gain": "ack",
+            "name": "100mV",
+            "offset": "ack",
+            "phase": "ack"
+        },
+        {
+            "gain": "ack",
+            "name": "50mV",
+            "offset": "ack",
+            "phase": "ack"
+        },
+        {
+            "gain": "ack",
+            "name": "20mV",
+            "offset": "ack",
+            "phase": "ack"
+        },
+        {
+            "gain": "ack",
+            "name": "10mV",
+            "offset": "ack",
+            "phase": "ack"
+        },
+        {
+            "gain": "ack",
+            "name": "5mV",
+            "offset": "ack",
+            "phase": "ack"
+        },
+        {
+            "gain": "ack",
+            "name": "2mV",
+            "offset": "ack",
+            "phase": "ack"
+        }
+    ],
+    "m6/UAUX": [
+        {
+            "gain": "ack",
+            "name": "250V",
+            "offset": "ack",
+            "phase": "ack"
+        },
+        {
+            "gain": "ack",
+            "name": "8V",
+            "offset": "ack",
+            "phase": "ack"
+        },
+        {
+            "gain": "ack",
+            "name": "100mV",
+            "offset": "ack",
+            "phase": "ack"
+        }
+    ],
+    "m7/IAUX": [
+        {
+            "gain": "ack",
+            "name": "0A",
+            "offset": "ack",
+            "phase": "ack"
+        },
+        {
+            "gain": "ack",
+            "name": "8V",
+            "offset": "ack",
+            "phase": "ack"
+        },
+        {
+            "gain": "ack",
+            "name": "5V",
+            "offset": "ack",
+            "phase": "ack"
+        },
+        {
+            "gain": "ack",
+            "name": "2V",
+            "offset": "ack",
+            "phase": "ack"
+        },
+        {
+            "gain": "ack",
+            "name": "1V",
+            "offset": "ack",
+            "phase": "ack"
+        },
+        {
+            "gain": "ack",
+            "name": "500mV",
+            "offset": "ack",
+            "phase": "ack"
+        },
+        {
+            "gain": "ack",
+            "name": "200mV",
+            "offset": "ack",
+            "phase": "ack"
+        },
+        {
+            "gain": "ack",
+            "name": "100mV",
+            "offset": "ack",
+            "phase": "ack"
+        },
+        {
+            "gain": "ack",
+            "name": "50mV",
+            "offset": "ack",
+            "phase": "ack"
+        },
+        {
+            "gain": "ack",
+            "name": "20mV",
+            "offset": "ack",
+            "phase": "ack"
+        },
+        {
+            "gain": "ack",
+            "name": "10mV",
+            "offset": "ack",
+            "phase": "ack"
+        },
+        {
+            "gain": "ack",
+            "name": "5mV",
+            "offset": "ack",
+            "phase": "ack"
+        },
+        {
+            "gain": "ack",
+            "name": "2mV",
+            "offset": "ack",
+            "phase": "ack"
+        }
+    ]
+}

@@ -49,11 +49,15 @@ private slots:
     void constantRangeValuesAllClampsIAUX();
     void constantRangeValuesAllClampsUAUX();
 
-    // coefficient write permissions (gain/phase/offset), with/without schnubbel
-    void coefficientPermissionsNoClamp();
-    void coefficientPermissionsAllClampsIL3();
-    void coefficientPermissionsAllClampsIAUX();
-    void coefficientPermissionsAllClampsUAUX();
+    // coefficient write permissions (gain/phase/offset), schnubbel plugged/unplugged
+    void coefficientPermissionsNoClampSchnubbelUnplugged();
+    void coefficientPermissionsNoClampSchnubbelPlugged();
+    void coefficientPermissionsAllClampsIL3SchnubbelUnplugged();
+    void coefficientPermissionsAllClampsIL3SchnubbelPlugged();
+    void coefficientPermissionsAllClampsIAUXSchnubbelUnplugged();
+    void coefficientPermissionsAllClampsIAUXSchnubbelPlugged();
+    void coefficientPermissionsAllClampsUAUXSchnubbelUnplugged();
+    void coefficientPermissionsAllClampsUAUXSchnubbelPlugged();
 
     void mmodeCat();
     void invalidMode();

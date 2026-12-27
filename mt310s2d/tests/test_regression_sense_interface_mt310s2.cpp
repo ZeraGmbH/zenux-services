@@ -309,7 +309,7 @@ void test_regression_sense_interface_mt310s2::constantRangeValuesAllClampsUAUX()
     QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("mt310s2/range-dumps/all-ranges-all-clamps-uaux.json", jsonDumped, TEST_SRC_DIR));
 }
 
-void test_regression_sense_interface_mt310s2::coefficientPermissionsNoClamp()
+void test_regression_sense_interface_mt310s2::coefficientPermissionsNoClampSchnubbelUnplugged()
 {
     QList<SenseSystem::cChannelSettings*> channelSettings;
     channelSettings.append(m_testServer->getSenseSettings()->findChannelSettingByAlias1("IL1"));
@@ -317,39 +317,102 @@ void test_regression_sense_interface_mt310s2::coefficientPermissionsNoClamp()
     channelSettings.append(m_testServer->getSenseSettings()->findChannelSettingByAlias1("UL1"));
     channelSettings.append(m_testServer->getSenseSettings()->findChannelSettingByAlias1("UAUX"));
 
+    SenseRegressionHelper::setSchnubbel(false);
     QByteArray jsonDumped = SenseRegressionHelper::genJsonCoefficientPermissions(channelSettings, m_pcbIFace.get());
-    QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("mt310s2/range-dumps/coefficient-permissions-no-clamp.json", jsonDumped, TEST_SRC_DIR));
+    QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("mt310s2/range-dumps/coefficient-permissions-no-clamp-schnubbel-unplugged.json", jsonDumped, TEST_SRC_DIR));
 }
 
-void test_regression_sense_interface_mt310s2::coefficientPermissionsAllClampsIL3()
+void test_regression_sense_interface_mt310s2::coefficientPermissionsNoClampSchnubbelPlugged()
+{
+    QList<SenseSystem::cChannelSettings*> channelSettings;
+    channelSettings.append(m_testServer->getSenseSettings()->findChannelSettingByAlias1("IL1"));
+    channelSettings.append(m_testServer->getSenseSettings()->findChannelSettingByAlias1("IAUX"));
+    channelSettings.append(m_testServer->getSenseSettings()->findChannelSettingByAlias1("UL1"));
+    channelSettings.append(m_testServer->getSenseSettings()->findChannelSettingByAlias1("UAUX"));
+
+    SenseRegressionHelper::setSchnubbel(true);
+    QByteArray jsonDumped = SenseRegressionHelper::genJsonCoefficientPermissions(channelSettings, m_pcbIFace.get());
+    QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("mt310s2/range-dumps/coefficient-permissions-no-clamp-schnubbel-plugged.json", jsonDumped, TEST_SRC_DIR));
+}
+
+void test_regression_sense_interface_mt310s2::coefficientPermissionsAllClampsIL3SchnubbelUnplugged()
 {
     SenseSystem::cChannelSettings *channelSetting = m_testServer->getSenseSettings()->findChannelSettingByAlias1("IL3");
+    SenseRegressionHelper::setSchnubbel(false);
     QByteArray jsonDumped = SenseRegressionHelper::genJsonCoefficientPermissionsForAllClamps(
         channelSetting, QStringLiteral("IL3"), m_pcbIFace.get(),
-        [this](int clampTypeNo, const QString &channelAlias) { m_testServer->addClamp(clampTypeNo, channelAlias); },
-        [this]() { m_testServer->removeAllClamps(); });
-    QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("mt310s2/range-dumps/coefficient-permissions-all-clamps-il3.json", jsonDumped, TEST_SRC_DIR));
+        [this](int clampTypeNo, const QString &channelAlias) {
+            m_testServer->removeAllClamps();
+            m_testServer->addClamp(clampTypeNo, channelAlias);
+        });
+    QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("mt310s2/range-dumps/coefficient-permissions-all-clamps-il3-schnubbel-unplugged.json", jsonDumped, TEST_SRC_DIR));
 }
 
-void test_regression_sense_interface_mt310s2::coefficientPermissionsAllClampsIAUX()
+void test_regression_sense_interface_mt310s2::coefficientPermissionsAllClampsIL3SchnubbelPlugged()
+{
+    SenseSystem::cChannelSettings *channelSetting = m_testServer->getSenseSettings()->findChannelSettingByAlias1("IL3");
+    SenseRegressionHelper::setSchnubbel(true);
+    QByteArray jsonDumped = SenseRegressionHelper::genJsonCoefficientPermissionsForAllClamps(
+        channelSetting, QStringLiteral("IL3"), m_pcbIFace.get(),
+        [this](int clampTypeNo, const QString &channelAlias) {
+            m_testServer->removeAllClamps();
+            m_testServer->addClamp(clampTypeNo, channelAlias);
+        });
+    QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("mt310s2/range-dumps/coefficient-permissions-all-clamps-il3-schnubbel-plugged.json", jsonDumped, TEST_SRC_DIR));
+}
+
+void test_regression_sense_interface_mt310s2::coefficientPermissionsAllClampsIAUXSchnubbelUnplugged()
 {
     SenseSystem::cChannelSettings *channelSetting = m_testServer->getSenseSettings()->findChannelSettingByAlias1("IAUX");
+    SenseRegressionHelper::setSchnubbel(false);
     QByteArray jsonDumped = SenseRegressionHelper::genJsonCoefficientPermissionsForAllClamps(
         channelSetting, QStringLiteral("IAUX"), m_pcbIFace.get(),
-        [this](int clampTypeNo, const QString &channelAlias) { m_testServer->addClamp(clampTypeNo, channelAlias); },
-        [this]() { m_testServer->removeAllClamps(); });
-    QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("mt310s2/range-dumps/coefficient-permissions-all-clamps-iaux.json", jsonDumped, TEST_SRC_DIR));
+        [this](int clampTypeNo, const QString &channelAlias) {
+            m_testServer->removeAllClamps();
+            m_testServer->addClamp(clampTypeNo, channelAlias);
+        });
+    QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("mt310s2/range-dumps/coefficient-permissions-all-clamps-iaux-schnubbel-unplugged.json", jsonDumped, TEST_SRC_DIR));
 }
 
-void test_regression_sense_interface_mt310s2::coefficientPermissionsAllClampsUAUX()
+void test_regression_sense_interface_mt310s2::coefficientPermissionsAllClampsIAUXSchnubbelPlugged()
+{
+    SenseSystem::cChannelSettings *channelSetting = m_testServer->getSenseSettings()->findChannelSettingByAlias1("IAUX");
+    SenseRegressionHelper::setSchnubbel(true);
+    QByteArray jsonDumped = SenseRegressionHelper::genJsonCoefficientPermissionsForAllClamps(
+        channelSetting, QStringLiteral("IAUX"), m_pcbIFace.get(),
+        [this](int clampTypeNo, const QString &channelAlias) {
+            m_testServer->removeAllClamps();
+            m_testServer->addClamp(clampTypeNo, channelAlias);
+        });
+    QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("mt310s2/range-dumps/coefficient-permissions-all-clamps-iaux-schnubbel-plugged.json", jsonDumped, TEST_SRC_DIR));
+}
+
+void test_regression_sense_interface_mt310s2::coefficientPermissionsAllClampsUAUXSchnubbelUnplugged()
 {
     // secondary (U) ranges of clamps plugged on IAUX
     SenseSystem::cChannelSettings *channelSetting = m_testServer->getSenseSettings()->findChannelSettingByAlias1("UAUX");
+    SenseRegressionHelper::setSchnubbel(false);
     QByteArray jsonDumped = SenseRegressionHelper::genJsonCoefficientPermissionsForAllClamps(
         channelSetting, QStringLiteral("IAUX"), m_pcbIFace.get(),
-        [this](int clampTypeNo, const QString &channelAlias) { m_testServer->addClamp(clampTypeNo, channelAlias); },
-        [this]() { m_testServer->removeAllClamps(); });
-    QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("mt310s2/range-dumps/coefficient-permissions-all-clamps-uaux.json", jsonDumped, TEST_SRC_DIR));
+        [this](int clampTypeNo, const QString &channelAlias) {
+            m_testServer->removeAllClamps();
+            m_testServer->addClamp(clampTypeNo, channelAlias);
+        });
+    QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("mt310s2/range-dumps/coefficient-permissions-all-clamps-uaux-schnubbel-unplugged.json", jsonDumped, TEST_SRC_DIR));
+}
+
+void test_regression_sense_interface_mt310s2::coefficientPermissionsAllClampsUAUXSchnubbelPlugged()
+{
+    // secondary (U) ranges of clamps plugged on IAUX
+    SenseSystem::cChannelSettings *channelSetting = m_testServer->getSenseSettings()->findChannelSettingByAlias1("UAUX");
+    SenseRegressionHelper::setSchnubbel(true);
+    QByteArray jsonDumped = SenseRegressionHelper::genJsonCoefficientPermissionsForAllClamps(
+        channelSetting, QStringLiteral("IAUX"), m_pcbIFace.get(),
+        [this](int clampTypeNo, const QString &channelAlias) {
+            m_testServer->removeAllClamps();
+            m_testServer->addClamp(clampTypeNo, channelAlias);
+        });
+    QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("mt310s2/range-dumps/coefficient-permissions-all-clamps-uaux-schnubbel-plugged.json", jsonDumped, TEST_SRC_DIR));
 }
 
 void test_regression_sense_interface_mt310s2::mmodeCat()

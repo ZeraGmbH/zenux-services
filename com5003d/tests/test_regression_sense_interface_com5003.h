@@ -26,7 +26,9 @@ private slots:
     void constantRangeValuesIModeREF();
     void constantRangeValuesUModeREF();
 
-    void coefficientPermissionsNoClamp();
+    // coefficient write permissions (gain/phase/offset), schnubbel plugged/unplugged
+    void coefficientPermissionsNoClampSchnubbelUnplugged();
+    void coefficientPermissionsNoClampSchnubbelPlugged();
 
     void channelAliasChangeOnREF();
     void mmodeCat();

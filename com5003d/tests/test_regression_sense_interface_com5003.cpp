@@ -40,6 +40,7 @@ void test_regression_sense_interface_com5003::init()
 
 void test_regression_sense_interface_com5003::cleanup()
 {
+    SenseRegressionHelper::setSchnubbel(true);
     m_pcbIFace = nullptr;
     m_proxyClient = nullptr;
     m_testServer = nullptr;
@@ -140,14 +141,26 @@ void test_regression_sense_interface_com5003::constantRangeValuesUModeREF()
     QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("range-dumps/all-ranges-u-ref-mode.json", jsonDumped, TEST_SRC_DIR));
 }
 
-void test_regression_sense_interface_com5003::coefficientPermissionsNoClamp()
+void test_regression_sense_interface_com5003::coefficientPermissionsNoClampSchnubbelUnplugged()
 {
     QList<SenseSystem::cChannelSettings*> channelSettings;
     channelSettings.append(m_testServer->getSenseSettings()->findChannelSettingByAlias1("IL1"));
     channelSettings.append(m_testServer->getSenseSettings()->findChannelSettingByAlias1("UL3"));
 
+    SenseRegressionHelper::setSchnubbel(false);
     QByteArray jsonDumped = SenseRegressionHelper::genJsonCoefficientPermissions(channelSettings, m_pcbIFace.get());
-    QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("range-dumps/coefficient-permissions.json", jsonDumped, TEST_SRC_DIR));
+    QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("range-dumps/coefficient-permissions-schnubbel-unplugged.json", jsonDumped, TEST_SRC_DIR));
+}
+
+void test_regression_sense_interface_com5003::coefficientPermissionsNoClampSchnubbelPlugged()
+{
+    QList<SenseSystem::cChannelSettings*> channelSettings;
+    channelSettings.append(m_testServer->getSenseSettings()->findChannelSettingByAlias1("IL1"));
+    channelSettings.append(m_testServer->getSenseSettings()->findChannelSettingByAlias1("UL3"));
+
+    SenseRegressionHelper::setSchnubbel(true);
+    QByteArray jsonDumped = SenseRegressionHelper::genJsonCoefficientPermissions(channelSettings, m_pcbIFace.get());
+    QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("range-dumps/coefficient-permissions-schnubbel-plugged.json", jsonDumped, TEST_SRC_DIR));
 }
 
 void test_regression_sense_interface_com5003::channelAliasChangeOnREF()

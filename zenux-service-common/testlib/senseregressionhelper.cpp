@@ -12,8 +12,6 @@ static const QString JsonNameStr = QStringLiteral("name");
 static const QString JsonGainStr = QStringLiteral("gain");
 static const QString JsonPhaseStr = QStringLiteral("phase");
 static const QString JsonOffsetStr = QStringLiteral("offset");
-static const QString JsonWithSchnubbelStr = QStringLiteral("withSchnubbel");
-static const QString JsonWithoutSchnubbelStr = QStringLiteral("withoutSchnubbel");
 static const QString JsonAliasStr = QStringLiteral("alias");
 static const QString JsonAvailStr = QStringLiteral("avail");
 static const QString JsonUrValStr = QStringLiteral("urval");
@@ -157,43 +155,28 @@ static QJsonObject genJsonCoefficientPermissionsForChannelSettings(const QList<S
 QByteArray SenseRegressionHelper::genJsonCoefficientPermissions(const QList<SenseSystem::cChannelSettings *> &channelSettings,
                                                                 Zera::cPCBInterface* pcbIFace)
 {
-    QJsonObject jsonAll;
-    setSchnubbel(true);
-    jsonAll.insert(JsonWithSchnubbelStr, genJsonCoefficientPermissionsForChannelSettings(channelSettings, pcbIFace));
-    setSchnubbel(false);
-    jsonAll.insert(JsonWithoutSchnubbelStr, genJsonCoefficientPermissionsForChannelSettings(channelSettings, pcbIFace));
-    setSchnubbel(true);
-
-    QJsonDocument doc(jsonAll);
+    QJsonDocument doc(genJsonCoefficientPermissionsForChannelSettings(channelSettings, pcbIFace));
     return doc.toJson(QJsonDocument::Indented);
 }
 
 QByteArray SenseRegressionHelper::genJsonCoefficientPermissionsForAllClamps(SenseSystem::cChannelSettings *channelSetting,
-                                                                            const QString &channelAliasForAddRemoveClamps,
+                                                                            const QString &channelAlias,
                                                                             Zera::cPCBInterface* pcbIFace,
-                                                                            std::function<void(int clampTypeNo, const QString &channelAlias)> addClamp,
-                                                                            std::function<void()> removeAllClamps)
+                                                                            std::function<void(int clampTypeNo, const QString &channelAlias)> addClamp)
 {
     // Baseline without any clamp: with-clamp dumps only contain the ranges
     // a clamp adds on top of these (internal ranges belong to the no-clamp dump).
-    removeAllClamps();
+    // Assumes no clamp is plugged (see header).
     const QStringList baselineRanges = getCoefficientPermissionRangeList(pcbIFace, channelSetting->m_nameMx);
     const QSet<QString> skipRanges(baselineRanges.begin(), baselineRanges.end());
 
-    QJsonObject jsonAll;
-    for(bool withSchnubbel : {true, false}) {
-        setSchnubbel(withSchnubbel);
-        QJsonObject jsonByClamp;
-        for(int clampTypeNo = ClampTypeBasics::undefined+1; clampTypeNo<ClampTypeBasics::anzCL; clampTypeNo++) { // all clamp types
-            addClamp(clampTypeNo, channelAliasForAddRemoveClamps);
-            jsonByClamp.insert(ClampTypeBasics::getClampTypeName(clampTypeNo),
-                               genJsonCoefficientPermissionsForChannelSettings(QList<SenseSystem::cChannelSettings*>{channelSetting}, pcbIFace, skipRanges));
-            removeAllClamps();
-        }
-        jsonAll.insert(withSchnubbel ? JsonWithSchnubbelStr : JsonWithoutSchnubbelStr, jsonByClamp);
+    QJsonObject jsonByClamp;
+    for(int clampTypeNo = ClampTypeBasics::undefined+1; clampTypeNo<ClampTypeBasics::anzCL; clampTypeNo++) { // all clamp types
+        addClamp(clampTypeNo, channelAlias);
+        jsonByClamp.insert(ClampTypeBasics::getClampTypeName(clampTypeNo),
+                           genJsonCoefficientPermissionsForChannelSettings(QList<SenseSystem::cChannelSettings*>{channelSetting}, pcbIFace, skipRanges));
     }
-    setSchnubbel(true);
 
-    QJsonDocument doc(jsonAll);
+    QJsonDocument doc(jsonByClamp);
     return doc.toJson(QJsonDocument::Indented);
 }
