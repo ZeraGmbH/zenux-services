@@ -2,8 +2,6 @@
 #include "adjustmenteepromreadwrite.h"
 #include "i2cmuxerpca9547.h"
 
-// Our app has no Qt application running. So use good old printf - and dont't forget \n!
-
 QStringList MTxxxs2HotplugDeviceDetect::getI2cMuxerValues(AbstractFactoryI2cCtrlPtr ctrlFactory,
                                                           AbstractEepromI2cFactoryPtr eepromFactory,
                                                           const I2cSettingsPtr &i2cSettings,
@@ -28,9 +26,9 @@ QStringList MTxxxs2HotplugDeviceDetect::getI2cMuxerValues(AbstractFactoryI2cCtrl
         }
     }
     if (channelAliasStrings.isEmpty())
-        printf("No hotplugged devices detected.\n");
+        qInfo("No hotplugged devices detected.");
     else
-        printf("Hotplugged devices on channels %s detected.\n", qPrintable(channelAliasStrings.join(",")));
+        qInfo("Hotplugged devices on channels %s detected.", qPrintable(channelAliasStrings.join(",")));
     return muxerStrings;
 }
 
@@ -41,7 +39,7 @@ bool MTxxxs2HotplugDeviceDetect::isClampOnly(const SenseSystem::cChannelSettings
     // The clamp EEPROM is available immediately, unlike a microcontroller
     // which may take a long time to boot, so check for clamp only to reduce
     // time wasted
-    printf("Check if device is clamp only...\n");
+    qInfo("Check if device is clamp only...");
     EepromI2cDeviceInterfacePtr adjMemory = eepromFactory->createEepromOnMux(
         { i2cSettings->getDeviceNode(), i2cSettings->getI2CAdress(i2cSettings::clampFlashI2cAddress) },
         AbstractEepromI2cDevice::capacity24LC256,
@@ -49,16 +47,16 @@ bool MTxxxs2HotplugDeviceDetect::isClampOnly(const SenseSystem::cChannelSettings
         channelSetting->m_nMuxChannelNo);
 
     if (!adjMemory->isMemoryPlugged()) {
-        printf("No clamp EEPROM found.\n");
+        qInfo("No clamp EEPROM found.");
         return false;
     }
 
     AdjustmentEepromReadWrite eepromReadWrite(std::move(adjMemory));
     ClampTypeBasics::ClampTypes clampType = ClampTypeBasics::readClampType(eepromReadWrite);
     if (ClampTypeBasics::isClampOnly(clampType)) {
-        printf("Clamp only detected.\n");
+        qInfo("Clamp only detected.");
         return true;
     }
-    printf("Assume clamp + microcontroller combo.\n");
+    qInfo("Assume clamp + microcontroller combo.");
     return false;
 }
