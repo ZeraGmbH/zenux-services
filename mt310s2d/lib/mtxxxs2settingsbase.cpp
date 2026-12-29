@@ -7,7 +7,6 @@ SettingsContainerPtr Mtxxxs2SettingsBase::getSettingsContainer(const QString &de
     ServerParams defaultParams { 8,
                                ServerName,
                                ServerVersion,
-                               "/etc/zera/mt310s2d/" + config.xsdFileName,
                                "/etc/zera/mt310s2d/" + config.xmlFileName};
     return std::make_unique<SettingsContainer>(defaultParams);
 }

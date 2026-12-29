@@ -7,12 +7,10 @@
 ServerParams::ServerParams(int channelCount,
                            const QString &nameReported,
                            const QString &versionReported,
-                           const QString &xsdFile,
                            const QString &xmlFile) :
     m_channelCount(channelCount),
     m_nameReported(nameReported),
     m_versionReported(versionReported),
-    m_xsdFile(xsdFile),
     m_xmlFile(xmlFile)
 {
 }
@@ -30,11 +28,6 @@ QString ServerParams::getNameReported() const
 QString ServerParams::getVersionReported() const
 {
     return m_versionReported;
-}
-
-QString ServerParams::getXsdFile() const
-{
-    return m_xsdFile;
 }
 
 QString ServerParams::getXmlFile() const
@@ -125,11 +118,11 @@ AbstractChannelRangeFactoryPtr SettingsContainer::createChannelRangeFactory(cons
 const SettingsContainer::TServiceConfig SettingsContainer::getServiceConfig(const QString &serviceOrDeviceName)
 {
     static const QMap<QString, SettingsContainer::TServiceConfig> supportedServiceConfigs {
-        { "com5003d", {"com5003d.xsd", "com5003d.xml"}},
-        { "mt310s2d", {"mtXXXs2d.xsd", "mt310s2d.xml"}},
-        { "mt581s2d", {"mtXXXs2d.xsd", "mt581s2d.xml"}},
-        { "sec1000d", {"sec1000d.xsd", "sec1000d.xml"}},
-        { "zdsp1d",   {"zdsp1d.xsd",   "zdsp1d.xml"  }},
+        { "com5003d", {"com5003d.xml"}},
+        { "mt310s2d", {"mt310s2d.xml"}},
+        { "mt581s2d", {"mt581s2d.xml"}},
+        { "sec1000d", {"sec1000d.xml"}},
+        { "zdsp1d",   {"zdsp1d.xml"  }},
     };
     if (supportedServiceConfigs.contains(serviceOrDeviceName))
         return supportedServiceConfigs[serviceOrDeviceName];

@@ -14,7 +14,6 @@
 const ServerParams cCOM5003dServer::defaultParams(6,
                                                   ServerName,
                                                   ServerVersion,
-                                                  "/etc/zera/com5003d/com5003d.xsd",
                                                   "/etc/zera/com5003d/com5003d.xml");
 
 cCOM5003dServer::cCOM5003dServer(SettingsContainerPtr settings,

@@ -9,7 +9,6 @@ ServerParams MockServerParamGenerator::createParams(const QString &serviceOrDevi
     Q_INIT_RESOURCE(zdsp1d_config);
 
     const SettingsContainer::TServiceConfig config = SettingsContainer::getServiceConfig(serviceOrDeviceName);
-    QString xsdName = ":/" + config.xsdFileName;
     QString xmlName = !alternateConfigXml.isEmpty() ? alternateConfigXml : ":/" + config.xmlFileName;
     int channelCount = 0;
     if (serviceOrDeviceName.toLower().contains("com5003"))
@@ -20,7 +19,6 @@ ServerParams MockServerParamGenerator::createParams(const QString &serviceOrDevi
         channelCount,
         QStringLiteral("Mock") + serviceOrDeviceName,
         "V42.0",
-        xsdName,
         xmlName
     };
     return params;

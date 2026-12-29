@@ -15,18 +15,15 @@ struct ServerParams
     ServerParams(int channelCount,
                  const QString &nameReported,
                  const QString &versionReported,
-                 const QString &xsdFile,
                  const QString &xmlFile);
     int getChannelCount() const;
     QString getNameReported() const;
     QString getVersionReported() const;
-    QString getXsdFile() const;
     QString getXmlFile() const;
 private:
     int m_channelCount;
     QString m_nameReported;
     QString m_versionReported;
-    QString m_xsdFile;
     QString m_xmlFile;
 };
 
@@ -44,7 +41,6 @@ public:
     SamplingSettingsPtr getSamplingSettings() const;
     struct TServiceConfig
     {
-        QString xsdFileName;
         QString xmlFileName;
     };
     static bool isHotplugDevice(const QString &deviceName);

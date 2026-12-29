@@ -34,7 +34,6 @@ struct sigaction sigActionSec1000;
 const ServerParams cSEC1000dServer::defaultParams(0,
                                                   ServerName,
                                                   ServerVersion,
-                                                  "/etc/zera/sec1000d/sec1000d.xsd",
                                                   "/etc/zera/sec1000d/sec1000d.xml");
 
 cSEC1000dServer::cSEC1000dServer(SettingsContainerPtr settings,

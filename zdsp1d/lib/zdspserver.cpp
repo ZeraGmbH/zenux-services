@@ -52,7 +52,6 @@ struct sigaction sigActionZdsp1;
 const ServerParams ZDspServer::defaultParams(0,
                                              ServerName,
                                              ServerVersion,
-                                             "/etc/zera/zdsp1d/zdsp1d.xsd",
                                              "/etc/zera/zdsp1d/zdsp1d.xml");
 
 ZDspServer::ZDspServer(SettingsContainerPtr settings,
