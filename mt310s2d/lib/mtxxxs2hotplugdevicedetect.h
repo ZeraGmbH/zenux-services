@@ -3,7 +3,6 @@
 
 #include "abstracteepromi2cfactory.h"
 #include "abstractfactoryi2cctrl.h"
-#include "clamptypebasics.h"
 #include "i2csettings.h"
 #include "sensesettings.h"
 

@@ -1,4 +1,5 @@
 #include "mtxxxs2hotplugdevicedetect.h"
+#include "clamptypebasics.h"
 #include "adjustmenteepromreadwrite.h"
 #include "i2cmuxerpca9547.h"
 
