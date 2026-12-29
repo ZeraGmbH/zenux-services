@@ -21,6 +21,14 @@ bool ClampTypeBasics::isValidClampType(quint8 type)
     return type > undefined && type < anzCL;
 }
 
+bool ClampTypeBasics::isClampOnly(quint8 type)
+{
+    if (!isValidClampType(type))
+        return false;
+    QString typeName = getClampTypeName(type);
+    return typeName.startsWith("CL") || typeName.startsWith("RC");
+}
+
 QString ClampTypeBasics::getClampTypeName(quint8 type)
 {
     QString clampName;

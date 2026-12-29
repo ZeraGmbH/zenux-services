@@ -56,6 +56,7 @@ SETUP_SERVICE_COMMON_TESTS(
     test_resetadjustment
     test_schnubbel
     test_hardware_overload
+    test_clamp_basics
     )
 
 target_sources(test_accumulatorinterface_mock

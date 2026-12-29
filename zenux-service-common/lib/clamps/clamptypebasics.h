@@ -38,6 +38,7 @@ public:
 
     static ClampTypes readClampType(AdjustmentEepromReadWrite &eepromReadWrite);
     static bool isValidClampType(quint8 type);
+    static bool isClampOnly(quint8 type); // if not sure: false
     static QString getClampTypeName(quint8 type);
 
     static int rangeFlagsExtern();

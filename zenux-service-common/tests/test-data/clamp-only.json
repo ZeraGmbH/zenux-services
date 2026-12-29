@@ -1,0 +1,90 @@
+{
+    "ClampOnly": [
+        {
+            "typeName": "CL120A",
+            "typeNum": 1
+        },
+        {
+            "typeName": "CL300A",
+            "typeNum": 2
+        },
+        {
+            "typeName": "CL1000A",
+            "typeNum": 3
+        },
+        {
+            "typeName": "RC3000",
+            "typeNum": 7
+        },
+        {
+            "typeName": "CL200ADC1000VDC",
+            "typeNum": 8
+        },
+        {
+            "typeName": "CL1000VDC",
+            "typeNum": 9
+        },
+        {
+            "typeName": "CL8ADC1000VDC",
+            "typeNum": 10
+        },
+        {
+            "typeName": "CL800ADC1000VDC",
+            "typeNum": 11
+        },
+        {
+            "typeName": "CL8ADC1400VDC",
+            "typeNum": 13
+        },
+        {
+            "typeName": "CL800ADC1400VDC",
+            "typeNum": 14
+        },
+        {
+            "typeName": "CL1400VDC",
+            "typeNum": 15
+        },
+        {
+            "typeName": "CL1200ADC1400VDC",
+            "typeNum": 16
+        }
+    ],
+    "Other": [
+        {
+            "typeName": "Undefined",
+            "typeNum": -1
+        },
+        {
+            "typeName": "Undefined",
+            "typeNum": 0
+        },
+        {
+            "typeName": "EMOB32",
+            "typeNum": 4
+        },
+        {
+            "typeName": "EMOB200DC",
+            "typeNum": 5
+        },
+        {
+            "typeName": "EMOB80",
+            "typeNum": 6
+        },
+        {
+            "typeName": "EMOB500DC",
+            "typeNum": 12
+        },
+        {
+            "typeName": "EMOB750DC",
+            "typeNum": 17
+        },
+        {
+            "typeName": "EMOB500-01DC",
+            "typeNum": 18
+        },
+        {
+            "typeName": "Undefined",
+            "typeNum": 19
+        }
+    ]
+}
