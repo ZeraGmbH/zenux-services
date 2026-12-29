@@ -1,4 +1,6 @@
 #include "test_hotplug_device_detect.h"
+#include "mockeepromdevice.h"
+#include "mockeepromi2cfactory.h"
 #include "mockmt310s2d.h"
 #include "mtxxxs2hotplugdevicedetect.h"
 #include "settingscontainer.h"
@@ -30,6 +32,7 @@ void test_hotplug_device_detect::init()
     m_senseSettings = std::make_shared<cSenseSettings>(&m_configReader, 8 /*mt310s2*/);
 
     m_ctrlFactory = std::make_shared<TestHotPlugCtrlFactoryI2cCtrl>(m_i2cSettings, m_senseSettings);
+    m_eepromFactory = std::make_shared<MockEepromI2cFactory>();
     connect(&m_configReader, &Zera::XMLConfig::cReader::valueChanged,
             m_i2cSettings.get(), &I2cSettings::configXMLInfo);
     connect(&m_configReader, &Zera::XMLConfig::cReader::valueChanged,
@@ -42,12 +45,25 @@ void test_hotplug_device_detect::cleanup()
 {
     TimeMachineObject::feedEventLoop();
     ControllerPersitentData::cleanupPersitentData();
+    MockEepromDevice::cleanAll();
 }
 
 void test_hotplug_device_detect::noDevices()
 {
-    QStringList muxValue = MTxxxs2HotplugDeviceDetect::getI2cMuxerValues(m_ctrlFactory, m_senseSettings);
-    QVERIFY(muxValue.isEmpty());
+    QStringList muxValue = MTxxxs2HotplugDeviceDetect::getI2cMuxerValues(m_ctrlFactory, m_eepromFactory, m_i2cSettings, m_senseSettings);
+    QCOMPARE(muxValue.size(), 0);
+}
+
+void test_hotplug_device_detect::invalidClamp()
+{
+    AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap deviceMap;
+    deviceMap.insert("IL1", {"", ClampTypeBasics::ClampTypes(-1)});
+    MockMt310s2d::setHotplugDevices(deviceMap, m_senseSettings, m_i2cSettings);
+    TimeMachineObject::feedEventLoop();
+
+    QStringList muxValue = MTxxxs2HotplugDeviceDetect::getI2cMuxerValues(m_ctrlFactory, m_eepromFactory, m_i2cSettings, m_senseSettings);
+    QCOMPARE(muxValue.size(), 1);
+    QVERIFY(muxValue.contains("0x09"));
 }
 
 void test_hotplug_device_detect::clampI1()
@@ -57,9 +73,8 @@ void test_hotplug_device_detect::clampI1()
     MockMt310s2d::setHotplugDevices(deviceMap, m_senseSettings, m_i2cSettings);
     TimeMachineObject::feedEventLoop();
 
-    QStringList muxValue = MTxxxs2HotplugDeviceDetect::getI2cMuxerValues(m_ctrlFactory, m_senseSettings);
-    QCOMPARE(muxValue.size(), 1);
-    QCOMPARE(muxValue[0], "0x09");
+    QStringList muxValue = MTxxxs2HotplugDeviceDetect::getI2cMuxerValues(m_ctrlFactory, m_eepromFactory, m_i2cSettings, m_senseSettings);
+    QCOMPARE(muxValue.size(), 0);
 }
 
 void test_hotplug_device_detect::clampI1I2()
@@ -70,10 +85,8 @@ void test_hotplug_device_detect::clampI1I2()
     MockMt310s2d::setHotplugDevices(deviceMap, m_senseSettings, m_i2cSettings);
     TimeMachineObject::feedEventLoop();
 
-    QStringList muxValue = MTxxxs2HotplugDeviceDetect::getI2cMuxerValues(m_ctrlFactory, m_senseSettings);
-    QCOMPARE(muxValue.size(), 2);
-    QVERIFY(muxValue.contains("0x09"));
-    QVERIFY(muxValue.contains("0x0A"));
+    QStringList muxValue = MTxxxs2HotplugDeviceDetect::getI2cMuxerValues(m_ctrlFactory, m_eepromFactory, m_i2cSettings, m_senseSettings);
+    QCOMPARE(muxValue.size(), 0);
 }
 
 void test_hotplug_device_detect::emobI3IAux()
@@ -84,7 +97,7 @@ void test_hotplug_device_detect::emobI3IAux()
     MockMt310s2d::setHotplugDevices(deviceMap, m_senseSettings, m_i2cSettings);
     TimeMachineObject::feedEventLoop();
 
-    QStringList muxValue = MTxxxs2HotplugDeviceDetect::getI2cMuxerValues(m_ctrlFactory, m_senseSettings);
+    QStringList muxValue = MTxxxs2HotplugDeviceDetect::getI2cMuxerValues(m_ctrlFactory, m_eepromFactory, m_i2cSettings, m_senseSettings);
     QCOMPARE(muxValue.size(), 2);
     QVERIFY(muxValue.contains("0x0B"));
     QVERIFY(muxValue.contains("0x0C"));
@@ -100,10 +113,22 @@ void test_hotplug_device_detect::clampI1I2EmobI3IAux()
     MockMt310s2d::setHotplugDevices(deviceMap, m_senseSettings, m_i2cSettings);
     TimeMachineObject::feedEventLoop();
 
-    QStringList muxValue = MTxxxs2HotplugDeviceDetect::getI2cMuxerValues(m_ctrlFactory, m_senseSettings);
-    QCOMPARE(muxValue.size(), 4);
-    QVERIFY(muxValue.contains("0x09"));
-    QVERIFY(muxValue.contains("0x0A"));
+    QStringList muxValue = MTxxxs2HotplugDeviceDetect::getI2cMuxerValues(m_ctrlFactory, m_eepromFactory, m_i2cSettings, m_senseSettings);
+    QCOMPARE(muxValue.size(), 2);
+    QVERIFY(muxValue.contains("0x0B"));
+    QVERIFY(muxValue.contains("0x0C"));
+}
+
+void test_hotplug_device_detect::emobI3650eIAux()
+{
+    AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap deviceMap;
+    deviceMap.insert("IL3", {"EMOB", ClampTypeBasics::EMOB32});
+    deviceMap.insert("IAUX", {"Mt650e", ClampTypeBasics::undefined});
+    MockMt310s2d::setHotplugDevices(deviceMap, m_senseSettings, m_i2cSettings);
+    TimeMachineObject::feedEventLoop();
+
+    QStringList muxValue = MTxxxs2HotplugDeviceDetect::getI2cMuxerValues(m_ctrlFactory, m_eepromFactory, m_i2cSettings, m_senseSettings);
+    QCOMPARE(muxValue.size(), 2);
     QVERIFY(muxValue.contains("0x0B"));
     QVERIFY(muxValue.contains("0x0C"));
 }

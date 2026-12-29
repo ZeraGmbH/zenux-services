@@ -1,3 +1,4 @@
+#include "eeprom24lcxxxpca9547factory.h"
 #include "mtxxxs2hotplugdevicedetect.h"
 #include "factoryi2cctrl.h"
 #include "mtxxxs2settingsbase.h"
@@ -16,7 +17,10 @@ int main( int argc, char *argv[] )
     std::shared_ptr<cSenseSettings> senseSettings = settingsContainer->getSenseSettings();
     AbstractFactoryI2cCtrlPtr i2cCtlFactory = std::make_shared<FactoryI2cCtrl>(settingsContainer->getI2cSettings());
 
-    QStringList muxerStrings = MTxxxs2HotplugDeviceDetect::getI2cMuxerValues(i2cCtlFactory, senseSettings);
+    QStringList muxerStrings = MTxxxs2HotplugDeviceDetect::getI2cMuxerValues(i2cCtlFactory,
+                                                                             std::make_shared<Eeprom24LCxxxPca9547Factory>(),
+                                                                             settingsContainer->getI2cSettings(),
+                                                                             senseSettings);
 
     QFile file("/tmp/hotplug-i2c-mux-info");
     if (file.open(QFile::WriteOnly)) {
