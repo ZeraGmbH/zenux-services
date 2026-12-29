@@ -13,7 +13,7 @@ add_custom_target(zdsp1d-configs ALL
     )
 
 install(
-    FILES ${CONFIG_FILES} ${CONFIG_VALIDATOR}
+    FILES ${CONFIG_FILES}
     DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/zera/zdsp1d
     )
 

@@ -14,7 +14,7 @@ add_custom_target(mt310s2d-configs ALL
     )
 
 install(
-    FILES ${CONFIG_FILES} ${CONFIG_VALIDATOR}
+    FILES ${CONFIG_FILES}
     DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/zera/mt310s2d
     )
 

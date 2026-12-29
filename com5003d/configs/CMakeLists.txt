@@ -13,7 +13,7 @@ add_custom_target(com5003d-configs ALL
     )
 
 install(
-    FILES ${CONFIG_FILES} ${CONFIG_VALIDATOR}
+    FILES ${CONFIG_FILES}
     DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/zera/com5003d
     )
 
