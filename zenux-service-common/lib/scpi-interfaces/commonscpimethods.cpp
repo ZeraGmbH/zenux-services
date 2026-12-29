@@ -73,13 +73,6 @@ QString CommonScpiMethods::handleScpiInterfaceRead(const std::shared_ptr<cSCPI> 
         return ZSCPI::scpiAnswer[ZSCPI::nak];
 }
 
-bool CommonScpiMethods::containsValidChannelMName(const cSenseSettingsPtr &senseSettings, const QString &channelMName)
-{
-    if (senseSettings->findChannelSettingByMxName(channelMName) == nullptr)
-        return false;
-    return true;
-}
-
 bool CommonScpiMethods::containsValidChannelMNames(const cSenseSettingsPtr &senseSettings, const QStringList &channelMNames)
 {
     for (const QString &channelMName : channelMNames)
