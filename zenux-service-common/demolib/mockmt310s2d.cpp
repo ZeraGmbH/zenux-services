@@ -50,15 +50,13 @@ void MockMt310s2d::setHotplugDevices(const AbstractMockAllServices::ChannelAlias
         QString channelAlias = iter.key();
         const SenseSystem::cChannelSettings* channelSetting = senseSettings->findChannelSettingByAlias1(channelAlias);
         if (channelSetting) {
-            if (!hotplugI2CBus.controllerName.isEmpty()) {
-                interruptMask |= (1 << channelSetting->m_nPluggedBit);
+            if (!hotplugI2CBus.controllerName.isEmpty())
                 hotDevicesToSet[channelSetting->m_nMuxChannelNo] = hotplugI2CBus;
-            }
             if (ClampTypeBasics::isValidClampType(hotplugI2CBus.clamp)) {
                 MockClampPlugger mockPlugger(senseSettings, i2cSettings);
                 mockPlugger.initClampAdjMem(hotplugI2CBus.clamp, channelAlias);
-                interruptMask |= (1 << channelSetting->m_nPluggedBit);
             }
+            interruptMask |= (1 << channelSetting->m_nPluggedBit);
         }
     }
     ControllerPersitentData::setHotplugDevices(hotDevicesToSet);
