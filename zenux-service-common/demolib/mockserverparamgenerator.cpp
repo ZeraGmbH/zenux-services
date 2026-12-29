@@ -11,9 +11,9 @@ ServerParams MockServerParamGenerator::createParams(const QString &serviceOrDevi
     const SettingsContainer::TServiceConfig config = SettingsContainer::getServiceConfig(serviceOrDeviceName);
     QString xmlName = !alternateConfigXml.isEmpty() ? alternateConfigXml : ":/" + config.xmlFileName;
     int channelCount = 0;
-    if (serviceOrDeviceName.toLower().contains("com5003"))
+    if (serviceOrDeviceName.contains("com5003", Qt::CaseInsensitive))
         channelCount = 6;
-    else if (serviceOrDeviceName.toLower().contains("mt"))
+    else if (serviceOrDeviceName.contains("mt", Qt::CaseInsensitive))
         channelCount = 8;
     ServerParams params {
         channelCount,
